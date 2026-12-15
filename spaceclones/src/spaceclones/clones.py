@@ -161,35 +161,43 @@ def transplant(template: np.ndarray, xy: np.ndarray, tree: cKDTree, unit: float,
         d, nb = tree.query(q, k=k)
         if np.mean(d[:, 0] > far * unit) > max_far_frac:
             continue
-        chosen: set[int] = set()
-        res: list[int] = []
+        if forbidden is not None and forbidden[nb[:, 0]].any():     # the nearest cell of a point is always used, so
+            continue                                                # this placement would be rejected below anyway
+        used = np.zeros(len(xy) + 1, dtype=bool)
+        used[len(xy)] = True                              # index returned by the tree for a missing neighbour
+        res = np.empty(len(q), dtype=np.int64)
         ok = True
-        for i in np.argsort(d[:, 0]):
+        for j, i in enumerate(np.argsort(d[:, 0])):
             cand, kk = nb[i], k
-            while True:                                   # nearest unused eligible cell, widening the search if needed
-                free = [int(c) for c in cand if c < len(xy) and int(c) not in chosen]
-                if free or kk >= min(len(xy), 512):
-                    break
+            free = cand[~used[cand]]
+            while free.size == 0 and kk < min(len(xy), 512):   # nearest unused eligible cell, widening the search if needed
                 kk = min(len(xy), kk * 4)
                 cand = tree.query(q[i], k=kk)[1]
-            if not free:
+                free = cand[~used[cand]]
+            if free.size == 0 or (forbidden is not None and forbidden[free[0]]):
                 ok = False
                 break
-            chosen.add(free[0])
-            res.append(free[0])
-        if ok and (forbidden is None or not forbidden[res].any()):
-            return np.asarray(res)
+            used[free[0]] = True
+            res[j] = free[0]
+        if ok:
+            return res
     return None
 
 
 def gen_transplant(templates: list[np.ndarray], xy, tree, unit, n_clones: int, rng, rotate: bool = True,
-                   forbidden: np.ndarray | None = None) -> list[np.ndarray]:
-    """Null clones with real shapes: each is a randomly chosen template placed at random."""
+                   forbidden: np.ndarray | None = None, max_placements: int | None = None) -> list[np.ndarray]:
+    """Null clones with real shapes: each is a randomly chosen template placed at random.
+
+    By default up to 20 calls per clone are made, each trying up to 50 placements. With ``max_placements`` the
+    generator instead stops after that many single placements in total, which bounds the cost for shapes that
+    rarely fit (the caller then works with however many clones were obtained)."""
     out: list[np.ndarray] = []
     tries = 0
-    while len(out) < n_clones and tries < n_clones * 20:
+    limit = n_clones * 20 if max_placements is None else max_placements
+    while len(out) < n_clones and tries < limit:
         tries += 1
-        c = transplant(templates[int(rng.integers(len(templates)))], xy, tree, unit, rng, rotate=rotate, forbidden=forbidden)
+        c = transplant(templates[int(rng.integers(len(templates)))], xy, tree, unit, rng, rotate=rotate, forbidden=forbidden,
+                       max_tries=50 if max_placements is None else 1)
         if c is not None:
             out.append(c)
     return out

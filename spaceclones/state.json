@@ -1,7 +1,7 @@
 {
  "protocol_version": "2.0",
  "started": "2026-12-15T21:07:33+00:00",
- "updated": "2026-12-15T21:53:52+00:00",
+ "updated": "2026-12-15T22:14:05+00:00",
  "budget": {
   "core_hours_used": 1.1609,
   "wall_hours_used": 1.1609
@@ -37,6 +37,12 @@
    "attempts": 1,
    "core_hours": 0.9557,
    "note": "{\"level\": \"L3\", \"parts\": 19, \"arms\": [\"as_released\", \"nucleus_only\", \"depth_matched\"], \"failed\": []}"
+  },
+  "E4": {
+   "status": "running",
+   "attempts": 1,
+   "core_hours": 0.0,
+   "note": "full form (H2 supported); 80 observed null clones per condition"
   }
  },
  "verdicts": {

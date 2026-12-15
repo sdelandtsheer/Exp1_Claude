@@ -76,7 +76,9 @@ def summarise(p: np.ndarray, gclass: np.ndarray, base: dict, test: str, means=No
         r = {**base, "test": test, "gene_class": c, "n_tests": int(ok.sum()), "n_genes": int(cols.sum()),
              "fpr05": float(np.mean(pc[ok] < 0.05)), "fpr01": float(np.mean(pc[ok] < 0.01)),
              "bh_hits_median": float(np.median(hits)), "bh_hits_p90": float(np.percentile(hits, 90)), "clones_with_hit": float(np.mean(hits > 0)),
-             "p_hist": json.dumps(np.histogram(pc[ok], HIST_BINS)[0].tolist())}
+             "p_hist": json.dumps(np.histogram(pc[ok], HIST_BINS)[0].tolist()),
+             # per null clone (per set of clones for T3 and T4): tests rejected at 0.05 and tests made, for intervals by bootstrap over clones
+             "rej_units": json.dumps(np.nansum(pc < 0.05, axis=1).astype(int).tolist()), "tests_units": json.dumps(ok.sum(1).astype(int).tolist())}
         if means is not None:
             sig = (pc < 0.05) & ok
             r["share_lower_among_sig"] = float(np.mean((means[:, cols] < mu[cols])[sig])) if sig.any() else float("nan")

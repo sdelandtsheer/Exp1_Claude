@@ -1,0 +1,286 @@
+panel	test	platform	gene_class	rate	lo	hi	n_sections	n_tests	generator	size	section	bh_hits_median	bh_hits_p90	n_genes	p	share_below	same_clone_frac
+a	T1	bead array	intrinsic_high	25.490797546012274	15.876278118609408	36.819	5.0	97800.0	fpp	100.0							
+a	T1	bead array	intrinsic_low	12.740286298568506	6.607361963190184	19.694	5.0	97800.0	fpp	100.0							
+a	T2	bead array	intrinsic_high	9.362985685071575	8.293000000000001	10.482217573221757	5.0	97800.0	fpp	100.0							
+a	T2	bead array	intrinsic_low	5.102249488752556	4.4989775051124745	5.705521472392638	5.0	97800.0	fpp	100.0							
+a	T5	bead array	intrinsic_high	5.298568507157464	5.098960760171306	5.522	5.0	97800.0	fpp	100.0							
+a	T5	bead array	intrinsic_low	5.352760736196319	4.885983263598327	5.985	5.0	97800.0	fpp	100.0							
+a	T6	bead array	intrinsic_high	7.8517382413087935	6.857	9.041	5.0	97800.0	fpp	100.0							
+a	T6	bead array	intrinsic_low	5.511247443762781	4.993	6.032719836400818	5.0	97800.0	fpp	100.0							
+a	T6cov	bead array	intrinsic_high	7.353470437017995	6.69	7.907500000000001	4.0	77800.0	fpp	100.0							
+a	T6cov	bead array	intrinsic_low	5.3907455012853465	4.835	5.978835978835979	4.0	77800.0	fpp	100.0							
+a	T3	bead array	intrinsic_high	27.296988181471598	24.166666666666668	31.92206819033346	4.0	2623.0	fpp	100.0							
+a	T3	bead array	intrinsic_low	6.252382767823103	5.474095796676441	6.946741647370162	4.0	2623.0	fpp	100.0							
+a	T4	bead array	intrinsic_high	36.44681662218833	31.333333333333336	40.758959943780745	4.0	2623.0	fpp	100.0							
+a	T4	bead array	intrinsic_low	12.161646969119328	7.429130009775172	17.40625	4.0	2623.0	fpp	100.0							
+a	T1	bead array	foreign	5.4325	5.2146245655503005	5.658935137775792	2.0	40000.0	fpp	100.0							
+a	T1	bead array	foreign_score	34.25	31.043839003232872	37.60670110317616	2.0	800.0	fpp	100.0							
+a	T2	bead array	foreign	5.2375	5.023440298525418	5.460156856803784	2.0	40000.0	fpp	100.0							
+a	T2	bead array	foreign_score	9.625	7.7699469499959735	11.865961418020813	2.0	800.0	fpp	100.0							
+a	T5	bead array	foreign	6.3149999999999995	6.080801728471787	6.557588480532537	2.0	40000.0	fpp	100.0							
+a	T5	bead array	foreign_score	4.0	2.8474356748329264	5.592237016901366	2.0	800.0	fpp	100.0							
+a	T6	bead array	foreign	5.86	5.634033793396152	6.09444380361543	2.0	40000.0	fpp	100.0							
+a	T6	bead array	foreign_score	8.5	6.76022794975036	10.636433283009929	2.0	800.0	fpp	100.0							
+a	T6cov	bead array	foreign	5.84	5.614404320109169	6.074077118133501	2.0	40000.0	fpp	100.0							
+a	T6cov	bead array	foreign_score	8.5	6.76022794975036	10.636433283009929	2.0	800.0	fpp	100.0							
+a	T3	bead array	foreign	7.428571428571429	5.7096867802916496	9.612169728331882	1.0	700.0	fpp	100.0							
+a	T3	bead array	foreign_score	42.857142857142854	24.469699486521044	63.453783702967534	1.0	21.0	fpp	100.0							
+a	T4	bead array	foreign	12.857142857142856	10.578673405053141	15.541067172940542	1.0	700.0	fpp	100.0							
+a	T4	bead array	foreign_score	38.095238095238095	20.750767797982505	59.12170418449848	1.0	21.0	fpp	100.0							
+a	T1	Visium	foreign	14.279411764705882	6.382352941176471	30.35714285714285	3.0	6800.0	fpp	100.0							
+a	T1	Visium	intrinsic_high	43.19125	41.155	45.89875	4.0	80000.0	fpp	100.0							
+a	T1	Visium	intrinsic_low	10.18125	8.37125	11.92	4.0	80000.0	fpp	100.0							
+a	T1	Visium	foreign_score	65.83333333333333	52.5	76.0	3.0	600.0	fpp	100.0							
+a	T2	Visium	foreign	12.705882352941176	5.617647058823529	25.571428571428573	3.0	6800.0	fpp	100.0							
+a	T2	Visium	intrinsic_high	42.10625	40.43125	44.2125	4.0	80000.0	fpp	100.0							
+a	T2	Visium	intrinsic_low	10.065	8.37625	11.57625	4.0	80000.0	fpp	100.0							
+a	T2	Visium	foreign_score	63.0	52.5	69.5	3.0	600.0	fpp	100.0							
+a	T5	Visium	foreign	2.823529411764706	1.25	5.214285714285714	3.0	6800.0	fpp	100.0							
+a	T5	Visium	intrinsic_high	3.3525	2.465	4.24	4.0	80000.0	fpp	100.0							
+a	T5	Visium	intrinsic_low	3.5249999999999995	2.8025	4.2475	4.0	80000.0	fpp	100.0							
+a	T5	Visium	foreign_score	3.0	0.0	5.0	3.0	600.0	fpp	100.0							
+a	T6	Visium	foreign	7.75	7.264705882352941	9.0	3.0	6800.0	fpp	100.0							
+a	T6	Visium	intrinsic_high	11.45375	9.1025	13.862500000000002	4.0	80000.0	fpp	100.0							
+a	T6	Visium	intrinsic_low	5.8075	4.8975	6.7175	4.0	80000.0	fpp	100.0							
+a	T6	Visium	foreign_score	9.0	5.0	13.0	3.0	600.0	fpp	100.0							
+a	T6cov	Visium	foreign	6.6764705882352935	6.2857142857142865	6.9411764705882355	3.0	6800.0	fpp	100.0							
+a	T6cov	Visium	intrinsic_high	10.62375	8.7775	12.47	4.0	80000.0	fpp	100.0							
+a	T6cov	Visium	intrinsic_low	5.8012500000000005	4.8475	6.755	4.0	80000.0	fpp	100.0							
+a	T6cov	Visium	foreign_score	5.833333333333333	1.5	11.0	3.0	600.0	fpp	100.0							
+a	T1	Xenium	intrinsic_high	33.43339253996447	21.4390625	48.13047619047619	6.0	112600.0	fpp	100.0							
+a	T1	Xenium	intrinsic_low	10.52664298401421	7.994845360824742	13.287744227353462	6.0	112600.0	fpp	100.0							
+a	T2	Xenium	intrinsic_high	28.29662522202487	15.345833333333333	43.607619047619046	6.0	112600.0	fpp	100.0							
+a	T2	Xenium	intrinsic_low	7.579928952042629	6.0011875	9.530476190476191	6.0	112600.0	fpp	100.0							
+a	T5	Xenium	intrinsic_high	5.315275310834814	5.033333333333333	5.559166666666666	6.0	112600.0	fpp	100.0							
+a	T5	Xenium	intrinsic_low	5.047957371225578	4.964166666666666	5.155238095238095	6.0	112600.0	fpp	100.0							
+a	T6	Xenium	intrinsic_high	17.443161634103017	12.167270833333333	23.914285714285715	6.0	112600.0	fpp	100.0							
+a	T6	Xenium	intrinsic_low	5.684724689165186	5.155708333333333	6.419999999999999	6.0	112600.0	fpp	100.0							
+a	T3	Xenium	intrinsic_high	67.24829522663458	52.22222222222223	85.94104308390023	6.0	4986.0	fpp	100.0							
+a	T3	Xenium	intrinsic_low	18.13076614520658	9.166666666666666	29.384203480589022	6.0	4986.0	fpp	100.0							
+a	T4	Xenium	intrinsic_high	76.1331728840754	64.23853923853923	89.9825021872266	6.0	4986.0	fpp	100.0							
+a	T4	Xenium	intrinsic_low	23.465703971119133	11.62962962962963	37.60732323232322	6.0	4986.0	fpp	100.0							
+a	T1	Xenium	foreign	7.054054054054054	6.492651817273833	7.660022653773736	2.0	7400.0	fpp	100.0							
+a	T1	Xenium	foreign_score	36.125	32.86986650893861	39.51275215623126	2.0	800.0	fpp	100.0							
+a	T2	Xenium	foreign	5.675675675675676	5.171126958394545	6.226221142623714	2.0	7400.0	fpp	100.0							
+a	T2	Xenium	foreign_score	31.75	28.617976816164116	35.05645854523047	2.0	800.0	fpp	100.0							
+a	T5	Xenium	foreign	6.0	5.481386182311156	6.564274005772823	2.0	7400.0	fpp	100.0							
+a	T5	Xenium	foreign_score	5.125	3.800066549481418	6.878853277509372	2.0	800.0	fpp	100.0							
+a	T6	Xenium	foreign	6.405405405405405	5.869833820358857	6.986216476557269	2.0	7400.0	fpp	100.0							
+a	T6	Xenium	foreign_score	23.75	20.93091270738139	26.819987469966982	2.0	800.0	fpp	100.0							
+a	T6cov	Xenium	foreign	4.95945945945946	4.487740182138427	5.477918726609701	2.0	7400.0	fpp	100.0							
+a	T6cov	Xenium	intrinsic_high	26.634969325153374	26.15787899318798	27.11756570164823	2.0	32600.0	fpp	100.0							
+a	T6cov	Xenium	intrinsic_low	6.411042944785277	6.150241533693988	6.68211623361893	2.0	32600.0	fpp	100.0							
+a	T6cov	Xenium	foreign_score	12.0	9.92779430901576	14.435413566764744	2.0	800.0	fpp	100.0							
+a	T3	Xenium	foreign	35.55555555555556	30.47240733835217	40.986774901355574	2.0	315.0	fpp	100.0							
+a	T3	Xenium	foreign_score	88.23529411764706	73.37882520370121	95.32862902656389	2.0	34.0	fpp	100.0							
+a	T4	Xenium	foreign	46.666666666666664	41.23058187981791	52.183075560114645	2.0	315.0	fpp	100.0							
+a	T4	Xenium	foreign_score	91.17647058823529	77.03918204763958	96.953460969569	2.0	34.0	fpp	100.0							
+b	T2	bead array							scattered	100.0	GSM9269159_Mouse_xenograft_spatial	0.0	0.0	200.0			
+b	T2	bead array							scattered	100.0	GSM9269160_BE_section1	0.0	0.0	200.0			
+b	T2	bead array							scattered	100.0	GSM9269161_BE_section2	0.0	0.0	281.0			
+b	T2	bead array							scattered	100.0	GSM9269164_CRC_spatial	0.0	0.0	200.0			
+b	T2	bead array							scattered	100.0	GSM9539170_Proximal_stomach	0.0	0.0	301.0			
+b	T2	Visium							scattered	100.0	KP_1	0.0	0.0	211.0			
+b	T2	Visium							scattered	100.0	KP_2	0.0	0.0	218.0			
+b	T2	Visium							scattered	100.0	KP_3	0.0	0.0	208.0			
+b	T2	Visium							scattered	100.0	KP_4	0.0	0.0	200.0			
+b	T2	Xenium							scattered	100.0	GSM9509134_NSCLC_5k_L1_L1	0.0	0.0	200.0			
+b	T2	Xenium							scattered	100.0	GSM9509135_NSCLC_5k_L3_L3	0.0	0.0	200.0			
+b	T2	Xenium							scattered	100.0	GSM9509136_NSCLC_5k_L5_L5	0.0	0.0	200.0			
+b	T2	Xenium							scattered	100.0	GSM9509137_NSCLC_5k_L6_L6	0.0	0.0	200.0			
+b	T2	Xenium							scattered	100.0	Xenium_breast_Rep1	0.0	0.0	185.0			
+b	T2	Xenium							scattered	100.0	Xenium_breast_Rep2	0.0	0.0	182.0			
+b	T2	bead array							fpp	100.0	GSM9269159_Mouse_xenograft_spatial	0.0	0.0	200.0			
+b	T2	bead array							fpp	100.0	GSM9269160_BE_section1	0.0	0.0	200.0			
+b	T2	bead array							fpp	100.0	GSM9269161_BE_section2	0.0	0.0	281.0			
+b	T2	bead array							fpp	100.0	GSM9269164_CRC_spatial	0.0	0.0	200.0			
+b	T2	bead array							fpp	100.0	GSM9539170_Proximal_stomach	0.0	0.0	301.0			
+b	T2	Visium							fpp	100.0	KP_1	22.5	72.0	211.0			
+b	T2	Visium							fpp	100.0	KP_2	22.0	67.0	218.0			
+b	T2	Visium							fpp	100.0	KP_3	28.0	53.19999999999999	208.0			
+b	T2	Visium							fpp	100.0	KP_4	25.0	42.099999999999994	200.0			
+b	T2	Xenium							fpp	100.0	GSM9509134_NSCLC_5k_L1_L1	0.0	5.0	200.0			
+b	T2	Xenium							fpp	100.0	GSM9509135_NSCLC_5k_L3_L3	0.0	5.0	200.0			
+b	T2	Xenium							fpp	100.0	GSM9509136_NSCLC_5k_L5_L5	0.0	5.0	200.0			
+b	T2	Xenium							fpp	100.0	GSM9509137_NSCLC_5k_L6_L6	5.0	18.0	200.0			
+b	T2	Xenium							fpp	100.0	Xenium_breast_Rep1	35.0	53.0	185.0			
+b	T2	Xenium							fpp	100.0	Xenium_breast_Rep2	41.0	53.0	182.0			
+b	T2	bead array							transplant_D6	100.0	GSM9269159_Mouse_xenograft_spatial	0.0	0.0	200.0			
+b	T2	bead array							transplant_D6	100.0	GSM9269160_BE_section1	0.0	0.0	200.0			
+b	T2	bead array							transplant_D6	100.0	GSM9269161_BE_section2	0.0	0.0	281.0			
+b	T2	bead array							transplant_D6	100.0	GSM9269164_CRC_spatial	0.0	0.0	200.0			
+b	T2	bead array							transplant_D6	100.0	GSM9539170_Proximal_stomach	0.0	0.0	301.0			
+b	T2	Visium							transplant_D6	100.0	KP_1	12.0	34.0	211.0			
+b	T2	Visium							transplant_D6	100.0	KP_2	9.0	32.099999999999994	218.0			
+b	T2	Visium							transplant_D6	100.0	KP_3	14.0	35.099999999999994	208.0			
+b	T2	Visium							transplant_D6	100.0	KP_4	8.0	30.099999999999994	200.0			
+b	T2	Xenium							transplant_D6	100.0	GSM9509134_NSCLC_5k_L1_L1	0.0	0.0	200.0			
+b	T2	Xenium							transplant_D6	100.0	GSM9509135_NSCLC_5k_L3_L3	0.0	4.0	200.0			
+b	T2	Xenium							transplant_D6	100.0	GSM9509136_NSCLC_5k_L5_L5	0.0	4.0	200.0			
+b	T2	Xenium							transplant_D6	100.0	GSM9509137_NSCLC_5k_L6_L6	0.0	13.0	200.0			
+b	T2	Xenium							transplant_D6	100.0	Xenium_breast_Rep1	28.0	47.0	185.0			
+b	T2	Xenium							transplant_D6	100.0	Xenium_breast_Rep2	37.0	52.0	182.0			
+c	T2														0.0	0.0	
+c	T2														0.05	0.15751569365976145	
+c	T2														0.1	0.2241509730069052	
+c	T2														0.15000000000000002	0.2814296924042687	
+c	T2														0.2	0.33220025109855617	
+c	T2														0.25	0.37820307595731323	
+c	T2														0.30000000000000004	0.4226365348399247	
+c	T2														0.35000000000000003	0.46670747018204645	
+c	T2														0.4	0.5090034526051476	
+c	T2														0.45	0.5548760200878845	
+c	T2														0.5	0.6000156936597615	
+c	T2														0.55	0.6425549278091651	
+c	T2														0.6000000000000001	0.6820856873822976	
+c	T2														0.65	0.722704017576899	
+c	T2														0.7000000000000001	0.7625439422473321	
+c	T2														0.75	0.8040081607030759	
+c	T2														0.8	0.8487366603892028	
+c	T2														0.8500000000000001	0.8879786566227245	
+c	T2														0.9	0.9243392969240427	
+c	T2														0.9500000000000001	0.9616980539861896	
+c	T2														1.0	1.0	
+c	T6														0.0	0.0	
+c	T6														0.05	0.08879001883239171	
+c	T6														0.1	0.13809949780288763	
+c	T6														0.15000000000000002	0.18550062774639045	
+c	T6														0.2	0.2334494664155681	
+c	T6														0.25	0.2813339610797238	
+c	T6														0.30000000000000004	0.3289846202134338	
+c	T6														0.35000000000000003	0.37710922787193973	
+c	T6														0.4	0.4254645323289391	
+c	T6														0.45	0.4735106716886378	
+c	T6														0.5	0.5214595103578155	
+c	T6														0.55	0.5687554927809165	
+c	T6														0.6000000000000001	0.6163245448838669	
+c	T6														0.65	0.6633003766478343	
+c	T6														0.7000000000000001	0.7105006277463904	
+c	T6														0.75	0.758458882611425	
+c	T6														0.8	0.8053091650973007	
+c	T6														0.8500000000000001	0.8531873822975518	
+c	T6														0.9	0.9016650973006906	
+c	T6														0.9500000000000001	0.950549278091651	
+c	T6														1.0	1.0	
+c	T5														0.0	0.0	
+c	T5														0.05	0.04840081607030759	
+c	T5														0.1	0.08453546767106089	
+c	T5														0.15000000000000002	0.12343377275580665	
+c	T5														0.2	0.16696798493408663	
+c	T5														0.25	0.2147897049591965	
+c	T5														0.30000000000000004	0.2676914626490898	
+c	T5														0.35000000000000003	0.3240160075329567	
+c	T5														0.4	0.3844428750784683	
+c	T5														0.45	0.4473822975517891	
+c	T5														0.5	0.5083411801632141	
+c	T5														0.55	0.5684902699309479	
+c	T5														0.6000000000000001	0.6245511613308223	
+c	T5														0.65	0.6783035153797866	
+c	T5														0.7000000000000001	0.7290364092906466	
+c	T5														0.75	0.779482109227872	
+c	T5														0.8	0.8257172002510985	
+c	T5														0.8500000000000001	0.8718094789704959	
+c	T5														0.9	0.9143220338983051	
+c	T5														0.9500000000000001	0.9563088512241055	
+c	T5														1.0	1.0	
+d		Visium		17.709080047789723	16.67343387470998	18.32675709001233	4.0	167400.0		25.0							
+d		Visium		25.674432497013143	24.278708133971293	27.066825775656323	4.0	167400.0		100.0							
+d		Xenium		10.025278491859469	6.650416666666667	13.87577365163572	6.0	233400.0		25.0							
+d		Xenium		17.596829477292204	10.67375	25.29310344827586	6.0	233400.0		100.0							
+d		Xenium		28.949443016281062	19.10340625	39.87356321839081	6.0	233400.0		400.0							
+d		Xenium		41.11182519280205	29.362083333333334	53.97833775419982	6.0	233400.0		1600.0							
+d		bead array		5.538917089678511	5.3290426387771515	5.754575707154743	5.0	236400.0		25.0							
+d		bead array		6.903130287648055	6.3369384359401	7.628500000000001	5.0	236400.0		100.0							
+d		bead array		11.019857433808554	9.611060743427018	12.16	4.0	196400.0		400.0							
+d		bead array		21.222466960352424	18.651245551601424	25.747500000000002	3.0	136200.0		1600.0							
+e		Xenium		5.140000000000001					scattered		GSM9509134_NSCLC_5k_L1_L1						0.001906149591149591
+e		Xenium		9.1775					fpp		GSM9509134_NSCLC_5k_L1_L1						0.8349179365079366
+e		Xenium		9.1975					fpp_d25		GSM9509134_NSCLC_5k_L1_L1						0.5646936026936027
+e		Xenium		8.7625					fpp_d50		GSM9509134_NSCLC_5k_L1_L1						0.44426417107583765
+e		Xenium		7.7299999999999995					transplant_D6		GSM9509134_NSCLC_5k_L1_L1						0.6429550341778955
+e		Xenium		4.825					transplant_D1		GSM9509134_NSCLC_5k_L1_L1						0.16777570174299164
+e		Xenium		4.9175					scattered		GSM9509135_NSCLC_5k_L3_L3						0.00035788359788359786
+e		Xenium		9.4725					fpp		GSM9509135_NSCLC_5k_L3_L3						0.8163003174603173
+e		Xenium		9.6825					fpp_d25		GSM9509135_NSCLC_5k_L3_L3						0.5751422246926668
+e		Xenium		9.06					fpp_d50		GSM9509135_NSCLC_5k_L3_L3						0.42849837662337664
+e		Xenium		8.4875					transplant_D6		GSM9509135_NSCLC_5k_L3_L3						0.6079811912580507
+e		Xenium		5.3525					transplant_D1		GSM9509135_NSCLC_5k_L3_L3						0.16803765794905343
+e		Xenium		4.8625					scattered		GSM9509136_NSCLC_5k_L5_L5						0.0012639679594781635
+e		Xenium		10.74					fpp		GSM9509136_NSCLC_5k_L5_L5						0.8192936724386723
+e		Xenium		10.2025					fpp_d25		GSM9509136_NSCLC_5k_L5_L5						0.5604407936507938
+e		Xenium		9.7375					fpp_d50		GSM9509136_NSCLC_5k_L5_L5						0.4253899957462543
+e		Xenium		8.8725					transplant_D6		GSM9509136_NSCLC_5k_L5_L5						0.6474164636526153
+e		Xenium		5.7075000000000005					transplant_D1		GSM9509136_NSCLC_5k_L5_L5						0.1614800607916241
+e		Xenium		4.9575000000000005					scattered		GSM9509137_NSCLC_5k_L6_L6						0.0017562292998007283
+e		Xenium		15.7075					fpp		GSM9509137_NSCLC_5k_L6_L6						0.8461620274170275
+e		Xenium		15.190000000000001					fpp_d25		GSM9509137_NSCLC_5k_L6_L6						0.5887775565175566
+e		Xenium		14.8425					fpp_d50		GSM9509137_NSCLC_5k_L6_L6						0.47471476671476664
+e		Xenium		13.2075					transplant_D6		GSM9509137_NSCLC_5k_L6_L6						0.6589713834283728
+e		Xenium		6.765000000000001					transplant_D1		GSM9509137_NSCLC_5k_L6_L6						0.18253182438758814
+e		Xenium		4.794594594594594					scattered		Xenium_breast_Rep1						0.0015098396501457725
+e		Xenium		30.354054054054053					fpp		Xenium_breast_Rep1						0.8725690476190476
+e		Xenium		29.667567567567566					fpp_d25		Xenium_breast_Rep1						0.590782293570627
+e		Xenium		29.71891891891892					fpp_d50		Xenium_breast_Rep1						0.46864744829244825
+e		Xenium		27.283783783783782					transplant_D6		Xenium_breast_Rep1						0.6278904999873403
+e		Xenium		16.449816650821674					transplant_D1		Xenium_breast_Rep1						0.17044295639572152
+e		Xenium		5.126373626373627					scattered		Xenium_breast_Rep2						0.0031906235438046928
+e		Xenium		32.42032967032967					fpp		Xenium_breast_Rep2						0.8751634920634921
+e		Xenium		31.475274725274726					fpp_d25		Xenium_breast_Rep2						0.6201104356326466
+e		Xenium		31.96428571428571					fpp_d50		Xenium_breast_Rep2						0.5412799160376031
+e		Xenium		30.543956043956044					transplant_D6		Xenium_breast_Rep2						0.6334536259378531
+e		bead array		5.1475					scattered		GSM9269159_Mouse_xenograft_spatial						0.008958230788191577
+e		bead array		8.3475					fpp		GSM9269159_Mouse_xenograft_spatial						0.9487914285714285
+e		bead array		7.969999999999999					fpp_d25		GSM9269159_Mouse_xenograft_spatial						0.7100250632638443
+e		bead array		7.7375					fpp_d50		GSM9269159_Mouse_xenograft_spatial						0.6113168690228202
+e		bead array		6.734999999999999					transplant_D6		GSM9269159_Mouse_xenograft_spatial						0.7982765750446044
+e		bead array		5.029999999999999					scattered		GSM9269160_BE_section1						0.0030248003848003845
+e		bead array		6.3549999999999995					fpp		GSM9269160_BE_section1						0.8139217604617605
+e		bead array		6.335					fpp_d25		GSM9269160_BE_section1						0.5729761904761905
+e		bead array		6.0225					fpp_d50		GSM9269160_BE_section1						0.42136653679653674
+e		bead array		6.005					transplant_D6		GSM9269160_BE_section1						0.6474333648647592
+e		bead array		5.025					transplant_D1		GSM9269160_BE_section1						0.16024431281068405
+e		bead array		4.998220640569395					scattered		GSM9269161_BE_section2						0.0064975700254451905
+e		bead array		7.142348754448398					fpp		GSM9269161_BE_section2						0.9341392857142857
+e		bead array		6.877224199288257					fpp_d25		GSM9269161_BE_section2						0.6596891771610386
+e		bead array		6.9412811387900355					fpp_d50		GSM9269161_BE_section2						0.5164912467208882
+e		bead array		6.304270462633451					transplant_D6		GSM9269161_BE_section2						0.7429084227553381
+e		bead array		4.934163701067615					transplant_D1		GSM9269161_BE_section2						0.22074063552115933
+e		bead array		5.137499999999999					scattered		GSM9269164_CRC_spatial						0.003804247292093907
+e		bead array		6.744999999999999					fpp		GSM9269164_CRC_spatial						0.9056185714285715
+e		bead array		6.995					fpp_d25		GSM9269164_CRC_spatial						0.6348064383011618
+e		bead array		6.6925					fpp_d50		GSM9269164_CRC_spatial						0.48590739017396906
+e		bead array		6.81					transplant_D6		GSM9269164_CRC_spatial						0.7084158801739971
+e		bead array		5.3100000000000005					transplant_D1		GSM9269164_CRC_spatial						0.21697352143091284
+e		bead array		4.865448504983388					scattered		GSM9539170_Proximal_stomach						0.018806483903821
+e		bead array		6.18936877076412					fpp		GSM9539170_Proximal_stomach						0.9596990476190476
+e		bead array		5.740863787375415					fpp_d25		GSM9539170_Proximal_stomach						0.6353449315674857
+e		bead array		5.893687707641196					fpp_d50		GSM9539170_Proximal_stomach						0.466546201095497
+e		bead array		5.943521594684385					transplant_D6		GSM9539170_Proximal_stomach						0.7540039642805674
+e		Visium		4.668246445497631					scattered		KP_1						0.1867284056549384
+e		Visium		27.085308056872037					fpp		KP_1						0.9371616666666668
+e		Visium		23.234597156398102					fpp_d25		KP_1						0.6745358345358344
+e		Visium		20.445497630331754					fpp_d50		KP_1						0.5693136828591688
+e		Visium		20.120853080568722					transplant_D6		KP_1						0.7749564334437854
+e		Visium		5.041284403669724					scattered		KP_2						0.15524417989417988
+e		Visium		23.9151376146789					fpp		KP_2						0.95466
+e		Visium		20.30504587155963					fpp_d25		KP_2						0.6954457173176468
+e		Visium		17.229357798165136					fpp_d50		KP_2						0.5987158187492428
+e		Visium		17.456422018348626					transplant_D6		KP_2						0.7647068896299875
+e		Visium		4.822115384615384					scattered		KP_3						0.13773214285714283
+e		Visium		27.048076923076923					fpp		KP_3						0.8766964285714286
+e		Visium		23.935096153846153					fpp_d25		KP_3						0.6135783333333333
+e		Visium		21.5					fpp_d50		KP_3						0.467055
+e		Visium		20.629807692307693					transplant_D6		KP_3						0.7269402941191535
+e		Visium		5.2124999999999995					scattered		KP_4						0.13208717652717653
+e		Visium		24.675					fpp		KP_4						0.8580028571428571
+e		Visium		21.4225					fpp_d25		KP_4						0.5740180952380952
+e		Visium		18.584999999999997					fpp_d50		KP_4						0.40789238095238095
+e		Visium		18.695					transplant_D6		KP_4						0.7268909800544923
+f			foreign	6.234317343173432	5.274133797827114	10.401111111111105	7.0	54200.0	fpp								
+f			foreign_score	32.22727272727273	18.765357142857145	51.61111111111111	7.0	2200.0	fpp								
+f			intrinsic_high	25.724517906336086	17.697629689948513	34.560998593503164	15.0	290400.0	fpp								
+f			intrinsic_low	7.430096418732782	6.210212585034014	8.755286420164332	15.0	290400.0	fpp								
+f			foreign	5.7250922509225095	5.022212511686516	8.565138888888887	7.0	54200.0	transplant_D6								
+f			foreign_score	21.136363636363637	14.142410714285713	30.35892857142856	7.0	2200.0	transplant_D6								
+f			intrinsic_high	20.762052341597794	14.450291387102787	27.874105865522164	15.0	290400.0	transplant_D6								
+f			intrinsic_low	6.809228650137741	5.802160846205507	7.935372925212075	15.0	290400.0	transplant_D6								

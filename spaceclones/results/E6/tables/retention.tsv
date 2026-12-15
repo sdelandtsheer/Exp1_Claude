@@ -1,0 +1,3 @@
+control	evaluable	n_knockout_lesions	n_control_lesions	mean_score_knockout	mean_score_control	lesion_level_p_one_sided	naive_significant_share	selected_null	retained_share	retained_share_N1	retained_share_N2	retained_share_N3	retained_share_N4	reason
+D6 Tgfbr2 knockout lesions, stromal score	True	4.0	13.0	4.427771836234296	3.096831189202514	0.0004201680672268908	1.0	N4	0.75	0.25	0.25	0.25	0.75	
+D5 xenograft, two cell lines	False							N4						per-bead cell-line labels exist only in .rds files, which are not loaded

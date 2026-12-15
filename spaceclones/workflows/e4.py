@@ -70,8 +70,7 @@ class Section:
 
     def fpp_pool(self, n: int):
         if n not in self._pool:
-            pool = cl.gen_fpp(self.pr.adj, n, int(self.B * 1.8), self.rng)
-            self._pool[n] = (cl.indicator(pool, self.pr.Y.shape[0]), nulls.reference_means(pool, self.pr.Y))
+            self._pool[n] = nulls.reference_means(cl.gen_fpp(self.pr.adj, n, self.B, self.rng), self.pr.Y)
         return self._pool[n]
 
     def spiked_obs(self, clone: np.ndarray, obs: np.ndarray, effect: float) -> np.ndarray:
@@ -89,7 +88,7 @@ class Section:
         obs = pr.Y[clone].mean(0, dtype=np.float64)
         refs = {}
         if "N1" in which:
-            refs["N1"] = nulls.n1_from_pool(clone, *self.fpp_pool(n), B=self.B)
+            refs["N1"] = nulls.n1_from_pool(self.fpp_pool(n), B=self.B)
         if "N2" in which:
             refs["N2"] = nulls.n2_transplant(clone, pr.xy, pr.tree, pr.unit, pr.Y, self.rng, B=self.B, rotate=True)
         if "N3" in which:
@@ -163,12 +162,14 @@ def summarise(P: np.ndarray, gclass: np.ndarray, base: dict) -> list[dict]:
     rows = []
     for c in list(pd.unique(gclass)) + ["all"]:
         cols = np.ones(len(gclass), bool) if c == "all" else gclass == c
-        v = P[:, cols]
-        v = v[np.isfinite(v)]
+        m = P[:, cols]
+        v = m[np.isfinite(m)]
         if v.size == 0:
             continue
         rows.append({**base, "gene_class": c, "n_tests": int(v.size), "fpr05": float(np.mean(v <= 0.05)), "fpr01": float(np.mean(v <= 0.01)),
-                     "ks": float(sps.kstest(v, "uniform").statistic), "p_hist": json.dumps(np.histogram(v, HIST_BINS)[0].tolist())})
+                     "ks": float(sps.kstest(v, "uniform").statistic), "p_hist": json.dumps(np.histogram(v, HIST_BINS)[0].tolist()),
+                     "n_clones_tested": int(np.isfinite(m).any(1).sum()),
+                     "rej_units": json.dumps(np.nansum(m <= 0.05, axis=1).astype(int).tolist()), "tests_units": json.dumps(np.isfinite(m).sum(1).astype(int).tolist())})
     return rows
 
 
@@ -245,4 +246,30 @@ def select(cal: pd.DataFrame, power: pd.DataFrame) -> dict:
             quality = q
             break
     out.update(selected_null=sel, null_quality=quality)
+    # Transparency, not part of the rule: the same rates split by clone size. The rule above pools clone sizes
+    # within a platform, scenario and generator; a null can pass it and still fail at one size.
+    s = allg.groupby(["null", "platform", "scenario", "generator", "size"]).agg(k=("k", "sum"), n=("n_tests", "sum"), n_sections=("section", "nunique")).reset_index()
+    s["fpr"] = s["k"] / s["n"]
+    out["table_by_size"] = s.round(4).to_dict("records")
+    out["range_by_size"] = {null: [float(d["fpr"].min()), float(d["fpr"].max())] for null, d in s.groupby("null")}
+    out["size_specific_violation"] = {null: bool(out["quality"][null] != "none" and (d["fpr"].min() < 0.02 or d["fpr"].max() > 0.10)) for null, d in s.groupby("null")}
     return out
+
+
+def derive_tables() -> None:
+    """misspecification.parquet and comparator.parquet (protocol E4 'Writes'), both views of existing tables.
+
+    Misspecification rows: the two misspecified scenarios, plus scenario (b) of the protocol, lesion-shaped clones
+    tested with the growth-model null N1. Comparator rows: the spatial regression T6 (with and without the
+    neighbour covariate) on the null clones of E3; smiDE's own models need R and were not run."""
+    from spaceclones.config import RESULTS
+
+    tab = outdir("E4")
+    cal = pd.read_parquet(tab / "calibration.parquet")
+    mis = cal[(cal["scenario"] != "matched") | ((cal["null"] == "N1") & cal["generator"].str.startswith("transplant"))].copy()
+    mis.loc[mis["scenario"] == "matched", "scenario"] = "misspec_growth_model_for_lesion_shapes"
+    mis.to_parquet(tab / "misspecification.parquet")
+    f = RESULTS / "E3" / "tables" / "fpr.parquet"
+    if f.exists():
+        fpr = pd.read_parquet(f)
+        fpr[fpr["test"].isin(["T6", "T6cov"]) & (fpr["generator"] != "scattered_check")].to_parquet(tab / "comparator.parquet")

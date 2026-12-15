@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats as sps
 
+from spaceclones import clones as cl
 from spaceclones import io, nulls, prep, stats
 from spaceclones.config import DATA, outdir
 
@@ -47,7 +48,9 @@ def run(cfg: dict, selected: str | None) -> dict:
             p0 = (1 + (np.abs(null - mu) >= np.abs(obs - mu) - 1e-12).sum(0)) / (P + 1)
             ref2 = nulls.reference_means(_refs(clone, pr, S, rotate=True), Ysc)
             ref3 = nulls.reference_means(_refs(clone, pr, S, rotate=False), Ysc)
+            ref1 = nulls.reference_means(cl.gen_fpp(pr.adj, len(clone), S.B, S.rng), Ysc)
             pn = {"N0": p0,
+                  "N1": nulls.mc_two_sided(obs, ref1) if len(ref1) >= 50 else np.full(len(obs), np.nan),
                   "N2": nulls.mc_two_sided(obs, ref2) if len(ref2) >= 50 else np.full(len(obs), np.nan),
                   "N3": nulls.mc_two_sided(obs, ref3) if len(ref3) >= 50 else np.full(len(obs), np.nan)}
             p4, ctrl = e4.n4_with_controls(clone, pr, S.rng)
@@ -80,7 +83,7 @@ def run(cfg: dict, selected: str | None) -> dict:
                     "lesion_level_p_one_sided": float(u.pvalue) if u is not None else float("nan"),
                     "naive_significant_share": float((ko["p_score_N0"] <= 0.05).mean()),
                     "selected_null": sel, "retained_share": float((ko[f"p_score_{sel}"] <= 0.05).mean()),
-                    **{f"retained_share_{k}": float((ko[f"p_score_{k}"] <= 0.05).mean()) for k in ("N2", "N3", "N4")}})
+                    **{f"retained_share_{k}": float((ko[f"p_score_{k}"] <= 0.05).mean()) for k in ("N1", "N2", "N3", "N4")}})
     else:
         ret.append({"control": "D6 Tgfbr2 knockout lesions, stromal score", "evaluable": False, "retained_share": float("nan"), "selected_null": sel})
     ret.append({"control": "D5 xenograft, two cell lines", "evaluable": False, "retained_share": float("nan"), "selected_null": sel,
@@ -90,8 +93,4 @@ def run(cfg: dict, selected: str | None) -> dict:
 
 
 def _refs(clone, pr, S, rotate):
-    from spaceclones import clones as cl
-
-    forbidden = np.zeros(len(pr.xy), bool)
-    forbidden[clone] = True
-    return cl.gen_transplant([cl.make_template(pr.xy[clone], pr.unit)], pr.xy, pr.tree, pr.unit, S.B, S.rng, rotate=rotate, forbidden=forbidden)
+    return cl.gen_transplant([cl.make_template(pr.xy[clone], pr.unit)], pr.xy, pr.tree, pr.unit, S.B, S.rng, rotate=rotate, max_placements=20000)

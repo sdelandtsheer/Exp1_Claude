@@ -63,6 +63,15 @@ def _heat(ax, M: np.ndarray, rows: list[str], cols: list[str], vmax: float = 60,
     return im
 
 
+def short_name(section: str) -> str:
+    """Section names short enough for an axis."""
+    import re
+
+    s = re.sub(r"^GSM\d+_", "", section).replace("Xenium_breast_", "breast ").replace("_spatial", "").replace("NSCLC_5k_", "lung ")
+    s = re.sub(r"_(L\d)$", "", s).replace("Mouse_xenograft", "xenograft").replace("Proximal_stomach", "stomach").replace("BE_section", "Barrett ").replace("CRC", "colorectal")
+    return s.replace("_", " ")
+
+
 def _released(fpr: pd.DataFrame) -> pd.DataFrame:
     return fpr[fpr["data_state"] == "as_released"]
 
@@ -90,8 +99,8 @@ def fig1_toy() -> tuple[plt.Figure, pd.DataFrame]:
     true = np.where(stroma, toy.rng.poisson(100.0, p.N), 0).astype(np.int64)      # stromal marker, G = 5
     obs = toy.spill(true, 0.10).astype(float)
 
-    fig = plt.figure(figsize=(W2, 5.0))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.02], hspace=0.5, wspace=0.42)
+    fig = plt.figure(figsize=(W2, 5.4))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.0], hspace=0.62, wspace=0.5, width_ratios=[1, 1, 0.8])
     ax = fig.add_subplot(gs[0, 0])
     img = np.where(stroma, 0.72, 1.0).reshape(p.H, p.W)
     ax.imshow(img, cmap="gray", vmin=0, vmax=1, interpolation="nearest")
@@ -100,9 +109,9 @@ def fig1_toy() -> tuple[plt.Figure, pd.DataFrame]:
     yy, xx = np.divmod(scattered, p.W)
     ax.scatter(xx, yy, s=9, marker="o", facecolor="none", edgecolor=style.PURPLE, lw=0.8, label="scattered label")
     ax.set_xticks([]), ax.set_yticks([])
+    ax.scatter([], [], s=9, marker="s", color="#B8B8B8", lw=0, label="stromal cell")
     ax.set_title("Two labels of 100 cells")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, columnspacing=0.8, handletextpad=0.2, markerscale=1.4)
-    ax.text(0.0, -0.2, "grey: stromal cells; white: epithelial cells", transform=ax.transAxes, fontsize=SIZES[1], color=GREY)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=1, handletextpad=0.2, markerscale=1.4, borderaxespad=0.3)
     for s in ax.spines.values():
         s.set_visible(True), s.set_linewidth(0.5)
     style.letter(ax, "a", dx=-0.08)
@@ -116,9 +125,9 @@ def fig1_toy() -> tuple[plt.Figure, pd.DataFrame]:
     inside[clone] = True
     ax.contour(inside.reshape(p.H, p.W).astype(float), levels=[0.5], colors=DARK, linewidths=0.8)
     ax.set_xticks([]), ax.set_yticks([])
-    ax.set_title("Stromal marker counted in epithelial cells")
+    ax.set_title("Stromal marker in epithelium")
     cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.05, pad=0.04)
-    cb.set_label("misassigned counts per cell (10% misassignment)", fontsize=SIZES[1])
+    cb.set_label("misassigned counts per cell", fontsize=SIZES[1])
     cb.ax.tick_params(labelsize=SIZES[2], length=2)
     for s in ax.spines.values():
         s.set_visible(True), s.set_linewidth(0.5)
@@ -128,22 +137,29 @@ def fig1_toy() -> tuple[plt.Figure, pd.DataFrame]:
     ax = fig.add_subplot(gs[0, 2])
     rows = []
     marks = {"G=5 10x": "o", "G=5 marker": "s"}
+    ends = []
     for arch, ls in (("regional", "-"), ("blobs", "--")):
         tab = np.asarray(ref[arch]["naive_FPR_pct_by_gene_x_size_rho10"])
         for g, m in marks.items():
             y = tab[lab["genes"].index(g)]
             ax.plot(lab["sizes"], y, ls=ls, marker=m, color=style.ORANGE, mfc=style.ORANGE if arch == "regional" else "white")
-            ax.annotate(f"{'marker' if 'marker' in g else 'graded'}, {arch}", (lab["sizes"][-1], y[-1]), xytext=(4, 0), textcoords="offset points",
-                        va="center", fontsize=SIZES[1], color="#A84A02")
+            ends.append([y[-1], f"{'marker' if 'marker' in g else 'graded'}, {'regional' if arch == 'regional' else 'patches'}"])
             rows += [{"panel": "d", "architecture": arch, "gene": g, "clone_size": s, "rho": 0.10, "naive_fpr_pct": v} for s, v in zip(lab["sizes"], y)]
+    ends.sort()
+    ypos = [e[0] for e in ends]
+    for i in range(1, len(ypos)):                               # keep the direct labels at least 7 points apart
+        ypos[i] = max(ypos[i], ypos[i - 1] + 7)
+    for (y, text), yl in zip(ends, ypos):
+        ax.annotate(text, (lab["sizes"][-1], y), xytext=(lab["sizes"][-1] * 1.18, yl), textcoords="data", va="center", fontsize=SIZES[1], color="#A84A02",
+                    arrowprops=dict(arrowstyle="-", lw=0.4, color="#A84A02", shrinkA=0, shrinkB=2))
     ax.set_xscale("log")
     ax.set_xticks(lab["sizes"], [str(s) for s in lab["sizes"]])
     ax.minorticks_off()
-    ax.set_xlim(20, 520), ax.set_ylim(0, 82)
+    ax.set_xlim(20, 520), ax.set_ylim(0, 86)
     style.nominal(ax)
     ax.set_xlabel("cells per clone"), ax.set_ylabel("naive false-positive rate (%)")
-    ax.set_title("Larger clones, more false calls")
-    style.letter(ax, "d", dx=-0.3)
+    ax.set_title("Clone size")
+    style.letter(ax, "d", dx=-0.34)
 
     # c: heat maps by gene type x rho for both architectures
     sub = gs[1, :].subgridspec(1, 2, wspace=0.34)
@@ -153,7 +169,7 @@ def fig1_toy() -> tuple[plt.Figure, pd.DataFrame]:
         M = np.asarray(ref[arch]["naive_FPR_pct_by_gene_x_rho_n100"])
         im = _heat(ax, M, names if j == 0 else [""] * len(names), [f"{int(100 * r)}%" for r in lab["rho"]], vmax=65)
         ax.set_xlabel("share of transcripts misassigned to a neighbour")
-        ax.set_title(f"{'Stroma in patches' if arch == 'blobs' else 'Stroma density varies by region'}: naive false-positive rate (%)")
+        ax.set_title(f"{'Stroma in patches' if arch == 'blobs' else 'Stromal density varies by region'}: naive rate (%)")
         rows += [{"panel": "c", "architecture": arch, "gene": lab["genes"][i], "clone_size": 100, "rho": lab["rho"][k], "naive_fpr_pct": M[i, k]}
                  for i in range(M.shape[0]) for k in range(M.shape[1])]
         if j == 0:
@@ -171,11 +187,11 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
     sp = pd.read_csv(RESULTS / "E2" / "tables" / "spillover.tsv", sep="\t")
     e0 = json.loads((RESULTS / "E0" / "tables" / "e0_summary.json").read_text())["toy_same_clone_frac_median"]
     rows = []
-    fig, axes = plt.subplots(1, 3, figsize=(W2, 2.75), gridspec_kw={"wspace": 0.55, "width_ratios": [1.0, 1.0, 1.05]})
+    fig, axes = plt.subplots(1, 3, figsize=(W2, 2.9), gridspec_kw={"wspace": 0.85, "width_ratios": [1.0, 1.05, 0.85]})
 
     ax = axes[0]
     rng = np.random.default_rng(1)
-    names = {"D1": "barcode clusters\nin vitro (D1)", "D6": "tumour lesions\nin vivo (D6)"}
+    names = {"D1": "in-vitro\nclusters", "D6": "tumour\nlesions"}
     for i, ds in enumerate(["D1", "D6"]):
         v = geo.loc[geo["dataset"] == ds, "same_clone_frac"].to_numpy()
         if not len(v):
@@ -186,12 +202,11 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
         rows += [{"panel": "a", "dataset": ds, "value": x, "what": "same_clone_frac of a real clone (>= 25 cells)"} for x in v]
     for arch, n in (("regional", "100"), ("blobs", "100")):
         y = e0[arch][n]
-        ax.plot([1.42, 1.62], [y, y], color=GREY, lw=1.2)
+        ax.plot([1.55, 1.85], [y, y], color=GREY, lw=1.2)
         rows.append({"panel": "a", "dataset": f"toy_{arch}_{n}", "value": y, "what": "median same_clone_frac of toy clones"})
-    ax.annotate("toy clones\n(100 cells)", (1.52, np.mean([e0["regional"]["100"], e0["blobs"]["100"]])), xytext=(1.52, 0.62), ha="center", va="top",
-                fontsize=SIZES[1], color=GREY)
+    ax.text(1.7, max(e0["regional"]["100"], e0["blobs"]["100"]) + 0.03, "toy\nclones", ha="center", va="bottom", fontsize=SIZES[1], color=GREY)
     ax.set_xticks([0, 1], [names["D1"], names["D6"]])
-    ax.set_xlim(-0.5, 1.8), ax.set_ylim(0, 1.1)
+    ax.set_xlim(-0.5, 2.05), ax.set_ylim(0, 1.12)
     ax.set_ylabel("share of a cell's neighbours\nin the same clone")
     ax.set_title("Real clones")
     style.letter(ax, "a", dx=-0.34)
@@ -213,10 +228,10 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
                   "what": "foreign share of counts (%)"} for a, b, c in zip(x[ok], y[ok], n[ok])]
     handles = [plt.Line2D([], [], color=DARK, marker=PLATFORM_MARKER[p], ms=3, lw=0.9, ls={"Xenium": "-", "bead array": "--", "Visium": ":"}[p], label=p)
                for p in PLATFORMS if p in set(sp["platform"])]
-    ax.legend(handles=handles, loc="upper left", handlelength=2.4)
+    ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.02, 0.22), handlelength=2.4, borderaxespad=0.0)
     ax.set_yscale("log")
     ax.set_xlabel("share of neighbours of another type"), ax.set_ylabel("foreign genes, % of a cell's counts")
-    ax.set_title("Foreign counts follow neighbours")
+    ax.set_title("Foreign counts")
     style.letter(ax, "b", dx=-0.34)
 
     ax = axes[2]
@@ -227,17 +242,16 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
                     fmt=PLATFORM_MARKER.get(r["platform"], "o"), color=DARK, ms=4, lw=0.9, capsize=1.5)
         rows.append({"panel": "c", "dataset": r["dataset"], "section": r["section"], "platform": r["platform"], "value": 100 * r["effective_rho"],
                      "lo": 100 * r["effective_rho_lo"], "hi": 100 * r["effective_rho_hi"], "what": "effective misassignment rate (%)"})
-    short = lambda s: s.replace("Xenium_breast_", "breast ").replace("GSM", "").replace("_spatial", "").replace("_", " ")[:22]
-    ax.set_yticks(range(len(d)), [f"{short(r['section'])} ({r['platform']})" for _, r in d.iterrows()])
+    ax.set_yticks(range(len(d)), [short_name(r["section"]) for _, r in d.iterrows()])
     for arch_rho in (5, 10, 20):
         ax.axvline(arch_rho, color=GREY, lw=0.5, ls=":")
     ax.set_xscale("log")
     ax.set_xticks([5, 10, 20, 40], ["5", "10", "20", "40"])
     ax.minorticks_off()
     ax.set_ylim(-0.6, len(d) - 0.4)
-    ax.set_xlabel("effective misassignment rate (%)\n(dotted: values used in the toy)")
-    ax.set_title("Misassignment per section")
-    style.letter(ax, "c", dx=-0.95)
+    ax.set_xlabel("effective misassignment\nrate (%)")
+    ax.set_title("Per section")
+    style.letter(ax, "c", dx=-0.62)
     return fig, pd.DataFrame(rows)
 
 
@@ -248,18 +262,18 @@ def fig3_naive() -> tuple[plt.Figure, pd.DataFrame]:
     style.apply()
     fpr = _released(pd.read_parquet(RESULTS / "E3" / "tables" / "fpr.parquet"))
     rows = []
-    fig = plt.figure(figsize=(W2, 6.9))
-    gs = fig.add_gridspec(3, 12, height_ratios=[1.2, 1.0, 1.0], hspace=0.62, wspace=2.2)
+    fig = plt.figure(figsize=(W2, 8.0))
+    gs = fig.add_gridspec(3, 1, height_ratios=[1.2, 1.0, 1.0], hspace=0.55)
+    row2 = gs[1].subgridspec(1, 2, width_ratios=[2.3, 1], wspace=0.3)
+    row3 = gs[2].subgridspec(1, 3, wspace=0.62)
+    LS = {"Xenium": "-", "bead array": "--", "Visium": ":"}
 
-    # a: heat map test x (platform, class), compact clones of 100 cells (real lesion shapes where they fit, else growth model)
-    ax = fig.add_subplot(gs[0, :])
+    # a: heat map test x (platform, class), growth-model clones of 100 cells
+    ax = fig.add_subplot(gs[0])
     tests = [t for t in ["T1", "T2", "T3", "T4", "T5", "T6", "T6cov"] if (fpr["test"] == t).any()]
     d100 = fpr[(fpr["size"] == 100) & (fpr["generator"] == "fpp")]
     plats = [p for p in PLATFORMS if (d100["platform"] == p).any()]
-    cols, M = [], []
-    for p in plats:
-        for c in CLASSES:
-            cols.append((p, c))
+    cols = [(p, c) for p in plats for c in CLASSES]
     P = pooled(d100[d100["gene_class"].isin(CLASSES)], ["test", "platform", "gene_class"])
     M = np.full((len(tests), len(cols)), np.nan)
     for _, r in P.iterrows():
@@ -267,146 +281,164 @@ def fig3_naive() -> tuple[plt.Figure, pd.DataFrame]:
             M[tests.index(r["test"]), cols.index((r["platform"], r["gene_class"]))] = r["rate"]
             rows.append({"panel": "a", **r.to_dict(), "generator": "fpp", "size": 100})
     short = {"foreign": "foreign\ngenes", "foreign_score": "foreign\nscores", "intrinsic_high": "intrinsic\nhigh I", "intrinsic_low": "intrinsic\nlow I"}
-    im = _heat(ax, M, [METHOD[t][3] for t in tests], [short[c] for _, c in cols], vmax=70)
+    _heat(ax, M, [METHOD[t][3] for t in tests], [short[c] for _, c in cols], vmax=70)
     for k, p in enumerate(plats):
         n_sec = d100[d100["platform"] == p]["section"].nunique()
         ax.text(k * 4 + 1.5, -0.75, f"{p} ({n_sec} section{'s' if n_sec != 1 else ''})", ha="center", va="bottom", fontsize=SIZES[0])
         if k:
             ax.axvline(k * 4 - 0.5, color="white", lw=3)
-    ax.set_title("False-positive rate (%) at α = 0.05 for compact null clones of 100 cells; nominal value 5", pad=20)
+    ax.set_title("False-positive rate (%) at α = 0.05, growth-model null clones of 100 cells (nominal: 5)", pad=20)
     style.letter(ax, "a", dx=-0.3, dy=1.16)
 
     # b: genes passing 5% FDR for one null clone
-    ax = fig.add_subplot(gs[1, :5])
+    ax = fig.add_subplot(row2[0])
     b = fpr[(fpr["test"] == "T2") & (fpr["gene_class"] == "all") & (fpr["size"] == 100) & fpr["generator"].isin(["scattered", "fpp", "transplant_D6"])]
-    secs = b[["platform", "dataset", "section"]].drop_duplicates().sort_values(["platform", "dataset", "section"]).reset_index(drop=True)
+    secs = b[["platform", "dataset", "section"]].drop_duplicates()
+    secs["o"] = secs["platform"].map({"Visium": 0, "Xenium": 1, "bead array": 2})
+    secs = secs.sort_values(["o", "dataset", "section"]).reset_index(drop=True)
     off = {"scattered": -0.24, "fpp": 0.0, "transplant_D6": 0.24}
-    gm = {"scattered": ("o", "white"), "fpp": ("s", style.ORANGE), "transplant_D6": ("D", style.ORANGE)}
-    for g, d in b.groupby("generator"):
+    gm = {"scattered": ("o", "white", "scattered"), "fpp": ("s", style.ORANGE, "growth model"), "transplant_D6": ("D", "white", "lesion shapes")}
+    for g in ("scattered", "fpp", "transplant_D6"):
+        d = b[b["generator"] == g]
         x = d["section"].map({s: i for i, s in enumerate(secs["section"])}).to_numpy() + off[g]
-        pct = 100 * d["bh_hits_median"] / d["n_genes"]
-        p90 = 100 * d["bh_hits_p90"] / d["n_genes"]
+        pct, p90 = 100 * d["bh_hits_median"] / d["n_genes"], 100 * d["bh_hits_p90"] / d["n_genes"]
         ax.vlines(x, pct, p90, color=style.ORANGE, lw=0.9)
-        ax.scatter(x, pct, marker=gm[g][0], s=16, facecolor=gm[g][1], edgecolor=style.ORANGE, lw=0.9, zorder=3, label=GENERATOR_LABEL[g])
+        ax.scatter(x, pct, marker=gm[g][0], s=15, facecolor=gm[g][1], edgecolor=style.ORANGE, lw=0.9, zorder=3, label=gm[g][2])
         rows += [{"panel": "b", "section": s, "platform": p, "generator": g, "test": "T2", "size": 100, "bh_hits_median": m, "bh_hits_p90": q, "n_genes": n}
                  for s, p, m, q, n in zip(d["section"], d["platform"], d["bh_hits_median"], d["bh_hits_p90"], d["n_genes"])]
-    bounds = secs.groupby("platform", sort=False).apply(lambda t: (t.index.min(), t.index.max()), include_groups=False)
-    for p, (i0, i1) in bounds.items():
-        ax.text((i0 + i1) / 2, -0.2, p, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=SIZES[1])
-        if i0:
-            ax.axvline(i0 - 0.5, color=GREY, lw=0.4)
-    ax.set_xticks(range(len(secs)), [str(i + 1) for i in range(len(secs))])
-    ax.set_xlabel("section", labelpad=12)
+    for p, t_ in secs.groupby("platform", sort=False):
+        ax.text(t_.index.to_numpy().mean(), -0.3, p, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=SIZES[1])
+        if t_.index.min():
+            ax.axvline(t_.index.min() - 0.5, color=GREY, lw=0.4)
+    ax.set_xticks(range(len(secs)), [short_name(s).replace("breast ", "br ").replace("lung ", "lu ").replace("xenograft", "xeno").replace("colorectal", "CRC").replace("stomach", "stom").replace("Barrett", "BE")
+                                    for s in secs["section"]], rotation=45, ha="right", rotation_mode="anchor")
     ax.set_ylabel("genes passing 5% FDR for one\nnull clone (% of tested genes)")
     ax.set_ylim(-2, None)
-    ax.legend(loc="upper right", handletextpad=0.2, borderaxespad=0.1)
-    ax.set_title("What an analyst would see (correct value: 0)")
-    style.letter(ax, "b", dx=-0.3)
+    ax.legend(loc="upper right", handletextpad=0.2, borderaxespad=0.2)
+    ax.set_title("Genes called for one null clone (correct value: 0)")
+    style.letter(ax, "b", dx=-0.2)
 
-    # c: P-P curves, Xenium, compact clones of 100 cells
-    ax = fig.add_subplot(gs[1, 6:9])
+    # c: P-P curves, growth-model clones of 100 cells, all sections
+    ax = fig.add_subplot(row2[1])
     c = fpr[(fpr["size"] == 100) & (fpr["generator"] == "fpp") & (fpr["gene_class"] == "all")]
-    for t in ["T2", "T5", "T6"]:
+    for t in ["T2", "T6", "T5"]:
         dd = c[c["test"] == t]
         if dd.empty:
             continue
         x, y = pp_curve(dd["p_hist"])
         col, mk, ls, lab = METHOD[t]
         ax.plot(x, y, color=col, ls=ls, marker=mk, ms=2.5, markevery=4, label=lab.split(" (")[0])
-        rows += [{"panel": "c", "test": t, "p": a, "share_below": v} for a, v in zip(x, y)]
+        rows += [{"panel": "c", "test": t, "p": a_, "share_below": v} for a_, v in zip(x, y)]
     ax.plot([0, 1], [0, 1], color=DARK, lw=0.7, ls=(0, (4, 3)))
     ax.set_xlim(0, 1), ax.set_ylim(0, 1.02)
     ax.set_xlabel("p-value"), ax.set_ylabel("share of null tests below")
-    ax.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.0)
-    ax.set_title("Null p-values, all sections")
-    style.letter(ax, "c", dx=-0.42)
+    ax.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.2)
+    ax.set_title("Null p-values")
+    style.letter(ax, "c", dx=-0.36)
 
     # d: rate against clone size (growth-model clones)
-    ax = fig.add_subplot(gs[1, 9:])
+    ax = fig.add_subplot(row3[0])
     dsz = fpr[(fpr["test"] == "T2") & (fpr["generator"] == "fpp") & (fpr["gene_class"] == "all")]
     Pz = pooled(dsz, ["platform", "size"])
     for p, d in Pz.groupby("platform"):
         d = d.sort_values("size")
-        ax.errorbar(d["size"], d["rate"], yerr=[d["rate"] - d["lo"], d["hi"] - d["rate"]], color=style.ORANGE, marker=PLATFORM_MARKER[p], ms=4,
-                    ls={"Xenium": "-", "bead array": "--", "Visium": ":"}[p], capsize=1.5, label=p)
+        ax.errorbar(d["size"], d["rate"], yerr=[d["rate"] - d["lo"], d["hi"] - d["rate"]], color=style.ORANGE, marker=PLATFORM_MARKER[p], ms=4, ls=LS[p], capsize=1.5,
+                    mfc="white" if p != "Xenium" else style.ORANGE)
+        off_, ha_, at = {"Xenium": ((-7, 5), "right", -1), "Visium": ((-4, 7), "right", -1), "bead array": ((-2, 9), "right", -2)}[p]
+        at = max(at, -len(d))
+        ax.annotate(p, (d["size"].iloc[at], d["rate"].iloc[at]), xytext=off_, textcoords="offset points", va="center", ha=ha_, fontsize=SIZES[1], color="#A84A02")
         rows += [{"panel": "d", **r} for r in d.to_dict("records")]
     ax.set_xscale("log")
     sizes = sorted(dsz["size"].unique())
     ax.set_xticks(sizes, [f"{int(s):,}" for s in sizes])
     ax.minorticks_off()
+    ax.set_xlim(18, 2300)
     style.nominal(ax)
     ax.set_ylim(0, None)
     ax.set_xlabel("cells per clone"), ax.set_ylabel("false-positive rate (%)")
-    ax.legend(loc="upper left", handlelength=2.6, borderaxespad=0.0)
     ax.set_title("Clone size")
-    style.letter(ax, "d", dx=-0.42)
+    style.letter(ax, "d", dx=-0.34)
 
-    # e: rate against compactness, one point per section x generator x size
-    ax = fig.add_subplot(gs[2, :6])
+    # e: rate against compactness, one point per section x generator
+    ax = fig.add_subplot(row3[1])
     e = fpr[(fpr["test"] == "T2") & (fpr["gene_class"] == "all") & (fpr["size"] == 100)]
-    for p, d in e.groupby("platform"):
-        ax.scatter(d["same_clone_frac"], 100 * d["fpr05"], marker=PLATFORM_MARKER[p], s=14, facecolor="none", edgecolor=style.ORANGE, lw=0.8, label=p)
+    for p in [q for q in PLATFORMS if (e["platform"] == q).any()]:
+        d = e[e["platform"] == p]
+        ax.scatter(d["same_clone_frac"], 100 * d["fpr05"], marker=PLATFORM_MARKER[p], s=13, facecolor="none", edgecolor=style.ORANGE, lw=0.8, label=p)
         rows += [{"panel": "e", "platform": p, "section": s, "generator": g, "same_clone_frac": x, "rate": 100 * y}
                  for s, g, x, y in zip(d["section"], d["generator"], d["same_clone_frac"], d["fpr05"])]
-    style.nominal(ax, label=True)
-    ax.set_xlim(-0.03, 1.0), ax.set_ylim(0, None)
-    ax.set_xlabel("share of a cell's neighbours in the same clone (mean over the null clones of one condition)")
+    style.nominal(ax)
+    ax.set_xlim(-0.04, 1.0), ax.set_ylim(0, None)
+    ax.set_xlabel("share of neighbours in the same clone")
     ax.set_ylabel("false-positive rate (%)")
-    ax.legend(loc="upper left", handletextpad=0.2, borderaxespad=0.0)
-    ax.set_title("Compactness: 100-cell null clones from every generator")
-    style.letter(ax, "e", dx=-0.2)
+    ax.legend(loc="upper left", handletextpad=0.1, borderaxespad=0.1)
+    ax.set_title("Compactness")
+    style.letter(ax, "e", dx=-0.34)
 
-    # f: by gene class, primary generator
-    ax = fig.add_subplot(gs[2, 7:])
+    # f: by gene class, both compact generators
+    ax = fig.add_subplot(row3[2])
     f = fpr[(fpr["test"] == "T2") & (fpr["size"] == 100) & fpr["generator"].isin(["transplant_D6", "fpp"]) & fpr["gene_class"].isin(CLASSES)]
     Pf = pooled(f, ["generator", "gene_class"])
-    for g, d in Pf.groupby("generator"):
-        d = d.set_index("gene_class").reindex(CLASSES).dropna(subset=["rate"])
-        y = np.array([CLASSES.index(k) for k in d.index]) + (0.14 if g == "fpp" else -0.14)
-        ax.errorbar(d["rate"], y, xerr=[d["rate"] - d["lo"], d["hi"] - d["rate"]], fmt=gm[g][0], color=style.ORANGE, ms=4, capsize=1.5, label=GENERATOR_LABEL[g])
+    for g in ("fpp", "transplant_D6"):
+        d = Pf[Pf["generator"] == g].set_index("gene_class").reindex(CLASSES).dropna(subset=["rate"])
+        y = np.array([CLASSES.index(k) for k in d.index]) + (-0.15 if g == "fpp" else 0.15)
+        ax.errorbar(d["rate"], y, xerr=[d["rate"] - d["lo"], d["hi"] - d["rate"]], fmt=gm[g][0], color=style.ORANGE, mfc=gm[g][1], ms=4, capsize=1.5, label=gm[g][2])
         rows += [{"panel": "f", "generator": g, "gene_class": k, **r} for k, r in d.to_dict("index").items()]
-    ax.set_yticks(range(len(CLASSES)), [CLASS_LABEL[c] for c in CLASSES])
+    ax.set_yticks(range(len(CLASSES)), [short[c] for c in CLASSES])
     ax.invert_yaxis()
     style.nominal(ax, axis="x")
     ax.set_xlim(0, None)
-    ax.set_xlabel("false-positive rate (%), label permutation")
-    ax.legend(loc="lower right", handletextpad=0.2, borderaxespad=0.0)
-    ax.set_title("Gene class, all sections pooled")
-    style.letter(ax, "f", dx=-0.62)
+    ax.set_xlabel("false-positive rate (%)")
+    ax.legend(loc="lower right", handletextpad=0.2, borderaxespad=0.1)
+    ax.set_title("Gene class")
+    style.letter(ax, "f", dx=-0.5)
     return fig, pd.DataFrame(rows)
 
 
 # ----------------------------------------------------------------------------- Figure 4: mechanism
 def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
-    """Shows: the false-positive rate before and after each correction, one line per section, and foreign
-    against intrinsic genes (E3)."""
+    """Shows: the false-positive rate in three data states (as released, thinned to nucleus depth, nucleus only),
+    foreign against intrinsic genes per section, and the variance inflation of clone means: against Moran's I,
+    as a predictor of each gene's false-positive rate, and as effective sample size against clone size (E3)."""
     style.apply()
     fpr = pd.read_parquet(RESULTS / "E3" / "tables" / "fpr.parquet")
     gen = "transplant_D6"
     d = fpr[(fpr["size"] == 100) & (fpr["generator"] == gen)]
     rows = []
-    fig, axes = plt.subplots(1, 3, figsize=(W2, 2.9), gridspec_kw={"wspace": 0.5, "width_ratios": [1.15, 1.15, 0.9]})
-    arms = [("as_released", "T2", "as\nreleased"), ("depth_matched", "T2", "thinned to\nnucleus depth"), ("nucleus_only", "T2", "nucleus\nonly")]
+    vif_f = RESULTS / "E3" / "tables" / "variance_inflation.parquet"
+    has_vif = vif_f.exists()
+    fig = plt.figure(figsize=(W2, 5.9 if has_vif else 2.9))
+    gs = fig.add_gridspec(2 if has_vif else 1, 3, hspace=0.6, wspace=0.55)
+    arms = [("as_released", "T2", "as\nreleased"), ("depth_matched", "T2", "thinned"), ("nucleus_only", "T2", "nucleus\nonly")]
     nuc_secs = sorted(d[d["data_state"] == "nucleus_only"]["section"].unique())
-    for ax, classes, title, let in ((axes[0], ["foreign", "foreign_score"], "Foreign genes and scores", "a"), (axes[1], ["intrinsic_high"], "Intrinsic genes, high Moran's I", "b")):
+    for j, (classes, title) in enumerate(((["foreign", "foreign_score"], "Foreign genes and scores"), (["intrinsic_high"], "Intrinsic genes, high Moran's I"))):
+        ax = fig.add_subplot(gs[0, j])
+        ends = []
         for k, sec in enumerate(nuc_secs):
             ys = []
-            for st_, t, _ in arms:
-                g = d[(d["section"] == sec) & (d["data_state"] == st_) & (d["test"] == t) & d["gene_class"].isin(classes)]
+            for st_, t_, _ in arms:
+                g = d[(d["section"] == sec) & (d["data_state"] == st_) & (d["test"] == t_) & d["gene_class"].isin(classes)]
                 r = gates._pooled(g)
                 ys.append(100 * r[0] if r[3] else np.nan)
-                rows.append({"panel": let, "section": sec, "arm": st_, "test": t, "classes": "+".join(classes), "rate": ys[-1], "n_tests": int(g["n_tests"].sum())})
+                rows.append({"panel": "a", "section": sec, "arm": st_, "test": t_, "classes": "+".join(classes), "rate": ys[-1], "n_tests": int(g["n_tests"].sum())})
             ax.plot(range(len(arms)), ys, marker="os"[k % 2], color=style.ORANGE, mfc="white" if k else style.ORANGE)
-            ax.annotate(sec.replace("Xenium_breast_", "breast "), (len(arms) - 1, ys[-1]), xytext=(5, 0), textcoords="offset points", va="center", fontsize=SIZES[1], color="#A84A02")
-        ax.set_xticks(range(len(arms)), [a[2] for a in arms])
-        ax.set_xlim(-0.3, len(arms) - 0.25)
+            ends.append((ys[-1], short_name(sec)))
+        ends.sort()
+        lo_, hi_ = ends[0][0], ends[-1][0]
+        gap = 0.07 * max(v for v, _ in ends) * 1.6
+        for i, (y, text) in enumerate(ends):
+            yl = y if len(ends) == 1 else (min(y, hi_ - gap) if i == 0 else max(y, lo_ + gap))
+            ax.annotate(text, (len(arms) - 1, y), xytext=(len(arms) - 0.82, yl), textcoords="data", va="center", fontsize=SIZES[1], color="#A84A02")
+        ax.set_xticks(range(len(arms)), [a_[2] for a_ in arms])
+        ax.set_xlim(-0.3, len(arms) + 0.25)
         style.nominal(ax)
         ax.set_ylim(0, None)
         ax.set_ylabel("false-positive rate (%)")
         ax.set_title(title)
-        style.letter(ax, let, dx=-0.26)
+        if j == 0:
+            style.letter(ax, "a", dx=-0.3)
 
-    ax = axes[2]
+    ax = fig.add_subplot(gs[0, 2])
     rel = d[(d["data_state"] == "as_released") & (d["test"] == "T2")]
     k = 0
     for sec, g in rel.groupby("section"):
@@ -416,7 +448,7 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
         i = gates._pooled(g[g["gene_class"].isin(["intrinsic_high", "intrinsic_low"])])[0]
         p = g["platform"].iloc[0]
         ax.plot([0, 1], [100 * f, 100 * i], marker=PLATFORM_MARKER[p], color=style.ORANGE, lw=0.8, ms=4, mfc="white")
-        rows.append({"panel": "c", "section": sec, "platform": p, "foreign": 100 * f, "intrinsic": 100 * i})
+        rows.append({"panel": "b", "section": sec, "platform": p, "foreign": 100 * f, "intrinsic": 100 * i})
         k += 1
     ax.set_xticks([0, 1], ["foreign\ngenes", "intrinsic\ngenes"])
     ax.set_xlim(-0.35, 1.35)
@@ -426,7 +458,56 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
     handles = [plt.Line2D([], [], color=style.ORANGE, marker=PLATFORM_MARKER[p], mfc="white", ms=4, lw=0.8, label=p) for p in PLATFORMS if p in set(rel["platform"])]
     ax.legend(handles=handles, loc="upper left", handletextpad=0.3, borderaxespad=0.0)
     ax.set_title(f"By section (n = {k})")
-    style.letter(ax, "c", dx=-0.36)
+    style.letter(ax, "b", dx=-0.3)
+    if not has_vif:
+        return fig, pd.DataFrame(rows)
+
+    v = pd.read_parquet(vif_f)
+    v = v[np.isfinite(v["vif"]) & (v["vif"] > 0)]
+    v100 = v[(v["generator"] == "fpp") & (v["size"] == 100)]
+    ax = fig.add_subplot(gs[1, 0])
+    for p in [q for q in PLATFORMS if (v100["platform"] == q).any()]:
+        dd = v100[v100["platform"] == p]
+        ax.scatter(dd["moran_i"], dd["vif"], s=3, marker=PLATFORM_MARKER[p], facecolor="none", edgecolor=DARK, lw=0.35, alpha=0.55, label=p, rasterized=True)
+    ax.axhline(1, color=DARK, lw=0.7, ls=(0, (4, 3)))
+    ax.set_yscale("log")
+    ax.set_xlabel("Moran's I of the gene"), ax.set_ylabel("variance inflation of the clone mean")
+    ax.legend(loc="lower right", handletextpad=0.1, borderaxespad=0.1, markerscale=2.5)
+    ax.set_title("Autocorrelation")
+    style.letter(ax, "c", dx=-0.3)
+    rows += [{"panel": "c", "section": s, "gene_class": c, "moran_i": m, "vif": x} for s, c, m, x in zip(v100["section"], v100["gene_class"], v100["moran_i"], v100["vif"])]
+
+    ax = fig.add_subplot(gs[1, 1])
+    ok = v100[np.isfinite(v100["fpr_predicted"])]
+    ax.scatter(100 * ok["fpr_predicted"], 100 * ok["fpr_observed"], s=3, facecolor="none", edgecolor=style.ORANGE, lw=0.35, alpha=0.55, rasterized=True)
+    lim = float(100 * max(ok["fpr_predicted"].max(), ok["fpr_observed"].max())) * 1.03
+    ax.plot([0, lim], [0, lim], color=DARK, lw=0.7, ls=(0, (4, 3)))
+    ax.set_xlim(0, lim), ax.set_ylim(0, lim)
+    ax.set_xlabel("rate predicted from variance inflation (%)"), ax.set_ylabel("observed false-positive rate (%)")
+    ax.set_title(f"Prediction per gene (n = {len(ok):,})")
+    style.letter(ax, "d", dx=-0.3)
+    rows += [{"panel": "d", "section": s, "gene": g, "fpr_predicted": 100 * a_, "fpr_observed": 100 * b_} for s, g, a_, b_ in zip(ok["section"], ok["gene"], ok["fpr_predicted"], ok["fpr_observed"])]
+
+    ax = fig.add_subplot(gs[1, 2])
+    e = v[(v["generator"] == "fpp") & v["gene_class"].isin(["intrinsic_high", "intrinsic_low"]) & v["dataset"].isin(["S2", "D5"])]
+    med = e.groupby(["dataset", "gene_class", "size"])["n_eff"].median().reset_index()
+    names = {"S2": "breast Xenium", "D5": "bead array"}
+    for (ds, cls_), dd in med.groupby(["dataset", "gene_class"]):
+        dd = dd.sort_values("size")
+        ax.plot(dd["size"], dd["n_eff"], color=DARK, marker="o" if ds == "S2" else "^", ms=4, ls="-" if cls_ == "intrinsic_high" else "--",
+                mfc=DARK if cls_ == "intrinsic_high" else "white")
+        ax.annotate(f"{names[ds]}, {'high' if cls_ == 'intrinsic_high' else 'low'} I", (dd["size"].iloc[-1], dd["n_eff"].iloc[-1]), xytext=(4, 0), textcoords="offset points",
+                    va="center", fontsize=SIZES[1], color=GREY)
+        rows += [{"panel": "e", "dataset": ds, "gene_class": cls_, "size": s, "n_eff_median": x} for s, x in zip(dd["size"], dd["n_eff"])]
+    sizes = sorted(med["size"].unique())
+    ax.plot(sizes, sizes, color=DARK, lw=0.7, ls=(0, (4, 3)))
+    ax.set_xscale("log"), ax.set_yscale("log")
+    ax.set_xticks(sizes, [f"{int(s):,}" for s in sizes])
+    ax.minorticks_off()
+    ax.set_xlim(sizes[0] * 0.8, sizes[-1] * 18)
+    ax.set_xlabel("cells per clone"), ax.set_ylabel("effective sample size (median gene)")
+    ax.set_title("What a clone is worth")
+    style.letter(ax, "e", dx=-0.3)
     return fig, pd.DataFrame(rows)
 
 
@@ -512,36 +593,49 @@ def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
 # ----------------------------------------------------------------------------- Figure 6: positive control
 def fig6_control() -> tuple[plt.Figure, pd.DataFrame]:
     """Shows: for each Perturb-map lesion, the p-value of the stromal score under label permutation and under
-    geometry-preserving nulls, and the number of genes called per lesion (E6)."""
+    relocation nulls and matched local controls, and the share of genes called per lesion (E6)."""
     style.apply()
     les = pd.read_csv(RESULTS / "E6" / "tables" / "lesions.tsv", sep="\t")
-    les = les.sort_values(["knockout", "section", "lesion"]).reset_index(drop=True)
-    fig, axes = plt.subplots(1, 2, figsize=(W2, 0.19 * len(les) + 1.3), gridspec_kw={"wspace": 0.12}, sharey=True)
+    ret = pd.read_csv(RESULTS / "E6" / "tables" / "retention.tsv", sep="\t")
+    sel = str(ret["selected_null"].iloc[0])
+    shown = list(dict.fromkeys(["N0", sel, "N2", "N4"]))
+    les["grp"] = les["knockout"].map(lambda k: 0 if k == "Tgfbr2" else (2 if k.startswith("KP") else 1))
+    les = les.sort_values(["grp", "knockout", "section", "lesion"]).reset_index(drop=True)
+    fig, axes = plt.subplots(1, 2, figsize=(W2, 0.2 * len(les) + 1.5), gridspec_kw={"wspace": 0.1}, sharey=True)
     y = np.arange(len(les))
+    filled = {"N0": True, "N1": False, "N2": False, "N3": False, "N4": True}
+    logp = {n: -np.log10(les[f"p_score_{n}"].clip(lower=1e-3)) for n in shown}
     ax = axes[0]
-    for n, dx in (("N0", 0), ("N2", 0), ("N4", 0)):
+    ax.hlines(y, np.nanmin(np.vstack(list(logp.values())), 0), np.nanmax(np.vstack(list(logp.values())), 0), color=GREY, lw=0.6, zorder=1)
+    for n in shown:
         col, mk, ls, lab = METHOD[n]
-        v = -np.log10(les[f"p_score_{n}"].clip(lower=1e-4))
-        ax.scatter(v, y, marker=mk, s=18, facecolor=col if n != "N2" else "white", edgecolor=col, lw=0.9, zorder=3, label=lab)
-    lo = -np.log10(les[["p_score_N0", "p_score_N2", "p_score_N4"]].clip(lower=1e-4)).min(1)
-    hi = -np.log10(les[["p_score_N0", "p_score_N2", "p_score_N4"]].clip(lower=1e-4)).max(1)
-    ax.hlines(y, lo, hi, color=GREY, lw=0.6, zorder=1)
+        ax.scatter(logp[n], y, marker=mk, s=18, facecolor=col if filled[n] else "white", edgecolor=col, lw=0.9, zorder=3, label=lab)
     ax.axvline(-np.log10(0.05), color=DARK, lw=0.7, ls=(0, (4, 3)))
-    ax.set_yticks(y, [f"{r['lesion']} · {r['section']} · {r['n_spots']} spots" for _, r in les.iterrows()])
+    ax.set_yticks(y, [f"{r['lesion']} ({r['n_spots']} spots)" for _, r in les.iterrows()])
+    for g_, name in ((0, "Tgfbr2"), (1, "other"), (2, "control (KP)")):
+        idx = np.flatnonzero(les["grp"].to_numpy() == g_)
+        if len(idx):
+            ax.text(-0.52, idx.mean(), name, transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=SIZES[1], color=GREY)
+            if idx.min() > 0:
+                for a_ in axes:
+                    a_.axhline(idx.min() - 0.5, color=GREY, lw=0.4)
     ax.invert_yaxis()
-    ax.set_xlabel("−log10 p, stromal score (dashed: p = 0.05)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.2, -0.16), ncol=1, handletextpad=0.2)
+    ax.set_xlabel("−log10 p of the stromal score (dashed: p = 0.05)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.14), ncol=2, handletextpad=0.2, columnspacing=1.0)
     ax.set_title("Collagen and fibroblast score per lesion")
-    style.letter(ax, "a", dx=-0.9)
+    style.letter(ax, "a", dx=-0.62)
     ax = axes[1]
-    for n in ("N0", "N2", "N4"):
+    share = {n: (100 * les[f"genes_p05_{n}"] / les["n_genes_tested"]).where(les[f"p_score_{n}"].notna()) for n in shown}
+    ax.hlines(y, np.nanmin(np.vstack(list(share.values())), 0), np.nanmax(np.vstack(list(share.values())), 0), color=GREY, lw=0.6, zorder=1)
+    for n in shown:
         col, mk, ls, lab = METHOD[n]
-        ax.scatter(100 * les[f"genes_bh05_{n}"] / les["n_genes_tested"], y, marker=mk, s=18, facecolor=col if n != "N2" else "white", edgecolor=col, lw=0.9, zorder=3)
-    ax.hlines(y, 0, 100 * les[["genes_bh05_N0", "genes_bh05_N2", "genes_bh05_N4"]].max(1) / les["n_genes_tested"], color=GREY, lw=0.6, zorder=1)
-    ax.set_xlabel("genes passing 5% FDR (% of tested genes)")
-    ax.set_title("Genes called per lesion")
+        ax.scatter(share[n], y, marker=mk, s=18, facecolor=col if filled[n] else "white", edgecolor=col, lw=0.9, zorder=3)
+    ax.axvline(5, color=DARK, lw=0.7, ls=(0, (4, 3)))
+    ax.set_xlim(0, None)
+    ax.set_xlabel("genes with p ≤ 0.05 (% of tested genes; dashed: 5%)")
+    ax.set_title("Genes differing per lesion")
     style.letter(ax, "b", dx=-0.06)
-    return fig, les
+    return fig, les.drop(columns=["grp"])
 
 
 # ----------------------------------------------------------------------------- extended data

@@ -83,6 +83,11 @@ def environment_report(cfg: dict) -> dict:
     lines += ["", "Arms disabled by missing software: " + ("resolVI (scvi-tools, no GPU), cellAdmix, smiDE, SPLIT, C-SIDE (R not installed), ligand-receptor test T7 (liana not installed), "
               "scanpy/squidpy/spatialdata loaders (replaced by the minimal readers in `io.py`)." if missing else "none.")]
     (REPORTS / "ENVIRONMENT.md").write_text("\n".join(lines) + "\n")
+    pip_name = {"sklearn": "scikit-learn", "yaml": "pyyaml"}
+    env_yml = ["# Resolved versions of the environment that produced the results in this repository (written by run.py).",
+               "name: spaceclones", "channels:", "  - conda-forge", "dependencies:", f"  - python={info['python']}", "  - pip", "  - pip:"]
+    env_yml += [f"      - {pip_name.get(k, k)}=={v}" for k, v in vers.items() if v]
+    (PROJECT / "environment.yml").write_text("\n".join(env_yml) + "\n")
     (RESULTS / "environment.json").write_text(json.dumps(info, indent=1))
     return info
 
@@ -207,6 +212,12 @@ def apply_gates(st: dict, upto: str = "G4") -> None:
     if upto == "G2":
         return state.save(st)
     if st["steps"].get("E4", {}).get("status") in ("done", "partial", "failed", "skipped"):
+        cal, pw = _read(RESULTS / "E4" / "tables" / "calibration.parquet", "parquet"), _read(RESULTS / "E4" / "tables" / "power.parquet", "parquet")
+        if cal is not None and pw is not None and len(cal):                  # selection by the fixed rule, from the tables
+            import e4
+
+            (RESULTS / "E4" / "tables" / "selection.json").write_text(json.dumps(e4.select(cal, pw), indent=1, default=float))
+            e4.derive_tables()
         g = gates.g3(_read(RESULTS / "E4" / "tables" / "selection.json", "json"))
         st["verdicts"]["H4"], st["flags"]["null_quality"], st["flags"]["selected_null"] = g["H4"], g["null_quality"], g["selected_null"]
     if upto == "G3":
@@ -228,6 +239,22 @@ def literature_check(st: dict) -> None:
         f.write_text(json.dumps(r, indent=1))
     st["flags"]["preempted"] = bool(r.get("preempted", False))
     state.save(st)
+
+
+def reproducibility(log) -> None:
+    """results/reproducibility.json: run the unit tests and record what was and was not re-executed."""
+    import subprocess
+
+    try:
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", str(PROJECT / "tests"), "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=900, cwd=PROJECT)
+        passed, tail = r.returncode == 0, (r.stdout.strip().splitlines() or [""])[-1]
+    except Exception as e:
+        passed, tail = False, f"pytest could not be run: {type(e).__name__}: {e}"
+    log(f"pytest: {tail}")
+    (RESULTS / "reproducibility.json").write_text(json.dumps({
+        "pytest_passed": bool(passed), "pytest_summary": tail, "make_all_from_clean_checkout": False,
+        "note": "the unit tests and `python run.py --finalise` were executed at the end of the run; `make all` from a clean checkout was not, because raw files were "
+                "fetched through the session's GEO client and not by workflows/fetch.py. E3 was run twice with the same seeds and gave identical rates (results/E3/tables/rerun_check.json)."}, indent=1))
 
 
 # ----------------------------------------------------------------------------- the sequence
@@ -260,6 +287,7 @@ def main(finalise_only: bool = False) -> dict:
         log(f"controller error: {type(e).__name__}: {e}\n{traceback.format_exc()}")
         st["outcome"], st["direction"] = "F_INTERNAL", "T"
         state.save(st)
+    reproducibility(log)
     from . import finalise
 
     out = finalise.run(log)

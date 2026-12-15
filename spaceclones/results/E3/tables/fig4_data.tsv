@@ -1,0 +1,20 @@
+panel	section	arm	test	classes	rate	n_tests	platform	foreign	intrinsic
+a	Xenium_breast_Rep1	as_released	T2	foreign+foreign_score	10.142857142857142	4200.0			
+a	Xenium_breast_Rep1	depth_matched	T2	foreign+foreign_score	7.214285714285714	4200.0			
+a	Xenium_breast_Rep1	nucleus_only	T2	foreign+foreign_score	6.476190476190475	4200.0			
+a	Xenium_breast_Rep2	as_released	T2	foreign+foreign_score	10.35	4000.0			
+a	Xenium_breast_Rep2	depth_matched	T2	foreign+foreign_score	8.025	4000.0			
+a	Xenium_breast_Rep2	nucleus_only	T2	foreign+foreign_score	5.825	4000.0			
+a	Xenium_breast_Rep1	as_released	T2	intrinsic_high	48.11585365853659	16400.0			
+a	Xenium_breast_Rep1	depth_matched	T2	intrinsic_high	38.44512195121951	16400.0			
+a	Xenium_breast_Rep1	nucleus_only	T2	intrinsic_high	36.4390243902439	16400.0			
+a	Xenium_breast_Rep2	as_released	T2	intrinsic_high	54.73456790123456	16200.0			
+a	Xenium_breast_Rep2	depth_matched	T2	intrinsic_high	44.29012345679013	16200.0			
+a	Xenium_breast_Rep2	nucleus_only	T2	intrinsic_high	41.31481481481482	16200.0			
+b	GSM9269161_BE_section2						bead array	4.905	7.053370786516854
+b	GSM9539170_Proximal_stomach						bead array	4.725	6.515
+b	KP_1						Visium	5.949999999999999	20.805
+b	KP_2						Visium	7.38235294117647	18.240000000000002
+b	KP_3						Visium	11.214285714285714	20.855
+b	Xenium_breast_Rep1						Xenium	9.0	29.478658536585368
+b	Xenium_breast_Rep2						Xenium	8.555555555555555	33.03703703703704

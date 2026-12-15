@@ -51,19 +51,53 @@ def g1(h1: pd.DataFrame | None) -> dict:
 
 
 # ----------------------------------------------------------------------------- G2
+UNIT_KEYS = ["section", "data_state", "generator", "size", "test", "null", "scenario"]
+
+
+def _units(d: pd.DataFrame) -> dict | None:
+    """Per-unit (null clone) rejection and test counts of the rows of ``d``, summed over gene classes within a
+    condition: {condition key: (rejected, tested)}. None if the table carries no per-unit counts."""
+    if "rej_units" not in d.columns or d["rej_units"].isna().any():
+        return None
+    keys = [k for k in UNIT_KEYS if k in d.columns]
+    out = {}
+    for key, g in d.groupby(keys, sort=True, dropna=False):
+        r = [np.asarray(json.loads(x), float) for x in g["rej_units"]]
+        n = [np.asarray(json.loads(x), float) for x in g["tests_units"]]
+        if len({len(x) for x in r}) != 1:
+            return None
+        out[key] = (np.sum(r, axis=0), np.sum(n, axis=0))
+    return out
+
+
+def interval_method(d: pd.DataFrame) -> str:
+    if d["section"].nunique() >= 3:
+        return "bootstrap over sections"
+    return "bootstrap over null clones within section" if _units(d) is not None else "Wilson interval on pooled test counts"
+
+
 def _pooled(d: pd.DataFrame) -> tuple[float, float, float, int]:
     """Pooled rate over rows (weights n_tests) with a 95% interval: bootstrap over sections when there are at
-    least three, a Wilson interval on the pooled counts otherwise (which ignores dependence between tests)."""
+    least three; otherwise bootstrap over null clones within each condition (tests of one clone stay together);
+    a Wilson interval on pooled counts only where per-clone counts are missing."""
     k, n = float((d["fpr05"] * d["n_tests"]).sum()), float(d["n_tests"].sum())
     if n == 0:
         return float("nan"), float("nan"), float("nan"), 0
     rate = k / n
     secs = d["section"].unique()
+    rng = np.random.default_rng(7)
+    units = None if len(secs) >= 3 else _units(d)
     if len(secs) >= 3:
-        rng = np.random.default_rng(7)
         per = d.assign(k=d["fpr05"] * d["n_tests"]).groupby("section")[["k", "n_tests"]].sum().to_numpy()
         i = rng.integers(len(per), size=(2000, len(per)))
         lo, hi = np.percentile(per[i, 0].sum(1) / per[i, 1].sum(1), [2.5, 97.5])
+    elif units is not None:
+        ks, ns = np.zeros(2000), np.zeros(2000)
+        for r, m in units.values():
+            i = rng.integers(len(r), size=(2000, len(r)))
+            ks += r[i].sum(1)
+            ns += m[i].sum(1)
+        lo, hi = np.percentile(ks / np.maximum(ns, 1), [2.5, 97.5])
     else:
         z = 1.96
         c = (rate + z * z / (2 * n)) / (1 + z * z / n)
@@ -87,26 +121,52 @@ def h2_statistic(fpr: pd.DataFrame, platform: str, data_state: str = "as_release
     usable = {c: v for c, v in cand.items() if c in ("foreign", "foreign_score") and v[3] > 0}
     cls = max(usable, key=lambda c: usable[c][0]) if usable else ("intrinsic_high" if cand["intrinsic_high"][3] > 0 else "all")
     r, lo, hi, ns = cand[cls]
-    out.update(gene_class=cls, rate=r, lo=lo, hi=hi, n_sections=ns,
+    out.update(gene_class=cls, rate=r, lo=lo, hi=hi, n_sections=ns, interval=interval_method(d[d["gene_class"] == cls]),
                by_class={c: {"rate": v[0], "lo": v[1], "hi": v[2], "n_sections": v[3]} for c, v in cand.items()})
     return out
 
 
 def _contrast(a: pd.DataFrame, b: pd.DataFrame, label: str) -> dict:
-    """Difference of pooled rates a - b with a 95% interval (bootstrap over shared sections when >= 3, normal
-    approximation on pooled counts otherwise)."""
+    """Difference of pooled rates a - b with a 95% interval: bootstrap over shared sections when there are at
+    least three; otherwise bootstrap over null clones (paired where both sides were measured on the same null
+    clones); a normal approximation on pooled counts only where per-clone counts are missing."""
     ra, rb = _pooled(a), _pooled(b)
     if ra[3] == 0 or rb[3] == 0:
         return {"contrast": label, "computed": False}
     diff = ra[0] - rb[0]
     secs = np.intersect1d(a["section"].unique(), b["section"].unique())
+    rng = np.random.default_rng(11)
+    ua, ub = (None, None) if len(secs) >= 3 else (_units(a), _units(b))
     if len(secs) >= 3:
-        rng = np.random.default_rng(11)
         pa = a.assign(k=a["fpr05"] * a["n_tests"]).groupby("section")[["k", "n_tests"]].sum().loc[secs].to_numpy()
         pb = b.assign(k=b["fpr05"] * b["n_tests"]).groupby("section")[["k", "n_tests"]].sum().loc[secs].to_numpy()
         i = rng.integers(len(secs), size=(2000, len(secs)))
         lo, hi = np.percentile(pa[i, 0].sum(1) / pa[i, 1].sum(1) - pb[i, 0].sum(1) / pb[i, 1].sum(1), [2.5, 97.5])
         how = "bootstrap over sections"
+    elif ua is not None and ub is not None:
+        # conditions are matched on (section, generator, size); the data state or gene class may differ between the sides
+        strip = lambda key, d: tuple(v for k, v in zip([k for k in UNIT_KEYS if k in d.columns], key) if k in ("section", "generator", "size"))
+        ma, mb = {strip(k, a): v for k, v in ua.items()}, {strip(k, b): v for k, v in ub.items()}
+        paired = set(ma) == set(mb) and len(ma) == len(ua) and len(mb) == len(ub) and all(len(ma[k][0]) == len(mb[k][0]) for k in ma)
+        ka, na, kb, nb = np.zeros(2000), np.zeros(2000), np.zeros(2000), np.zeros(2000)
+        if paired:
+            for key in ma:
+                i = rng.integers(len(ma[key][0]), size=(2000, len(ma[key][0])))
+                ka += ma[key][0][i].sum(1)
+                na += ma[key][1][i].sum(1)
+                kb += mb[key][0][i].sum(1)
+                nb += mb[key][1][i].sum(1)
+        else:
+            for (r, m) in ua.values():
+                i = rng.integers(len(r), size=(2000, len(r)))
+                ka += r[i].sum(1)
+                na += m[i].sum(1)
+            for (r, m) in ub.values():
+                i = rng.integers(len(r), size=(2000, len(r)))
+                kb += r[i].sum(1)
+                nb += m[i].sum(1)
+        lo, hi = np.percentile(ka / np.maximum(na, 1) - kb / np.maximum(nb, 1), [2.5, 97.5])
+        how = "bootstrap over null clones" + (", paired (same null clones on both sides)" if paired else "")
     else:
         na, nb = a["n_tests"].sum(), b["n_tests"].sum()
         se = np.sqrt(ra[0] * (1 - ra[0]) / na + rb[0] * (1 - rb[0]) / nb)
@@ -185,7 +245,9 @@ def g3(selection: dict | None) -> dict:
     q = selection["null_quality"]
     out.update(H4={"calibrated": "supported", "approximate": "inconclusive", "none": "refuted"}[q], null_quality=q,
                selected_null=selection["selected_null"], quality_by_null=selection["quality"], range_by_null=selection.get("range"),
-               power_at_20pct_size100=selection["power20"],
+               power_at_20pct_size100=selection["power20"], range_by_size=selection.get("range_by_size"),
+               size_specific_violation=selection.get("size_specific_violation"),
+               borderline=bool((selection.get("size_specific_violation") or {}).get(selection["selected_null"], False)),
                branch="E5 and E6 use the selected null" if q != "none" else "E5 and E6 use N4; results exploratory")
     return _write("G3", out)
 

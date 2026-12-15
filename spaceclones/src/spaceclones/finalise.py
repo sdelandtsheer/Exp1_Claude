@@ -69,10 +69,9 @@ def s_outcome(st: dict) -> str:
     lines = [f"Outcome code **{st['outcome']}**.", f"Direction **{st['direction']}**: {names.get(st['direction'], '')}."]
     try:
         g2 = _json("gates/G2.json")
-        s = max(g2["h2_statistics"], key=lambda r: r["n_sections"])
-        lines.append(f"The single most important number: with real lesion shapes placed at random on real tissue, the label-permutation test at a nominal 5% "
-                     f"gave a false-positive rate of {pct(s['rate'])} (95% interval {pct(s['lo'])} to {pct(s['hi'])}; {s['platform']}, {s['n_sections']} sections, "
-                     f"gene class: {s['gene_class'].replace('_', ' ')}, the H2 statistic of gate G2).")
+        stats_ = "; ".join(f"{s['platform']} {pct(s['rate'])} (95% interval {pct(s['lo'])} to {pct(s['hi'])}; {s['n_sections']} sections; {s['gene_class'].replace('_', ' ')})" for s in g2["h2_statistics"])
+        lines.append("The single most important number is the H2 statistic of gate G2: with real lesion shapes placed at random on real tissue, where no clonal effect exists, "
+                     f"the label-permutation test at a nominal 5% rejected: {stats_}.")
     except Exception:
         lines.append("The main false-positive rate is not available because gate G2 could not be computed.")
     return " ".join(lines)
@@ -352,7 +351,11 @@ def handover(st: dict) -> str:
     out += ["", "## What to check first", "",
             "- The verdict of gate G1 (H1) rests on in-vitro barcode clusters; see DEVIATIONS.md.",
             "- Borderline flags in `results/gates/G1.json` and `G2.json`.",
-            "- The depth-matched arm of E3 (whole-cell counts thinned to nucleus depth) was added to the protocol's design; it does not enter any gate."]
+            "- The depth-matched arm of E3 (whole-cell counts thinned to nucleus depth) and the variance-inflation supplement were added to the protocol's design; they enter no gate.",
+            "- E6 takes Perturb-map lesions labelled 'KP' as control lesions. This was inferred from the depositors' annotation; the paper was not read in full. Confirm it.",
+            "- `results/E1/tables/shape_templates.parquet` holds relative cell coordinates of the real clones used as shapes (D1, D6; no licence stated). Remove it from the repository if a licence turns out to forbid redistribution; E1 regenerates it.",
+            "- The statement that SpaceBar's in-vitro sample was fixed after one to two divisions comes from the Methods of the published paper (read in full).",
+            "- The selection rule of gate G3 pools clone sizes; `results/gates/G3.json` (range_by_size, size_specific_violation) shows the rates by size."]
     return "\n".join(out) + "\n"
 
 

@@ -1,0 +1,6 @@
+file	bytes	sha256	source
+GSE326431_RAW.tar	245760	7293fc0e4d293f928af2bc686a501d7d30ed924a12b170bc52f9cb8b0bf2a463	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE326nnn/GSE326431/suppl/GSE326431_RAW.tar
+GSE327687_Puck_230425_34.matched.digital_expression_barcodes.tsv.gz	251085	d00522adfe88b0fcceca178554ab14ac26491089ebd5fbf3af305c6258b70e4a	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327687/suppl/GSE327687_Puck_230425_34.matched.digital_expression_barcodes.tsv.gz
+GSE327687_Puck_230425_34.matched.digital_expression_features.tsv.gz	169822	83537416a997492c32810706cdf26a236b2cf9448c7c437fff74dbed3e66658a	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327687/suppl/GSE327687_Puck_230425_34.matched.digital_expression_features.tsv.gz
+GSE327687_Puck_230425_34.matched.digital_expression_matrix.mtx.gz	37014108	dced7cec2fcd444acd73748cdc09c117873aa25272ca772db7f742444f726aaa	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327687/suppl/GSE327687_Puck_230425_34.matched.digital_expression_matrix.mtx.gz
+GSE327687_RAW.tar	512000	e15409a2f9d01aaddd4c2b398629ee693e8a2098f05b3ec588014f6f92140289	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327687/suppl/GSE327687_RAW.tar

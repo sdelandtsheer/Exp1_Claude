@@ -25,25 +25,22 @@ def reference_means(ref_clones: list[np.ndarray], Y: np.ndarray) -> np.ndarray:
     return np.asarray(M @ Y) / n[:, None]
 
 
-def _mask(clone, n) -> np.ndarray:
-    m = np.zeros(n, dtype=bool)
-    m[clone] = True
-    return m
+def n1_from_pool(pool_means: np.ndarray, B: int = 199) -> np.ndarray:
+    """N1: re-growth by first-passage percolation with matched size. ``pool_means`` holds the means of fpp clones
+    of the same size grown in the same section; the first B form the reference.
+
+    Reference clones may share cells with the observed clone. Excluding those that do looks harmless but makes the
+    test anti-conservative as soon as the clone is a sizeable part of the section, because the references are then
+    drawn from everywhere except where the clone is (seen in the pilot of E4; see DEVIATIONS.md)."""
+    return pool_means[:B]
 
 
-def n1_from_pool(clone, pool_M, pool_means, B=199) -> np.ndarray:
-    """N1: re-growth by first-passage percolation with matched size. ``pool_M``/``pool_means`` describe a pool
-    of fpp clones of the same size grown in the same section; the first B that share no cell with the observed
-    clone form the reference (reference clones overlapping the observed clone would carry its effect)."""
-    overlap = np.asarray(pool_M @ _mask(clone, pool_M.shape[1]).astype(np.float32)).ravel()
-    return pool_means[np.flatnonzero(overlap == 0)[:B]]
-
-
-def n2_transplant(clone, xy, tree, unit, Y, rng, B=199, rotate=True) -> np.ndarray:
-    """N2: the clone's own shape placed at B random positions and orientations, never on the observed clone
-    itself (N3: the same without rotation, i.e. a rigid shift)."""
+def n2_transplant(clone, xy, tree, unit, Y, rng, B=199, rotate=True, max_placements: int = 6000) -> np.ndarray:
+    """N2: the clone's own shape placed at B random positions and orientations (N3: the same without rotation,
+    i.e. a rigid shift). At most ``max_placements`` placements are tried, so a shape that rarely fits elsewhere
+    in the section returns fewer than B references. Placements may overlap the observed clone (see N1)."""
     tpl = cl.make_template(xy[clone], unit)
-    ref = cl.gen_transplant([tpl], xy, tree, unit, B, rng, rotate=rotate, forbidden=_mask(clone, len(xy)))
+    ref = cl.gen_transplant([tpl], xy, tree, unit, B, rng, rotate=rotate, max_placements=max_placements)
     return reference_means(ref, Y) if ref else np.empty((0, Y.shape[1]))
 
 
