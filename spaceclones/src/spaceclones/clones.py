@@ -73,6 +73,16 @@ def gen_scattered(n_eligible: int, n: int, n_clones: int, rng) -> list[np.ndarra
     return [rng.choice(n_eligible, size=n, replace=False) for _ in range(n_clones)]
 
 
+def gen_scattered_sets(n_eligible: int, n: int, k: int, n_sets: int, rng) -> list[list[np.ndarray]]:
+    """Sets of k mutually disjoint scattered labels of n cells each: k * n cells drawn without replacement and
+    split at random. Independent scattered draws are almost never disjoint, so sets are built directly."""
+    out = []
+    for _ in range(n_sets):
+        cells = rng.choice(n_eligible, size=k * n, replace=False)
+        out.append([cells[i * n:(i + 1) * n] for i in range(k)])
+    return out
+
+
 def _fpp_one(indptr, indices, src: int, n: int, rng) -> np.ndarray | None:
     """First-passage growth: Dijkstra with i.i.d. Exp(1) edge weights, stopped after n cells."""
     dist = {src: 0.0}

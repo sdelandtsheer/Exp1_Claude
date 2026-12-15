@@ -1,0 +1,29 @@
+{
+ "status": "done",
+ "run_at": "2026-12-15, between gates G2 and G4",
+ "tools": ["Consensus semantic search (abstract level)", "PubMed search (abstract level)"],
+ "queries": [
+  "null model clone spatial transcriptomics lineage permutation",
+  "spatial lineage tracing heritability spatial autocorrelation test",
+  "clonal differential expression spatial transcriptomics segmentation error"
+ ],
+ "pubmed_queries": [
+  "clone spatial transcriptomics null model permutation (from 2024): 0 records",
+  "spatial lineage tracing heritability spatial autocorrelation (from 2024): 1 record",
+  "clonal differential expression spatial transcriptomics segmentation (from 2024): 0 records",
+  "(clone OR clonal OR lineage) AND \"spatial transcriptomics\" AND (null OR permutation OR pseudoreplication) (from 2025/06): 9 records"
+ ],
+ "rule": "A result pre-empts the project if it both uses clone or lineage labels in spatial transcriptomic data and proposes or evaluates a test or null that preserves the spatial structure of clones.",
+ "preempted": false,
+ "preempting_work": null,
+ "judged_from": "titles and abstracts only; no full text was read for this step",
+ "records_screened": "30 Consensus records (27 unique) and 10 PubMed records",
+ "nearest_records_for_human_check": [
+  {"title": "Detection of Somatic Point Mutations Directly from Spatial Transcriptomics Enables in vivo Spatiotemporal Lineage Tracing", "first_author": "Yang", "year": 2026, "venue": "bioRxiv", "why_near": "lineage labels in spatial data and 'lineage-coupled expression changes'; the abstract names no spatial null for clones", "found_by": "Consensus, queries 1 and 2"},
+  {"title": "Inferring gene expression profiles of tumor clones", "first_author": "Darvish Shafighi", "year": 2026, "venue": "Bioinformatics", "why_near": "differential expression between clones in spot-level spatial data with a Bayesian criterion; the abstract names no spatial null", "found_by": "Consensus, query 3"},
+  {"title": "Spatial mitochondrial lineage tracing uncovers a premetastatic niche and microenvironment associated fate switching in osteosarcoma", "first_author": "Xue", "year": 2026, "venue": "bioRxiv", "why_near": "tests the spatial coherence of clones by spatial autocorrelation; that is a test of clone geometry, not a geometry-preserving null for expression", "found_by": "Consensus, query 2"},
+  {"title": "Virtual lineages: in silico lineage tracing from single-cell and spatial transcriptomes", "first_author": "Lin", "year": 2026, "venue": "bioRxiv", "why_near": "infers clones from heritable expression in spatial data, so inferred clones would inherit spatial structure of expression; no null for clone-level tests in the abstract", "found_by": "Consensus, query 2"},
+  {"title": "Steller: a high-resolution platform for spatial clonal tracing of mammalian brain development", "first_author": "Li", "year": 2026, "venue": "bioRxiv", "why_near": "a further clone-labelled spatial dataset type; no test or null in the abstract", "found_by": "Consensus, query 1"}
+ ],
+ "already_in_protocol_section_15": ["Kinsler 2026 (SpaceBar)", "Mitchel 2026 (cellAdmix)", "Vasconcelos 2026 (smiDE)", "Ergen 2026 (resolVI)", "Yang 2025 (MisTIC)", "Jia 2026 (SPACE-seq)", "Jones 2026 (KP-Tracer spatial)", "Bracht 2025 (SUMMIT)", "Schlueter 2025 (PORCELAN)"]
+}

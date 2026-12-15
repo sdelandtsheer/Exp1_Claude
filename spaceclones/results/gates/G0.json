@@ -1,0 +1,22 @@
+{
+ "gate": "G0",
+ "question": "What do the admitted data allow?",
+ "inputs": [
+  "results/admission.tsv"
+ ],
+ "substrates": [
+  "S1",
+  "D5",
+  "S2",
+  "D6"
+ ],
+ "clone_labelled": [
+  "D1",
+  "D6"
+ ],
+ "clone_labelled_with_expression": [
+  "D6"
+ ],
+ "route": "FULL",
+ "branch": "run all experiments"
+}

@@ -1,0 +1,207 @@
+{
+ "gate": "G2",
+ "question": "Are naive tests miscalibrated on real tissue (H2), why (H3), and do corrections suffice?",
+ "inputs": [
+  "results/E3/tables/fpr.parquet"
+ ],
+ "thresholds": {
+  "H2 supported": ">= 15% on at least two platforms",
+  "H2 refuted": "<= 7.5% on every platform, at least two evaluated",
+  "H3": "at least two contrasts in the predicted direction (difference > 0 with a 95% interval excluding 0)",
+  "corrections_sufficient": "on every platform with H2 statistic >= 15%, a correction arm brings it to <= 7.5%"
+ },
+ "H2": "supported",
+ "H3": "inconclusive",
+ "corrections_sufficient": false,
+ "borderline": false,
+ "h2_statistics": [
+  {
+   "platform": "Visium",
+   "test": "T2",
+   "generator": "transplant_D6",
+   "data_state": "as_released",
+   "gene_class": "foreign_score",
+   "rate": 0.3283333333333333,
+   "lo": 0.25,
+   "hi": 0.415,
+   "n_sections": 3,
+   "by_class": {
+    "foreign": {
+     "rate": 0.0775,
+     "lo": 0.0595,
+     "hi": 0.11214285714285714,
+     "n_sections": 3
+    },
+    "foreign_score": {
+     "rate": 0.3283333333333333,
+     "lo": 0.25,
+     "hi": 0.415,
+     "n_sections": 3
+    },
+    "intrinsic_high": {
+     "rate": 0.3070125,
+     "lo": 0.293375,
+     "hi": 0.32065,
+     "n_sections": 4
+    },
+    "all": {
+     "rate": 0.19212664277180405,
+     "lo": 0.18049043062200956,
+     "hi": 0.20373508353221956,
+     "n_sections": 4
+    }
+   },
+   "best_corrected_rate": 0.06769230769230769
+  },
+  {
+   "platform": "Xenium",
+   "test": "T2",
+   "generator": "transplant_D6",
+   "data_state": "as_released",
+   "gene_class": "foreign_score",
+   "rate": 0.2375,
+   "lo": 0.20930912707381388,
+   "hi": 0.2681998746996698,
+   "n_sections": 2,
+   "by_class": {
+    "foreign": {
+     "rate": 0.08783783783783784,
+     "lo": 0.08160045596262158,
+     "hi": 0.09450293339135918,
+     "n_sections": 2
+    },
+    "foreign_score": {
+     "rate": 0.2375,
+     "lo": 0.20930912707381388,
+     "hi": 0.2681998746996698,
+     "n_sections": 2
+    },
+    "intrinsic_high": {
+     "rate": 0.24539964476021314,
+     "lo": 0.12827416666666666,
+     "hi": 0.39036190476190474,
+     "n_sections": 6
+    },
+    "all": {
+     "rate": 0.1565209940017138,
+     "lo": 0.09149947916666666,
+     "hi": 0.23112732095490715,
+     "n_sections": 6
+    }
+   },
+   "best_corrected_rate": 0.12125
+  },
+  {
+   "platform": "bead array",
+   "test": "T2",
+   "generator": "transplant_D6",
+   "data_state": "as_released",
+   "gene_class": "foreign_score",
+   "rate": 0.0975,
+   "lo": 0.07882680292525769,
+   "hi": 0.12002033312741738,
+   "n_sections": 2,
+   "by_class": {
+    "foreign": {
+     "rate": 0.04815,
+     "lo": 0.04609502909025361,
+     "hi": 0.050291753923105774,
+     "n_sections": 2
+    },
+    "foreign_score": {
+     "rate": 0.0975,
+     "lo": 0.07882680292525769,
+     "hi": 0.12002033312741738,
+     "n_sections": 2
+    },
+    "intrinsic_high": {
+     "rate": 0.08282208588957055,
+     "lo": 0.07778,
+     "hi": 0.0869120654396728,
+     "n_sections": 5
+    },
+    "all": {
+     "rate": 0.06320219966159052,
+     "lo": 0.060416991426344505,
+     "hi": 0.0663691026827012,
+     "n_sections": 5
+    }
+   }
+  }
+ ],
+ "h3_contrasts": [
+  {
+   "contrast": "foreign genes minus intrinsic genes (as released)",
+   "computed": true,
+   "rate_a": 0.057250922509225095,
+   "rate_b": 0.18960889570552147,
+   "difference": -0.13235797319629639,
+   "lo": -0.18311320732501424,
+   "hi": -0.07438125781704602,
+   "n_sections": 7,
+   "interval": "bootstrap over sections",
+   "predicted_direction": false
+  },
+  {
+   "contrast": "foreign genes and scores: as released minus nucleus-only",
+   "computed": true,
+   "rate_a": 0.1024390243902439,
+   "rate_b": 0.061585365853658536,
+   "difference": 0.04085365853658536,
+   "lo": 0.03247807674475968,
+   "hi": 0.04922924032841104,
+   "n_sections": 2,
+   "interval": "normal approximation on pooled counts (fewer than three sections; ignores dependence)",
+   "predicted_direction": true
+  },
+  {
+   "contrast": "Slide-seq minus Slide-tags on the same tumours",
+   "computed": false,
+   "reason": "dataset D4 unreachable"
+  }
+ ],
+ "correction_arms": [
+  {
+   "platform": "Visium",
+   "arm": "orm_filter",
+   "test": "T2",
+   "gene_class": "foreign",
+   "rate": 0.07115384615384615,
+   "n_sections": 2
+  },
+  {
+   "platform": "Visium",
+   "arm": "orm_filter+covariate",
+   "test": "T6cov",
+   "gene_class": "foreign",
+   "rate": 0.06769230769230769,
+   "n_sections": 2
+  },
+  {
+   "platform": "Xenium",
+   "arm": "nucleus_only",
+   "test": "T2",
+   "gene_class": "foreign_score",
+   "rate": 0.12125,
+   "n_sections": 2
+  },
+  {
+   "platform": "Xenium",
+   "arm": "orm_filter",
+   "test": "T2",
+   "gene_class": "intrinsic_high",
+   "rate": 0.5674774774774775,
+   "n_sections": 2
+  },
+  {
+   "platform": "Xenium",
+   "arm": "orm_filter+covariate",
+   "test": "T6cov",
+   "gene_class": "intrinsic_high",
+   "rate": 0.21022522522522522,
+   "n_sections": 2
+  }
+ ],
+ "partial": false,
+ "branch": "E4 in full"
+}

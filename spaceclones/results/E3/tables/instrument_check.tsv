@@ -1,0 +1,125 @@
+dataset	section	platform	test	fpr05	n_tests	data_state	passed	n_sets	clone_size	se_over_sets
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T1	0.043	40000	as_released	True			
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T2	0.05095	40000	as_released	True			
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T5	0.0492	40000	as_released	True			
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T6	0.04575	40000	as_released	True			
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T6cov	0.045725	40000	as_released	True			
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T3	0.04700000000000001	4000	as_released	True	20.0	100.0	0.003170588522490323
+D5	GSM9269159_Mouse_xenograft_spatial	bead array	T4	0.04775	4000	as_released	True	20.0	100.0	0.0032540460644363478
+D5	GSM9269160_BE_section1	bead array	T1	0.042525	40000	as_released	True			
+D5	GSM9269160_BE_section1	bead array	T2	0.050325	40000	as_released	True			
+D5	GSM9269160_BE_section1	bead array	T5	0.0662	40000	as_released	True			
+D5	GSM9269160_BE_section1	bead array	T6	0.061525	40000	as_released	True			
+D5	GSM9269160_BE_section1	bead array	T3	0.04975000000000001	4000	as_released	True	20.0	100.0	0.003109302680327976
+D5	GSM9269160_BE_section1	bead array	T4	0.045750000000000006	4000	as_released	True	20.0	100.0	0.0030408404309196805
+D5	GSM9269161_BE_section2	bead array	T1	0.04311387900355872	56200	as_released	True			
+D5	GSM9269161_BE_section2	bead array	T2	0.048950177935943064	56200	as_released	True			
+D5	GSM9269161_BE_section2	bead array	T5	0.05329181494661922	56200	as_released	True			
+D5	GSM9269161_BE_section2	bead array	T6	0.04622775800711744	56200	as_released	True			
+D5	GSM9269161_BE_section2	bead array	T6cov	0.04619217081850534	56200	as_released	True			
+D5	GSM9269161_BE_section2	bead array	T3	0.04768683274021353	5620	as_released	True	20.0	100.0	0.0036365345119345484
+D5	GSM9269161_BE_section2	bead array	T4	0.052313167259786485	5620	as_released	True	20.0	100.0	0.0028293611329927456
+D5	GSM9269164_CRC_spatial	bead array	T1	0.04475	40000	as_released	True			
+D5	GSM9269164_CRC_spatial	bead array	T2	0.05015	40000	as_released	True			
+D5	GSM9269164_CRC_spatial	bead array	T5	0.0573	40000	as_released	True			
+D5	GSM9269164_CRC_spatial	bead array	T6	0.0525	40000	as_released	True			
+D5	GSM9269164_CRC_spatial	bead array	T6cov	0.0525	40000	as_released	True			
+D5	GSM9269164_CRC_spatial	bead array	T3	0.04875000000000001	4000	as_released	True	20.0	100.0	0.002687079220425424
+D5	GSM9269164_CRC_spatial	bead array	T4	0.0485	4000	as_released	True	20.0	100.0	0.004560990197199219
+D5	GSM9539170_Proximal_stomach	bead array	T1	0.04554817275747508	60200	as_released	True			
+D5	GSM9539170_Proximal_stomach	bead array	T2	0.04878737541528239	60200	as_released	True			
+D5	GSM9539170_Proximal_stomach	bead array	T5	0.06423588039867109	60200	as_released	True			
+D5	GSM9539170_Proximal_stomach	bead array	T6	0.05488372093023256	60200	as_released	True			
+D5	GSM9539170_Proximal_stomach	bead array	T6cov	0.054817275747508304	60200	as_released	True			
+D5	GSM9539170_Proximal_stomach	bead array	T3	0.04119601328903654	6020	as_released	True	20.0	100.0	0.003201149774938071
+D5	GSM9539170_Proximal_stomach	bead array	T4	0.04568106312292358	6020	as_released	True	20.0	100.0	0.0030854112327253673
+D6	KP_1	Visium	T1	0.05054502369668246	42200	as_released	True			
+D6	KP_1	Visium	T2	0.050687203791469196	42200	as_released	True			
+D6	KP_1	Visium	T5	0.05004739336492891	42200	as_released	True			
+D6	KP_1	Visium	T6	0.05063981042654028	42200	as_released	True			
+D6	KP_1	Visium	T6cov	0.05023696682464455	42200	as_released	True			
+D6	KP_1	Visium	T3	0.05165876777251185	4220	as_released	True	20.0	13.0	0.004279238114586216
+D6	KP_1	Visium	T4	0.05592417061611375	4220	as_released	True	20.0	13.0	0.0061850754337933736
+D6	KP_2	Visium	T1	0.05036697247706422	43600	as_released	True			
+D6	KP_2	Visium	T2	0.05098623853211009	43600	as_released	True			
+D6	KP_2	Visium	T5	0.05052752293577981	43600	as_released	True			
+D6	KP_2	Visium	T6	0.04878440366972477	43600	as_released	True			
+D6	KP_2	Visium	T6cov	0.04802752293577982	43600	as_released	True			
+D6	KP_2	Visium	T3	0.04541284403669725	4360	as_released	True	20.0	15.0	0.003821986103830863
+D6	KP_2	Visium	T4	0.05	4360	as_released	True	20.0	15.0	0.0030663417134637423
+D6	KP_3	Visium	T1	0.0484375	41600	as_released	True			
+D6	KP_3	Visium	T2	0.04771634615384615	41600	as_released	True			
+D6	KP_3	Visium	T5	0.04944711538461539	41600	as_released	True			
+D6	KP_3	Visium	T6	0.05024038461538462	41600	as_released	True			
+D6	KP_3	Visium	T6cov	0.05060096153846154	41600	as_released	True			
+D6	KP_3	Visium	T3	0.04807692307692307	4160	as_released	True	20.0	17.0	0.0033272126667158886
+D6	KP_3	Visium	T4	0.05096153846153846	4160	as_released	True	20.0	17.0	0.004147482567469314
+D6	KP_4	Visium	T1	0.0483	40000	as_released	True			
+D6	KP_4	Visium	T2	0.048325	40000	as_released	True			
+D6	KP_4	Visium	T5	0.049675	40000	as_released	True			
+D6	KP_4	Visium	T6	0.04885	40000	as_released	True			
+D6	KP_4	Visium	T6cov	0.048875	40000	as_released	True			
+D6	KP_4	Visium	T3	0.0455	4000	as_released	True	20.0	18.0	0.004244191076605393
+D6	KP_4	Visium	T4	0.04725	4000	as_released	True	20.0	18.0	0.0036178468443915208
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T1	0.04425	40000	as_released	True			
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T2	0.05165	40000	as_released	True			
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T5	0.049125	40000	as_released	True			
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T6	0.04655	40000	as_released	True			
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T3	0.0485	4000	as_released	True	20.0	100.0	0.0033265281411231453
+S1	GSM9509134_NSCLC_5k_L1_L1	Xenium	T4	0.051250000000000004	4000	as_released	True	20.0	100.0	0.002988464664778819
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T1	0.040975	40000	as_released	True			
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T2	0.0468	40000	as_released	True			
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T5	0.0494	40000	as_released	True			
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T6	0.0429	40000	as_released	True			
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T3	0.050749999999999997	4000	as_released	True	20.0	100.0	0.003522017215057004
+S1	GSM9509135_NSCLC_5k_L3_L3	Xenium	T4	0.05299999999999999	4000	as_released	True	20.0	100.0	0.0035429693166816115
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T1	0.042175	40000	as_released	True			
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T2	0.05045	40000	as_released	True			
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T5	0.051125	40000	as_released	True			
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T6	0.04675	40000	as_released	True			
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T3	0.04725	4000	as_released	True	20.0	100.0	0.003981453714940126
+S1	GSM9509136_NSCLC_5k_L5_L5	Xenium	T4	0.04575000000000001	4000	as_released	True	20.0	100.0	0.002975226660980727
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T1	0.045275	40000	as_released	True			
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T2	0.05045	40000	as_released	True			
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T5	0.0492	40000	as_released	True			
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T6	0.045025	40000	as_released	True			
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T3	0.05575	4000	as_released	True	20.0	100.0	0.0026968548933506736
+S1	GSM9509137_NSCLC_5k_L6_L6	Xenium	T4	0.053000000000000005	4000	as_released	True	20.0	100.0	0.002064741604835056
+S2	Xenium_breast_Rep1	Xenium	T1	0.045513513513513515	37000	as_released	True			
+S2	Xenium_breast_Rep1	Xenium	T2	0.05056756756756757	37000	as_released	True			
+S2	Xenium_breast_Rep1	Xenium	T5	0.04905405405405405	37000	as_released	True			
+S2	Xenium_breast_Rep1	Xenium	T6	0.04643243243243243	37000	as_released	True			
+S2	Xenium_breast_Rep1	Xenium	T6cov	0.0467027027027027	37000	as_released	True			
+S2	Xenium_breast_Rep1	Xenium	T3	0.0454054054054054	3700	as_released	True	20.0	100.0	0.0038502593845159984
+S2	Xenium_breast_Rep1	Xenium	T4	0.0491891891891892	3700	as_released	True	20.0	100.0	0.005066168607279791
+S2	Xenium_breast_Rep1	Xenium	T1	0.047837837837837835	37000	depth_matched	True			
+S2	Xenium_breast_Rep1	Xenium	T2	0.051351351351351354	37000	depth_matched	True			
+S2	Xenium_breast_Rep1	Xenium	T5	0.052513513513513514	37000	depth_matched	True			
+S2	Xenium_breast_Rep1	Xenium	T6	0.04881081081081081	37000	depth_matched	True			
+S2	Xenium_breast_Rep1	Xenium	T3	0.051621621621621615	3700	depth_matched	True	20.0	100.0	0.002701991371540836
+S2	Xenium_breast_Rep1	Xenium	T4	0.05216216216216217	3700	depth_matched	True	20.0	100.0	0.0028080465672450745
+S2	Xenium_breast_Rep1	Xenium	T1	0.0462972972972973	37000	nucleus_only	True			
+S2	Xenium_breast_Rep1	Xenium	T2	0.0497027027027027	37000	nucleus_only	True			
+S2	Xenium_breast_Rep1	Xenium	T5	0.053864864864864866	37000	nucleus_only	True			
+S2	Xenium_breast_Rep1	Xenium	T6	0.048027027027027026	37000	nucleus_only	True			
+S2	Xenium_breast_Rep1	Xenium	T3	0.05837837837837838	3700	nucleus_only	True	20.0	100.0	0.003773609568585202
+S2	Xenium_breast_Rep1	Xenium	T4	0.052162162162162164	3700	nucleus_only	True	20.0	100.0	0.004354005534226224
+S2	Xenium_breast_Rep2	Xenium	T1	0.0454945054945055	36400	as_released	True			
+S2	Xenium_breast_Rep2	Xenium	T2	0.04912087912087912	36400	as_released	True			
+S2	Xenium_breast_Rep2	Xenium	T5	0.049835164835164834	36400	as_released	True			
+S2	Xenium_breast_Rep2	Xenium	T6	0.046868131868131865	36400	as_released	True			
+S2	Xenium_breast_Rep2	Xenium	T6cov	0.04766483516483516	36400	as_released	True			
+S2	Xenium_breast_Rep2	Xenium	T3	0.045879120879120876	3640	as_released	True	20.0	100.0	0.0033177226580850213
+S2	Xenium_breast_Rep2	Xenium	T4	0.05494505494505495	3640	as_released	True	20.0	100.0	0.004384746566598972
+S2	Xenium_breast_Rep2	Xenium	T1	0.047362637362637364	36400	depth_matched	True			
+S2	Xenium_breast_Rep2	Xenium	T2	0.04939560439560439	36400	depth_matched	True			
+S2	Xenium_breast_Rep2	Xenium	T5	0.05195054945054945	36400	depth_matched	True			
+S2	Xenium_breast_Rep2	Xenium	T6	0.04802197802197802	36400	depth_matched	True			
+S2	Xenium_breast_Rep2	Xenium	T3	0.0510989010989011	3640	depth_matched	True	20.0	100.0	0.0033135294527249135
+S2	Xenium_breast_Rep2	Xenium	T4	0.05	3640	depth_matched	True	20.0	100.0	0.003862643327320162
+S2	Xenium_breast_Rep2	Xenium	T1	0.04552197802197802	36400	nucleus_only	True			
+S2	Xenium_breast_Rep2	Xenium	T2	0.05021978021978022	36400	nucleus_only	True			
+S2	Xenium_breast_Rep2	Xenium	T5	0.052582417582417586	36400	nucleus_only	True			
+S2	Xenium_breast_Rep2	Xenium	T6	0.048214285714285716	36400	nucleus_only	True			
+S2	Xenium_breast_Rep2	Xenium	T3	0.0510989010989011	3640	nucleus_only	True	20.0	100.0	0.0036771944128934086
+S2	Xenium_breast_Rep2	Xenium	T4	0.054120879120879116	3640	nucleus_only	True	20.0	100.0	0.004407787483044219

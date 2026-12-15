@@ -1,0 +1,149 @@
+{
+ "level": "L3",
+ "share_core_hours": 2.7968,
+ "projected_core_hours": {
+  "L3": 0.7855325754483541,
+  "L2": 0.261844191816118,
+  "L1": 0.047608034875657824
+ },
+ "wall_seconds": 1430.4717919826508,
+ "failed": [],
+ "tasks_planned": 19,
+ "tasks_done": 19,
+ "sections": [
+  "D5/GSM9269159_Mouse_xenograft_spatial",
+  "D5/GSM9269160_BE_section1",
+  "D5/GSM9269161_BE_section2",
+  "D5/GSM9269164_CRC_spatial",
+  "D5/GSM9539170_Proximal_stomach",
+  "D6/KP_1",
+  "D6/KP_2",
+  "D6/KP_3",
+  "D6/KP_4",
+  "S1/GSM9509134_NSCLC_5k_L1_L1",
+  "S1/GSM9509135_NSCLC_5k_L3_L3",
+  "S1/GSM9509136_NSCLC_5k_L5_L5",
+  "S1/GSM9509137_NSCLC_5k_L6_L6",
+  "S2/Xenium_breast_Rep1",
+  "S2/Xenium_breast_Rep2"
+ ],
+ "arms": [
+  "as_released",
+  "depth_matched",
+  "nucleus_only"
+ ],
+ "seconds_per_task": {
+  "GSM9269159_Mouse_xenograft_spatial[as_released]": 79.3,
+  "GSM9269160_BE_section1[as_released]": 102.2,
+  "GSM9269161_BE_section2[as_released]": 92.5,
+  "GSM9269164_CRC_spatial[as_released]": 65.0,
+  "GSM9539170_Proximal_stomach[as_released]": 50.3,
+  "KP_1[as_released]": 30.8,
+  "KP_2[as_released]": 30.7,
+  "KP_3[as_released]": 31.4,
+  "KP_4[as_released]": 31.6,
+  "GSM9509134_NSCLC_5k_L1_L1[as_released]": 166.0,
+  "GSM9509135_NSCLC_5k_L3_L3[as_released]": 917.9,
+  "GSM9509136_NSCLC_5k_L5_L5[as_released]": 179.7,
+  "GSM9509137_NSCLC_5k_L6_L6[as_released]": 176.6,
+  "Xenium_breast_Rep1[as_released]": 194.0,
+  "Xenium_breast_Rep1[depth_matched]": 217.0,
+  "Xenium_breast_Rep1[nucleus_only]": 189.2,
+  "Xenium_breast_Rep2[as_released]": 148.0,
+  "Xenium_breast_Rep2[depth_matched]": 177.9,
+  "Xenium_breast_Rep2[nucleus_only]": 155.8
+ },
+ "genes_by_class": {
+  "GSM9269159_Mouse_xenograft_spatial": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9269160_BE_section1": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9269161_BE_section2": {
+   "foreign": 100,
+   "intrinsic_high": 89,
+   "intrinsic_low": 89,
+   "foreign_score": 3
+  },
+  "GSM9269164_CRC_spatial": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9539170_Proximal_stomach": {
+   "foreign": 100,
+   "intrinsic_high": 100,
+   "intrinsic_low": 100,
+   "foreign_score": 1
+  },
+  "KP_1": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100,
+   "foreign": 10,
+   "foreign_score": 1
+  },
+  "KP_2": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100,
+   "foreign": 17,
+   "foreign_score": 1
+  },
+  "KP_3": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100,
+   "foreign": 7,
+   "foreign_score": 1
+  },
+  "KP_4": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9509134_NSCLC_5k_L1_L1": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9509135_NSCLC_5k_L3_L3": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9509136_NSCLC_5k_L5_L5": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "GSM9509137_NSCLC_5k_L6_L6": {
+   "intrinsic_high": 100,
+   "intrinsic_low": 100
+  },
+  "Xenium_breast_Rep1": {
+   "intrinsic_high": 82,
+   "intrinsic_low": 82,
+   "foreign": 19,
+   "foreign_score": 2
+  },
+  "Xenium_breast_Rep2": {
+   "intrinsic_high": 81,
+   "intrinsic_low": 81,
+   "foreign": 18,
+   "foreign_score": 2
+  }
+ },
+ "orm_removed": {
+  "GSM9269159_Mouse_xenograft_spatial": 77,
+  "GSM9269160_BE_section1": 0,
+  "GSM9269161_BE_section2": 272,
+  "GSM9269164_CRC_spatial": 4,
+  "GSM9539170_Proximal_stomach": 46,
+  "KP_1": 5,
+  "KP_2": 15,
+  "KP_3": 11,
+  "KP_4": 5,
+  "GSM9509134_NSCLC_5k_L1_L1": 0,
+  "GSM9509135_NSCLC_5k_L3_L3": 0,
+  "GSM9509136_NSCLC_5k_L5_L5": 0,
+  "GSM9509137_NSCLC_5k_L6_L6": 0,
+  "Xenium_breast_Rep1": 108,
+  "Xenium_breast_Rep2": 105
+ }
+}

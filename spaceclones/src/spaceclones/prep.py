@@ -41,6 +41,12 @@ class Prepared:
     covars: np.ndarray | None
     L_other: np.ndarray | None           # neighbour-expression covariate from non-eligible neighbours
     info: dict = field(default_factory=dict)
+    own_foreign: np.ndarray | None = None  # raw counts of the selected foreign genes in each eligible cell
+    nb_foreign: np.ndarray | None = None   # the same genes summed over the cell's non-eligible neighbours
+    n_other_nb: np.ndarray | None = None   # number of non-eligible neighbours of each eligible cell
+    el_idx: np.ndarray | None = None       # positions of the eligible cells in the section
+    sel_idx: np.ndarray | None = None      # positions of the selected genes in the section's gene list
+    score_cols: list = field(default_factory=list)   # (name, columns of `counts`) for each summed foreign score
     foreign_table: list = field(default_factory=list)
 
 
@@ -147,15 +153,17 @@ def prepare(a, cfg: dict, rng, max_candidates: int = 3000) -> Prepared:
     Y = stats.normalise(counts, totals[el], target)
     names = list(genes[sel])
     # summed foreign scores, one per neighbour type with at least two usable foreign genes
+    score_cols = []
     for t in sorted({r["neighbour_type"] for r in foreign}):
         cols = [i for i, r in enumerate(foreign) if r["neighbour_type"] == t]
         if len(cols) >= 2:
             s = np.asarray(counts[:, cols].sum(1))
             Y = np.hstack([Y, stats.normalise(s, totals[el], target)])
             names.append(f"score:{t}")
+            score_cols.append((f"score:{t}", cols))
             gclass = np.append(gclass, "foreign_score")
     # covariates
-    L_other = covars = None
+    L_other = covars = own_foreign = nb_foreign = None
     if (~eligible).any():
         non = sparse.diags((~eligible).astype(np.float32))
         nb_other = (adj_all[el] @ non @ X[:, sel]).toarray().astype(np.float32)
@@ -170,7 +178,27 @@ def prepare(a, cfg: dict, rng, max_candidates: int = 3000) -> Prepared:
             L_other = np.hstack([L_other, np.array(extra).T])
         nb_foreign = np.log1p(nb_other[:, :len(f_idx)].sum(1)) if len(f_idx) else np.zeros(n_el, np.float32)
         covars = np.c_[hetero, nb_foreign]
+        if len(f_idx):
+            own_foreign = np.asarray(counts[:, :len(f_idx)].sum(1)).ravel().astype(np.float64)
+            nb_foreign = nb_other[:, :len(f_idx)].sum(1).astype(np.float64)
+        else:
+            nb_foreign = None
     return Prepared(name=str(a.obs["section_id"].iloc[0]), dataset=a.uns["dataset"], platform=a.uns["platform"], flags=flags,
                     xy=xy, adj=adj, unit=unit, tree=cKDTree(xy), area=cl.cell_area(xy), Y=Y, genes=np.array(names, dtype=object),
                     gene_class=gclass, counts=counts, totals=totals[el], hetero=hetero, covars=covars, L_other=L_other,
-                    info=info, foreign_table=ftab)
+                    info=info, foreign_table=ftab, own_foreign=own_foreign, nb_foreign=nb_foreign,
+                    n_other_nb=hetero * deg_all, el_idx=el, sel_idx=sel, score_cols=score_cols)
+
+
+def with_counts(pr: Prepared, X_alt: sparse.csr_matrix, label: str) -> Prepared:
+    """The same section, cells, genes and scores with another count matrix (for example nucleus-only counts).
+    ``X_alt`` is cells x genes for the whole section, aligned with the matrix used by ``prepare``."""
+    import dataclasses
+
+    totals = np.asarray(X_alt.sum(1)).ravel().astype(np.float64)[pr.el_idx]
+    counts = X_alt[pr.el_idx][:, pr.sel_idx].tocsr()
+    target = float(np.median(totals[totals > 0]))
+    Y = stats.normalise(counts, totals, target)
+    for _, cols in pr.score_cols:
+        Y = np.hstack([Y, stats.normalise(np.asarray(counts[:, cols].sum(1)), totals, target)])
+    return dataclasses.replace(pr, Y=Y, counts=counts, totals=totals, L_other=None, flags=pr.flags + [label])

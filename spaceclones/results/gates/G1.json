@@ -1,0 +1,22 @@
+{
+ "gate": "G1",
+ "question": "Are real clones compact (H1)?",
+ "inputs": [
+  "results/E1/tables/h1_summary.tsv"
+ ],
+ "thresholds": {
+  "supported": "median same_clone_frac >= 0.5 for clones of >= 25 cells in at least two datasets",
+  "refuted": "median < 0.2 in every imaging dataset"
+ },
+ "verdict": "refuted",
+ "numbers": {
+  "D1": 0.157,
+  "D6": 0.603
+ },
+ "n_clones": {
+  "D1": 98,
+  "D6": 19
+ },
+ "borderline": true,
+ "branch": "E3 runs; the generator feeding H2 is transplant where shape templates exist, fpp otherwise"
+}

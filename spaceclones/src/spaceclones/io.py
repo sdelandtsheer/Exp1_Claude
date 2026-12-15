@@ -122,7 +122,12 @@ def load_xenium(h5_path, cells: pd.DataFrame, annotation: pd.DataFrame | None, m
     obs = pd.DataFrame(index=pd.Index(barcodes.astype(str), name="cell"))
     flags = list(meta.pop("flags", []))
     if annotation is not None:
-        ann = annotation.assign(Barcode=annotation["Barcode"].astype(str)).set_index("Barcode")["Cluster"]
+        bc = annotation["Barcode"]
+        if np.issubdtype(bc.dtype, np.number):               # numeric cell ids may have been stored as floats
+            bc = bc.astype("int64")
+        ann = annotation.assign(Barcode=bc.astype(str)).set_index("Barcode")["Cluster"]
+        if not ann.index.isin(obs.index).any():
+            raise ValueError("annotation barcodes do not match the matrix barcodes")
         obs["cell_type"] = ann.reindex(obs.index).fillna("Unlabeled").to_numpy()
         obs["eligible"] = obs["cell_type"].isin(malignant)
     else:
