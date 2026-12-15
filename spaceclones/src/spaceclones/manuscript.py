@@ -34,7 +34,7 @@ class Claims:
     def __init__(self):
         self.rows: list[dict] = []
 
-    def _add(self, text: str, value, source: str, row: str, what: str, figure: str) -> str:
+    def _add(self, text: str, value, source: str, row: str, what: str, figure: str = "") -> str:
         self.rows.append({"claim_id": f"C{len(self.rows) + 1:03d}", "text": text, "value": value, "what": what, "source": source, "row": row, "figure": figure})
         return text
 
@@ -175,18 +175,16 @@ class Writer:
         C, D, v, f = self.C, self.D, self.v, self.f
         d = self.design()
         h2 = {s["platform"]: s for s in self.h2()}
-        best = max(h2.values(), key=lambda s: s["rate"])
-        xen = h2.get("Xenium", best)
-        hi = self.p3("T2, growth-model clones of 100 cells, high-Moran genes, breast Xenium", dataset="S2", test="T2", generator="fpp", size=100, gene_class="intrinsic_high")
+        xen = h2.get("Xenium", max(h2.values(), key=lambda s: s["rate"]))
+        hi = self.p3("T2, lesion-shaped clones of 100 cells, high-Moran genes, breast Xenium", dataset="S2", test="T2", generator="transplant_D6", size=100, gene_class="intrinsic_high")
         t5 = self.p3("T5, compact clones of 100 cells, all genes", test="T5", generator="fpp", size=100, gene_class="all")
         mech = {"supported": "Misassignment contributed", "inconclusive": "Evidence that misassignment drives this was inconclusive", "refuted": "Misassignment did not explain this",
                 "not_evaluable": "The role of misassignment could not be evaluated"}[v["H3"]]
-        parts = ["Spatial transcriptomics now records which clone a cell belongs to, and studies ask whether clones differ in expression. Cells of a clone are neighbours: "
-                 "they share a microenvironment and each other's misassigned transcripts, so a test that treats them as independent may measure location.",
-                 f"We placed {d['n_clones']} null clones, including the shapes of real tumour lesions, on {d['n_sections']} sections from {d['n_platforms']} platforms, where no clonal effect exists by construction.",
-                 f"For lesion-shaped null clones of 100 cells, label permutation at a nominal 5% rejected {xen['text']} of true nulls for summed foreign-gene scores on Xenium, "
-                 f"and {hi} for spatially autocorrelated genes of the labelled cell type; rates rose with clone size and compactness.",
-                 f"{mech}: nucleus-only counts lowered the rate mostly by lowering depth, and each gene's rate followed from the variance inflation of clone means."]
+        parts = ["Spatial transcriptomics now records which clone a cell belongs to, and studies ask whether clones differ in expression. Cells of a clone are neighbours and share a microenvironment and misassigned transcripts, "
+                 "so a test that treats them as independent may measure location.",
+                 f"We placed {d['n_clones']} null clones, including the shapes of real tumour lesions, on {d['n_sections']} sections from {d['n_platforms']} platforms, where no clonal effect exists.",
+                 f"For lesion-shaped null clones of 100 cells, label permutation at a nominal 5% rejected {xen['text']} of true nulls for foreign-gene scores on Xenium and {hi} for spatially autocorrelated genes; rates rose with clone size and compactness.",
+                 f"{mech}: nucleus-only counts lowered rates mostly by lowering depth, and the variance inflation of clone means predicted each gene's rate."]
         try:
             sel = D.js("E4/tables/selection.json")
             n = sel["selected_null"]
@@ -194,15 +192,23 @@ class Writer:
                 lo, hi_ = sel["range"][n]
                 rng_ = C._add(f"{100 * lo:.1f} to {100 * hi_:.1f}%", f"{lo:.4f};{hi_:.4f}", "results/E4/tables/selection.json", f"range[{n}]", "range of pooled false-positive rates of the selected null", "Fig. 5")
                 pw = C.pct(sel["power20"][n], "results/E4/tables/selection.json", f"power20[{n}]", "power of the selected null at the 20% spike-in", figure="Fig. 5")
-                name = {"N1": "Regrowing clones under a growth model", "N2": "Relocating a clone's own shape", "N3": "Shifting a clone's own shape", "N4": "Matched local controls"}[n]
-                parts.append(f"{name} gave {rng_} across platforms and misspecified scenarios ({sel['null_quality']} by our fixed rule), detecting {pw} of 20% effects.")
+                name = {"N1": "Regrowing clones under a growth model", "N2": "Relocating a clone's own shape", "N3": "Relocating a clone's own shape", "N4": "Matched local controls"}[n]
+                cost = ""
+                try:
+                    r6 = D.tsv("E6/tables/retention.tsv")
+                    r6 = r6[r6["evaluable"]].iloc[0]
+                    k6 = C.num(round(r6["retained_share"] * r6["n_knockout_lesions"]), "results/E6/tables/retention.tsv", "retained_share x n_knockout_lesions", "knockout lesions confirmed by the selected null", figure="Fig. 6")
+                    n6 = C.num(r6["n_knockout_lesions"], "results/E6/tables/retention.tsv", "n_knockout_lesions", "knockout lesions tested", figure="Fig. 6")
+                    cost = f" and confirmed {k6} of {n6} lesions with a known phenotype"
+                except Exception:
+                    pass
+                parts.append(f"{name} gave {rng_} across platforms and misspecified scenarios ({sel['null_quality']} by our fixed rule) but detected only {pw} of 20% effects{cost}.")
             else:
                 parts.append("No relocation null stayed within 2 to 10% on every platform.")
         except Exception:
             parts.append("The comparison of nulls could not be completed.")
-        parts.append(f"Treating clones as replicates held {t5}. Clone-level claims need many clones as units, or a relocation null whose calibration is shown for the clone size at hand.")
-        text = " ".join(parts)
-        return text
+        parts.append(f"A test with clones as replicates stayed at {t5}. Clone-level claims need clones as units, or a relocation null whose calibration is shown for the clone size at hand.")
+        return " ".join(parts)
 
     def introduction(self) -> str:
         c = self.cite
@@ -227,7 +233,7 @@ class Writer:
 
             "We therefore measured the false-positive rate of clone-level tests directly. The instrument is the null clone: a set of cells of one type, chosen without regard to expression, with the size and shape of a clone. "
             "Any gene called for a null clone is a false positive, whatever its cause. We generated null clones by a growth model and by transplanting the shapes of real tumour lesions onto sections from three platforms, "
-            "ran seven tests, examined how much of the inflation is misassignment, and compared nulls that relocate the clone instead of shuffling its cells. Hypotheses, thresholds and the rules that turn results into verdicts were written "
+            "ran a panel of cell-level, clone-level and model-based tests, examined how much of the inflation is misassignment, and compared nulls that relocate the clone instead of shuffling its cells. Hypotheses, thresholds and the rules that turn results into verdicts were written "
             "down before the analysis in a protocol, and an autonomous AI agent executed it; the Methods and the deviation log say where the run departed from the plan.",
         ])
 
@@ -261,9 +267,9 @@ class Writer:
         return (f"We began with a lattice model in which nothing depends on the clone. Epithelial and stromal cells occupy a {n_lat} grid, stroma either in patches or at a density that varies by region; clones grow from random founders through epithelium; "
                 "a stromal signal is either ten-fold higher in stroma or absent from epithelium; and a fixed share of each cell's transcripts is moved to a neighbour. The naive test compares the mean signal of clone cells with that of all other epithelial cells.\n\n"
                 f"With 10% misassignment and a five-gene stromal score, the naive test rejected {reg} of true nulls when stromal density varied by region and {blo} when stroma lay in patches (Fig. 1c). A single graded gene in patchy tissue gave {one}, "
-                f"barely above nominal: the regime decides the size of the problem. Without misassignment the rate was {zero}, and for scattered labels of the same size it was {sc}, so both ingredients are needed in this model. "
+                f"barely above nominal: the regime decides the size of the problem. Without misassignment the rate was {zero}, and for a scattered label of the same size it was {sc} (one label in each of 300 tissues), so both ingredients are needed in this model. "
                 f"Larger clones were worse, from {s25} at 25 cells to {s400} at 400 (Fig. 1d). Ranking the clone against 199 clones re-grown elsewhere in the same tissue brought the rate to {geo}, at a price: a true 10% increase was detected in "
-                f"{pw_g} of regional tissues and {pw_b} of patchy ones. Our implementation reproduced the reference output of the protocol to within {diff} percentage points on every entry.\n\n"
+                f"{pw_g} of regional tissues and {pw_b} of patchy ones. " + ("Our implementation reproduced the reference output of the protocol exactly" if max(e0["max_abs_diff_vs_expected"].values()) == 0 else f"Our implementation reproduced the reference output of the protocol to within {diff} percentage points") + f" (largest difference {diff} points).\n\n"
                 "The model makes one assumption that real tissue need not honour: its epithelial expression has no spatial structure of its own. The rest of the paper asks what happens when it does.\n\n" + self.fig("fig1", cap))
 
     def res_regime(self) -> str:
@@ -294,8 +300,8 @@ class Writer:
         n_all = C.num(len(sp), ssrc, "all rows", "sections examined in E2")
         verdict = {"supported": "supported", "refuted": "refuted", "inconclusive": "inconclusive", "not_evaluable": "not evaluable"}[self.v["H1"]]
         cap = ("Real clones and real misassignment. **a**, Share of a cell's graph neighbours that belong to the same clone, for every real clone of at least 25 cells: barcode clusters of the SpaceBar in-vitro experiment (D1) and lesions of the Perturb-map tumours (D6); "
-               "bars are medians, n is the number of clones, grey marks are the medians of toy clones of 100 cells. **b**, Foreign genes as a share of the counts of an eligible cell, against the share of its neighbours that are of another type; one line per section with usable foreign genes, bins with at least 50 cells. "
-               "**c**, Effective misassignment rate per section (the share of a neighbour's transcripts that would have to be misassigned to produce the observed foreign counts), with 95% bootstrap intervals over cells; dotted lines mark the values used in the toy. The unit of replication is the clone in **a** and the cell in **b** and **c**.")
+               "bars are medians, n is the number of clones, grey marks are the medians of toy clones of 100 cells. **b**, Foreign genes as a share of the counts of an eligible cell, against the share of its neighbours that are of another type; one line per section with usable foreign genes; cells are binned as having no such neighbour or by quarter, and bins with fewer than 50 cells are not shown. "
+               "**c**, Effective misassignment rate per section (the slope of a cell's foreign counts on the foreign counts of its neighbours of other types), with 95% bootstrap intervals over cells; dotted lines mark the values used in the toy. The unit of replication is the clone in **a** and the cell in **b** and **c**.")
         return (f"Whether the toy's regime applies depends on how compact real clones are and how much real misassignment there is. Two clone-labelled datasets could be read. In the Perturb-map lung tumours ({c('Dhainaut 2022')}), where each lesion carries one perturbation barcode, "
                 f"the {h('D6', 'n_clones', 'lesions of at least 25 spots', '{:.0f}')} lesions of at least 25 spots had a median same-clone neighbour share of {h('D6', 'median_same_clone_frac', 'median same-clone neighbour share, D6')} "
                 f"(interquartile range {h('D6', 'q25', 'lower quartile, D6')} to {h('D6', 'q75', 'upper quartile, D6')}; Fig. 2a). For SpaceBar ({c('Kinsler 2026')}) only the in-vitro experiment is public at the level of cells; its "
@@ -306,9 +312,9 @@ class Writer:
                 f"Null clones of 100 cells had a median same-clone neighbour share of {s_fpp} when grown by first-passage percolation, {s_tr} when lesion shapes were transplanted, and {s_sc} when scattered; toy clones had {toy}. "
                 "Lesion-shaped null clones are therefore the closest available stand-in for real clones, and growth-model clones mark the compact end of the range.\n\n"
                 f"Misassignment was measured with foreign genes: genes essentially absent from the interior of the labelled cell type but expressed by another type. Their share of an eligible cell's counts rose with the share of its neighbours of another type on every section where they could be defined (Fig. 2b). "
-                f"In malignant cells of the two breast Xenium sections ({c('Janesick 2023')}) foreign genes made up {fs} of counts, which corresponds to an effective misassignment rate of {rho('S2', 'effective misassignment rate, breast Xenium')}; "
+                f"In malignant cells of the two breast Xenium sections ({c('Janesick 2023')}) foreign genes made up {fs} of counts, and the effective misassignment rate, the slope of a cell's foreign counts on those of its neighbours of other types, was {rho('S2', 'effective misassignment rate, breast Xenium')}; "
                 f"Visium tumour spots gave {rho('D6', 'effective misassignment rate, Visium')} and the bead-array sections of SUMMIT ({c('Bracht 2025')}) {rho('D5', 'effective misassignment rate, bead array')} (Fig. 2c). "
-                f"These values span the range used in the toy. On {n_no} of {n_all} sections no foreign gene could be tested, either because no cell types were available (the lung Xenium sections of {c('Bilous 2026')}) or because no gene met the definition.\n\n" + self.fig("fig2", cap))
+                f"These values are of the order used in the toy, although the toy's parameter, the share of all transcripts moved to a neighbour, is defined differently. On {n_no} of {n_all} sections no foreign gene could be tested, either because no cell types were available (the lung Xenium sections of {c('Bilous 2026')}) or because no gene met the definition.\n\n" + self.fig("fig2", cap))
 
     def res_naive(self) -> str:
         C, D, c = self.C, self.D, self.cite
@@ -341,8 +347,12 @@ class Writer:
         hits = C._add(f"{b['bh_hits_median'].min():.0f} to {b['bh_hits_median'].max():.0f}", ";".join(map(str, b["bh_hits_median"])), FPR, "dataset=S2, T2, transplant_D6, size 100, gene_class=all, bh_hits_median per section", "median genes passing 5% FDR for one null clone", "Fig. 3")
         ng = C._add(f"{b['n_genes'].min():.0f} to {b['n_genes'].max():.0f}", ";".join(map(str, b["n_genes"])), FPR, "same rows, n_genes", "genes tested per section, breast Xenium", "Fig. 3")
         dirn = D.tsv("E3/tables/direction.tsv")
-        dd = dirn[(dirn["data_state"] == "as_released") & (dirn["test"] == "T2") & (dirn["generator"] == "transplant_D6") & (dirn["size"] == 100) & (dirn["gene_class"] == "foreign")]
-        low = C.pct(dd["n_lower"].sum() / dd["n_sig"].sum(), "results/E3/tables/direction.tsv", "T2, transplant_D6, size 100, foreign genes, all platforms: sum n_lower / sum n_sig", "share of significant foreign genes that are lower in the null clone", 0, "Fig. 3")
+        def lower(gen, cls_):
+            dd = dirn[(dirn["data_state"] == "as_released") & (dirn["test"] == "T2") & (dirn["generator"] == gen) & (dirn["size"] == 100) & (dirn["gene_class"] == cls_)]
+            return C.pct(dd["n_lower"].sum() / dd["n_sig"].sum(), "results/E3/tables/direction.tsv", f"T2, {gen}, size 100, {cls_}, all platforms: sum n_lower / sum n_sig",
+                         f"share of significant {cls_} tests that are lower in the null clone, {gen}", 0, "Fig. 3")
+        low_s_fpp, low_s_tr, low_g_fpp, low_g_tr = lower("fpp", "foreign_score"), lower("transplant_D6", "foreign_score"), lower("fpp", "foreign"), lower("transplant_D6", "foreign")
+        n_tests = C.num(D.fpr["test"].nunique(), FPR, "distinct test", "tests run in E3")
         score_txt = ""
         try:
             cs = D.tsv("E3/tables/clone_score_null.tsv")
@@ -350,10 +360,11 @@ class Writer:
 
             def sh(gen, size, col="share_score_ge_2.0"):
                 x = cs[(cs["generator"] == gen) & (cs["size"] == size)]
-                return C.pct(np.average(x[col], weights=x["n_tests"]), "results/E3/tables/clone_score_null.tsv", f"generator={gen}, size={size}, gene_class=all, {col}, weighted by n_tests over {x['section'].nunique()} sections", f"share of genes with clone score of at least 2, {gen} {size}", 1, "Fig. 3")
-            score_txt = (f" The published SpaceBar rule also requires a clone score of at least 2, that is, a range of clone means twice its scrambled expectation. Across sets of 20 null clones this effect-size threshold was exceeded by "
-                         f"{sh('fpp', 25)} of genes at 25 cells, {sh('fpp', 100)} at 100 and {sh('fpp', 400)} at 400 for growth-model clones, by {sh('transplant_D6', 100)} for lesion shapes of 100 cells and by {sh('scattered', 100)} for scattered labels. "
-                         "The threshold thus protects small clones well and large compact clones less.")
+                return C.pct(np.average(x[col], weights=x["n_tests"]), "results/E3/tables/clone_score_null.tsv", f"generator={gen}, size={size}, gene_class=all, {col}, weighted by n_tests over {x['section'].nunique()} sections", f"share of genes meeting the clone-score rule, {gen} {size}", 1, "Fig. 3")
+            both = "share_score_ge_2.0_and_p_floor"
+            score_txt = (f" The published SpaceBar rule is stricter than a p-value: it calls a gene only if its clone score is at least 2, that is, the range of clone means is twice its scrambled expectation, and its scramble p-value survives a Bonferroni correction. "
+                         f"With 1,000 scrambles the smallest attainable p-value stands in for the second condition. Across sets of 20 null clones both conditions were met by {sh('fpp', 25, both)} of genes at 25 cells, {sh('fpp', 100, both)} at 100 and {sh('fpp', 400, both)} at 400 for growth-model clones, "
+                         f"by {sh('transplant_D6', 100, both)} for lesion shapes of 100 cells and by {sh('scattered', 100, both)} for scattered labels. The effect-size threshold removes much of the excess but not all of it, and less of it as clones grow.")
         except Exception:
             pass
         plat = "; ".join(f"{p}: {s['text']}" for p, s in h2.items())
@@ -372,8 +383,10 @@ class Writer:
                 f"*Beyond the statistic.* The inflation was not confined to foreign signal. On the breast sections, lesion-shaped null clones of 100 cells were called different for {s2_hi} of intrinsic genes with high Moran's I, {s2_lo} of those with low Moran's I and {s2_f} of single foreign genes (Fig. 3a,f). "
                 f"For one such null clone, a median of {hits} of the {ng} tested genes passed a 5% false-discovery threshold (Fig. 3b): an analyst would see a long, plausible gene list for a clone that does not exist. "
                 f"Platforms differed in degree. Over all tested genes, growth-model clones of 100 cells gave " + "; ".join(f"{p}: {t}" for p, t in all_fpp.items()) + f". Highly autocorrelated genes reached {s1_hi} on the lung Xenium sections, whose 5,000-gene panel yields fewer counts per gene, and {d5_hi} on the sparser bead array. "
-                f"Rates rose with clone size, on the breast sections from " + ", ".join(f"{v} at {int(s):,} cells" for s, v in sz.items()) + (" and on the bead array from " + ", ".join(f"{v} at {int(s):,}" for s, v in sz5.items()) if sz5 else "") + " (Fig. 3d), "
-                f"and with compactness (Fig. 3e): scattered labels gave {sc}, the scattered in-vitro cluster shapes {d1}. Among significant single foreign genes only {low} were lower in the null clone, so in these data the artefact mostly reads as a gain, not as the loss of a stroma-supplied function that the toy predicted.\n\n"
+                f"Rates rose with clone size (Fig. 3d): on the breast sections, " + ", ".join(f"{v} at {int(s):,} cells" for s, v in sz.items()) + ("; on the bead array, " + ", ".join(f"{v} at {int(s):,}" for s, v in sz5.items()) if sz5 else "") + ". "
+                f"They also rose with compactness (Fig. 3e): scattered labels gave {sc}, the scattered in-vitro cluster shapes {d1}.\n\n"
+                f"*Direction.* The toy predicted that a compact clone, which touches little stroma, reads low for stromal signal. On real tissue the direction depended on how the null clone was made. Of the significant foreign scores, {low_s_fpp} were lower in the null clone for growth-model clones, which grow through contiguous tumour as toy clones do, "
+                f"and {low_s_tr} for lesion shapes, which land anywhere. Significant single foreign genes were lower in only {low_g_fpp} and {low_g_tr} of cases: a sparse gene can hardly be significantly depleted. The artefact can thus imitate either the loss or the gain of a stroma-derived signal.\n\n"
                 f"*Other tests.* The Wilcoxon test was more inflated than label permutation ({t1} against {t2} for growth-model clones of 100 cells, all genes), as expected of a more powerful test. Scrambling clone identity among the cells of 20 clones, the null behind the SpaceBar clone score, "
                 f"rejected {t3} of true nulls at a nominal 5%, and the permutation test for Moran's I on the same-clone graph {t4}; for scattered labels the same scramble gave {t3s}.{score_txt} "
                 f"A regression with a smooth function of the coordinates (T6) lowered the pooled rate to {t6} but left {t6s2} for highly autocorrelated genes on the breast sections, and the neighbour-expression covariate of {c('Vasconcelos 2026')} changed little ({t6c}). "
@@ -385,7 +398,7 @@ class Writer:
         con = g2["h3_contrasts"]
 
         def ctext(x, what):
-            return C._add(f"{100 * x['difference']:+.1f} percentage points (95% interval {100 * x['lo']:+.1f} to {100 * x['hi']:+.1f})", f"{x['difference']:.5f};{x['lo']:.5f};{x['hi']:.5f}", "results/gates/G2.json",
+            return C._add(f"{100 * x['difference']:+.1f} percentage points (95% interval {100 * x['lo']:+.1f} to {100 * x['hi']:+.1f})".replace("-", "−"), f"{x['difference']:.5f};{x['lo']:.5f};{x['hi']:.5f}", "results/gates/G2.json",
                           f"h3_contrasts, '{x['contrast']}' ({x['interval']}, {x['n_sections']} sections)", what, "Fig. 4")
         c1, c2 = con[0], con[1]
         k = dict(dataset="S2", test="T2", generator="transplant_D6", size=100)
@@ -402,12 +415,15 @@ class Writer:
         pd.DataFrame([dmn, dmi]).to_csv(RESULTS / "E3" / "tables" / "depth_contrasts.tsv", sep="\t", index=False)
 
         def c_extra(x, what):
-            return C._add(f"{100 * x['difference']:+.1f} points ({100 * x['lo']:+.1f} to {100 * x['hi']:+.1f})", f"{x['difference']:.5f};{x['lo']:.5f};{x['hi']:.5f}", "results/E3/tables/depth_contrasts.tsv", f"'{x['contrast']}' ({x['interval']})", what, "Fig. 4")
+            return C._add(f"{100 * x['difference']:+.1f} points ({100 * x['lo']:+.1f} to {100 * x['hi']:+.1f})".replace("-", "−"), f"{x['difference']:.5f};{x['lo']:.5f};{x['hi']:.5f}", "results/E3/tables/depth_contrasts.tsv", f"'{x['contrast']}' ({x['interval']})", what, "Fig. 4")
+        rel_f = C.pct(dmn["difference"] / dmn["rate_a"], "results/E3/tables/depth_contrasts.tsv", "difference / rate_a, foreign genes and scores", "specific reduction relative to the depth-matched rate, foreign", 0, "Fig. 4")
+        rel_i = C.pct(dmi["difference"] / dmi["rate_a"], "results/E3/tables/depth_contrasts.tsv", "difference / rate_a, high-Moran genes", "specific reduction relative to the depth-matched rate, intrinsic", 0, "Fig. 4")
         orm_hi = self.p3("high-Moran genes after the overlap-ratio filter", "Fig. 4", gene_class="intrinsic_high", **{**k, "data_state": "orm_filter"})
         orm_cov = self.p3("high-Moran genes, overlap-ratio filter and neighbour covariate (T6)", "Fig. 4", gene_class="intrinsic_high", dataset="S2", test="T6cov", generator="transplant_D6", size=100, data_state="orm_filter+covariate")
         sc = D.js("E3/tables/scale.json")
         orm = sc["orm_removed"]
-        orm_n = C._add(" and ".join(str(orm[s]) for s in orm if s.startswith("Xenium_breast")), ";".join(str(orm[s]) for s in orm if s.startswith("Xenium_breast")), "results/E3/tables/scale.json", "orm_removed, breast sections", "genes and scores removed by the overlap-ratio filter", "")
+        gbc = sc["genes_by_class"]
+        orm_n = C._add(" and ".join(f"{orm[s]} of {sum(gbc[s].values())}" for s in orm if s.startswith("Xenium_breast")), ";".join(str(orm[s]) for s in orm if s.startswith("Xenium_breast")), "results/E3/tables/scale.json", "orm_removed and genes_by_class, breast sections", "genes and scores removed by the overlap-ratio filter", "")
         vif_txt, vif_cap = "", ""
         try:
             fit = D.js("E3/tables/variance_inflation_fit.json")["fpp_100"]
@@ -424,12 +440,32 @@ class Writer:
                 return C.num(x.median(), "results/E3/tables/variance_inflation.parquet", f"dataset={ds}, generator=fpp, size={size}, gene_class={cls}: median n_eff over {len(x)} gene-by-section pairs", f"effective sample size of a {size}-cell clone, {cls}, {ds}", "{:.0f}", "Fig. 4")
             sizes = sorted(vv[(vv["dataset"] == "S2") & (vv["generator"] == "fpp")]["size"].unique())
             big = int(max(sizes))
+            has_shift = "mean_abs_error_points_both" in fit
+            if has_shift:
+                mae_b = C.num(fit["mean_abs_error_points_both"], vsrc, "fpp_100.mean_abs_error_points_both", "mean absolute error, variance inflation and location shift", "{:.1f}", "Fig. 4")
+                mae_s = C.num(fit["mean_abs_error_points_shift_only"], vsrc, "fpp_100.mean_abs_error_points_shift_only", "mean absolute error, location shift only", "{:.1f}", "Fig. 4")
+                mae_0 = C.num(fit["mean_abs_error_points_nominal"], vsrc, "fpp_100.mean_abs_error_points_nominal", "mean absolute error of the nominal rate", "{:.1f}", "Fig. 4")
+                rho_b = C.num(fit["spearman_observed_vs_predicted_both"], vsrc, "fpp_100.spearman_observed_vs_predicted_both", "rank correlation, observed against predicted from both", "{:.2f}", "Fig. 4")
+                sh_v = C.pct(fit["share_vif_above_2"], vsrc, "fpp_100.share_vif_above_2", "gene-by-section pairs with variance inflation above 2", 0, "Fig. 4")
+                sh_s = C.pct(fit["share_abs_shift_above_1"], vsrc, "fpp_100.share_abs_shift_above_1", "gene-by-section pairs with a location shift above one naive standard error", 0, "Fig. 4")
+                shift_txt = (f" A second quantity completes the account. Compact clones can only lie where eligible cells are contiguous, and the mean of a gene over such places may differ from its mean over all eligible cells, isolated ones included; this is the mechanism of the toy, where clones avoid stroma. "
+                             f"Adding this location shift, in units of the naive standard error, gives a predicted rate of Φ((−1.96−δ)/√VIF) + Φ((−1.96+δ)/√VIF), which lowered the mean absolute error to {mae_b} points (Spearman {rho_b}); the shift alone gave {mae_s} and the nominal rate {mae_0} (Fig. 4d). "
+                             f"The variance inflation factor exceeded 2 for {sh_v} of gene-by-section pairs and the shift exceeded one naive standard error for {sh_s}.")
+                try:
+                    ft = D.js("E3/tables/variance_inflation_fit.json")["transplant_D6_100"]
+                    shift_txt += (f" For lesion-shaped clones, which mix shapes of different compactness, the account was weaker: Spearman {C.num(ft['spearman_observed_vs_predicted'], vsrc, 'transplant_D6_100.spearman_observed_vs_predicted', 'rank correlation, lesion shapes', '{:.2f}', 'Fig. 4')}, "
+                                  f"mean absolute error {C.num(ft['mean_abs_error_points'], vsrc, 'transplant_D6_100.mean_abs_error_points', 'mean absolute error, lesion shapes, variance inflation', '{:.1f}', 'Fig. 4')} points against "
+                                  f"{C.num(ft['mean_abs_error_points_nominal'], vsrc, 'transplant_D6_100.mean_abs_error_points_nominal', 'mean absolute error of the nominal rate, lesion shapes', '{:.1f}', 'Fig. 4')} for the nominal rate" + (", and adding the shift did not help." if ft["mean_abs_error_points_both"] >= ft["mean_abs_error_points"] else ", and the shift improved it slightly."))
+                except Exception:
+                    pass
+            else:
+                shift_txt = ""
             vif_txt = (f"*Variance inflation predicts the rate.* If pseudoreplication is the cause, the damage to a test should follow from one number per gene: how much more the mean of a compact clone varies from place to place than the mean of as many randomly chosen cells. "
-                       f"We estimated this variance inflation factor from the null clones themselves. Under a normal approximation a test that assumes independent cells then rejects with probability 2Φ(−1.96/√VIF). Across {ngs} gene-by-section pairs and growth-model clones of 100 cells, "
-                       f"this prediction tracked the observed rate of each gene (Spearman correlation {rho_p}; mean absolute error {mae} percentage points; Fig. 4d), and the inflation factor itself followed the gene's Moran's I (Spearman {rho_m}; Fig. 4c). "
+                       f"We estimated this variance inflation factor (VIF) from the null clones themselves. Under a normal approximation a test that assumes independent cells then rejects with probability 2Φ(−1.96/√VIF). Across {ngs} gene-by-section pairs and growth-model clones of 100 cells, "
+                       f"this prediction tracked the observed rate of each gene (Spearman correlation {rho_p}; mean absolute error {mae} percentage points), and the inflation factor itself followed the gene's Moran's I (Spearman {rho_m}; Fig. 4c).{shift_txt} "
                        f"Dividing clone size by the inflation factor gives an effective sample size. For the median high-Moran gene on the breast sections a compact clone of 100 cells carried the information of {neff('S2', 100, 'intrinsic_high')} independent cells, and one of {big:,} cells that of {neff('S2', big, 'intrinsic_high')}; "
                        f"for low-Moran genes the figures were {neff('S2', 100, 'intrinsic_low')} and {neff('S2', big, 'intrinsic_low')} (Fig. 4e). Adding cells to a clone therefore adds little evidence about the clone and much confidence to the test, which is why false positives grow with clone size.\n\n")
-            vif_cap = (" **c**, Variance inflation factor of the clone mean against Moran's I, one point per gene and section (growth-model clones of 100 cells). **d**, Observed false-positive rate of each gene against the rate predicted from its variance inflation factor; the line is equality. "
+            vif_cap = (" **c**, Variance inflation factor of the clone mean against Moran's I, one point per gene and section (growth-model clones of 100 cells). **d**, Observed false-positive rate of each gene against the rate predicted from its variance inflation factor and location shift; the line is equality. "
                        "**e**, Effective sample size (clone size divided by the variance inflation factor; median over genes and sections) against clone size, by gene class and dataset; the line marks independent cells.")
         except Exception as e:
             vif_txt = f"*Variance inflation.* Not available ({type(e).__name__}).\n\n"
@@ -445,10 +481,10 @@ class Writer:
                 "summed foreign scores, which have the power, were as inflated as autocorrelated intrinsic genes (Fig. 3f).\n\n"
                 f"*Before against after correction.* Restricting the breast data to transcripts that overlap a nucleus, the most conservative segmentation available, lowered the rate for foreign genes and scores from {f_rel} to {f_nu}, a difference of {ctext(c2, 'contrast: as released minus nucleus-only')}, in the predicted direction. "
                 f"But nucleus-only counts are also shallower, and a shallower profile gives any test less power. When the released counts were thinned, cell by cell, to nucleus-only depth, the rate was already {f_dm}; the further change from removing cytoplasmic transcripts was {c_extra(dmn, 'depth-matched minus nucleus-only, foreign genes and scores')}. "
-                f"For intrinsic genes with high Moran's I the same three states gave {i_rel}, {i_dm} and {i_nu}, a specific change of {c_extra(dmi, 'depth-matched minus nucleus-only, high-Moran genes')} (Fig. 4a). Most of the apparent benefit of nucleus-only counts is therefore lost depth; a smaller part is specific to transcripts outside the nucleus"
-                + (", and it is larger for foreign signal than for intrinsic genes" if dmn["difference"] > dmi["difference"] else "") + ". "
+                f"For intrinsic genes with high Moran's I the same three states gave {i_rel}, {i_dm} and {i_nu}, a specific change of {c_extra(dmi, 'depth-matched minus nucleus-only, high-Moran genes')} (Fig. 4a). Most of the apparent benefit of nucleus-only counts is therefore lost depth. The part that is specific to transcripts outside the nucleus was {rel_f} of the depth-matched rate for foreign signal and {rel_i} for intrinsic genes"
+                + (", which is the pattern expected if misassignment adds to the inflation of foreign signal without being its main source" if dmn["difference"] / dmn["rate_a"] > dmi["difference"] / dmi["rate_a"] else "") + ". "
                 f"*Slide-tags against Slide-seq* could not be computed. With {n_pred} of {n_comp} computable contrasts in the predicted direction, the hypothesis that misassignment drives the miscalibration (H3) is **{h3}** by the fixed rule.\n\n"
-                f"*Existing corrections.* The overlap-ratio filter of {c('Vasconcelos 2026')}, re-implemented here, removes genes that are more abundant in neighbouring cells of other types than in the cells under test. It removed {orm_n} of the tested genes and scores on the two breast sections, including every foreign score, "
+                f"*Existing corrections.* The overlap-ratio filter of {c('Vasconcelos 2026')}, re-implemented here, removes genes that are more abundant in neighbouring cells of other types than in the cells under test. It removed {orm_n} tested genes and scores on the two breast sections, including every foreign score, "
                 f"and the genes that remained were as inflated as before ({orm_hi} for high-Moran genes under label permutation; {orm_cov} with the spatial regression and neighbour covariate). No correction arm brought a platform's rate to 7.5% or less, so the pre-specified flag `corrections_sufficient` is **{str(corr).lower()}**. "
                 f"Transcript-level tools (cellAdmix of {c('Mitchel 2026')}, resolVI, SPLIT, MisTIC) could not be run in this environment and remain untested here.\n\n" + vif_txt + self.fig("fig4", cap))
 
@@ -490,30 +526,79 @@ class Writer:
         if chosen and viol.get(chosen):
             txt += (f"That verdict pools clone sizes within a scenario, as the rule was written. Split by size, the same null ranged over {rg(chosen, 'range_by_size')}: it left the approximate band for at least one clone size, and we therefore treat the verdict as borderline. ")
         elif chosen:
-            txt += f"Split by clone size, which the rule does not do, the selected null ranged over {rg(chosen, 'range_by_size')}. "
+            lo_, hi_ = sel["range"][chosen]
+            side = " It missed the calibrated band on the conservative side only: no pooled rate exceeded 7%." if (hi_ <= 0.07 and lo_ < 0.03) else ""
+            txt += f"Split by clone size, which the rule does not do, the selected null ranged over {rg(chosen, 'range_by_size')}.{side} "
         txt += "\n\n"
-        # by size, breast and overall
+        # by platform, condition and size: extremes of every null, straight from the selection table
         try:
-            def cell(n, gen, size):
-                return self.r4(f"{n}, {gen} {size}, matched, all sections", point=True, null=n, generator=gen, scenario="matched", size=size)
+            bs = pd.DataFrame(sel["table_by_size"])
+            lab = {"fpp": "growth-model clones", "transplant_D6": "lesion shapes", "fpp_d25": "dispersed clones"}
+
+            def ext(n, which):
+                d = bs[bs["null"] == n]
+                r = d.loc[d["fpr"].idxmax() if which == "max" else d["fpr"].idxmin()]
+                where = f"{lab.get(r['generator'], r['generator'])} of {int(r['size'])} cells on {r['platform']}" + ("" if r["scenario"] == "matched" else ", " + {"misspec_dispersed": "dispersed", "misspec_label_noise": "with label noise"}[r["scenario"]])
+                return C.pct(r["fpr"], ssrc, f"table_by_size: null={n}, platform={r['platform']}, generator={r['generator']}, size={int(r['size'])}, scenario={r['scenario']}", f"{which} rate of {n} over platform-by-condition cells", figure="Fig. 5") + f" ({where})"
+
+            def cell(n, gen, size, plat=None):
+                f = dict(null=n, generator=gen, scenario="matched", size=size)
+                if plat:
+                    f["platform"] = plat
+                return self.r4(f"{n}, {gen} {size}, matched" + (f", {plat}" if plat else ", all sections"), point=True, **f)
             sizes = sorted(cal[(cal["generator"] == "fpp") & (cal["scenario"] == "matched")]["size"].unique())
             row = lambda n: ", ".join(f"{cell(n, 'fpp', int(s))} at {int(s)} cells" for s in sizes)
-            txt += (f"*Calibration by clone size.* Pooled over sections, growth-model clones gave, under N1, {row('N1')}; under N2, {row('N2')}; under N4, {row('N4')}; and under label permutation, {row('N0')}. "
-                    f"For lesion shapes of 100 cells the rates were {cell('N1', 'transplant_D6', 100)} (N1), {cell('N2', 'transplant_D6', 100)} (N2), {cell('N3', 'transplant_D6', 100)} (N3) and {cell('N4', 'transplant_D6', 100)} (N4). "
-                    "Two patterns deserve attention. Moving a clone's own shape works for small and medium clones but degrades for large ones: a 400-cell shape rarely fits elsewhere without distortion, the placed copies are less compact than the original, and their means vary too little. "
-                    "And matched local controls, which compare cells in pairs, remain a cell-level test: the paired differences of neighbouring cells are themselves correlated, so the rate stays above nominal for compact clones.\n\n")
+            relocs = [n for n in ("N1", "N2", "N3") if n in nulls_]
+            txt += (f"*Calibration in detail.* Pooled over sections, growth-model clones gave, under label permutation, {row('N0')}; under N1, {row('N1')}; under N2, {row('N2')}; under N3, {row('N3')}; and under N4, {row('N4')} (Fig. 5b). "
+                    "By platform and condition (Fig. 5c) three patterns stand out. First, the relocation nulls erred on the conservative side: their lowest rates were "
+                    + "; ".join(f"{n}: {ext(n, 'min')}" for n in relocs) + ". Counts on these platforms are sparse, many reference clones tie with the observed clone, and a two-sided Monte Carlo p-value counts ties against rejection. "
+                    "Second, their highest rates were " + "; ".join(f"{n}: {ext(n, 'max')}" for n in relocs) + ". The growth-model null is therefore not safe for clones that were not grown by its model, while moving the clone's own shape stayed close to nominal without knowing how the clone arose. "
+                    f"Third, matched local controls ranged from {ext('N4', 'min')} to {ext('N4', 'max')}: they remain a cell-level test, the paired differences of neighbouring cells are themselves correlated, and the rate rises above nominal for compact clones wherever counts are deep enough.\n\n")
         except Exception as e:
-            txt += f"*Calibration by clone size.* Not available ({type(e).__name__}: {e}).\n\n"
+            txt += f"*Calibration in detail.* Not available ({type(e).__name__}: {e}).\n\n"
+        fid_txt, fid_cap = "", ""
+        try:
+            tf = D.tsv("E4/tables/transplant_fidelity.tsv")
+            fsrc = "results/E4/tables/transplant_fidelity.tsv"
+
+            def fid(gen, size, col):
+                x = tf[(tf["generator"] == gen) & (tf["size"] == size)][col]
+                return C.num(x.mean(), fsrc, f"generator={gen}, size={size}: mean {col} over {len(x)} clones", f"{col}, {gen} {size}", "{:.2f}", "Fig. 5")
+            fid_txt = (f"*Fidelity of relocation.* A relocated copy must fit the eligible cells at its new place, so it is assigned to the nearest free cells and may lose compactness; copies less compact than the original would vary too little and make the test reject too often. "
+                       f"The same-clone neighbour share of originals against their copies was {fid('fpp', 25, 'same_clone_frac_observed')} against {fid('fpp', 25, 'same_clone_frac_copies')} for growth-model clones of 25 cells, "
+                       f"{fid('fpp', 100, 'same_clone_frac_observed')} against {fid('fpp', 100, 'same_clone_frac_copies')} at 100 cells, {fid('fpp', 400, 'same_clone_frac_observed')} against {fid('fpp', 400, 'same_clone_frac_copies')} at 400 cells, "
+                       f"and {fid('transplant_D6', 100, 'same_clone_frac_observed')} against {fid('transplant_D6', 100, 'same_clone_frac_copies')} for lesion shapes of 100 cells (Fig. 5e). Copies were somewhat less compact at every size. The calibration above shows that this loss did not make the relocation nulls reject too often in these data, but it is a weakness of the implementation and a reason to check a relocation null on null clones of the size at hand.\n\n")
+            fid_cap = " **e**, Same-clone neighbour share of relocated copies (N2) against that of the original clone, one point per observed null clone (mean over 10 copies); the line is equality."
+        except Exception:
+            pass
         pws = ", ".join(f"{n} {pw(n)}" for n in nulls_ if n in sel["power20"])
         tc = self.f["too_conservative"]
-        txt += (f"*Power.* We spiked a true increase into 50 intrinsic genes of each null clone by adding Poisson counts proportional to the cell's smoothed expectation. For clones of 100 cells and a 20% increase the detection rates were {pws} (Fig. 5c). "
-                "The figure for label permutation is not power in any useful sense: it barely changes between a 5% and a 20% effect because most of its rejections are false positives. "
-                f"By the fixed rule, which compares the selected null with label permutation at the 20% effect, the flag `too_conservative` is **{str(tc).lower()}**"
-                + (": calibration is bought with a large loss of apparent sensitivity, and a single clone of 100 cells supports only large effects." if tc else ".") +
-                " Spiked counts are not themselves misassigned, so these detection rates are slightly optimistic.\n\n")
-        cap = (f"Relocation nulls (E4). **a**, Share of null p-values below each value for five nulls, clones of 100 cells from both compact generators, all sections; the diagonal is the uniform distribution. "
-               "**b**, False-positive rate at a nominal 5% (log scale) by null and condition: growth-model clones of 25, 100 and 400 cells, lesion shapes of 25 and 100 cells, and two misspecified scenarios; pooled over sections with 95% bootstrap intervals over sections; the grey band is 3 to 7%. "
-               f"**c**, Share of spiked genes detected against the size of the spiked increase, for clones of 100 cells from each generator. n = {n_obs} observed null clones per condition and section, {B} reference clones each; the unit of replication is the observed null clone.")
+        power = D.pq("E4/tables/power.parquet")
+        psrc = "results/E4/tables/power.parquet"
+
+        def pplat(n, plat, eff=0.20):
+            d = power[(power["null"] == n) & (power["platform"] == plat) & (power["effect"] == eff) & (power["size"] == 100)]
+            return C.pct(np.average(d["detected"], weights=d["n_tests"]), psrc, f"null={n}, platform={plat}, effect={eff}, size=100: mean detected weighted by n_tests", f"detection of the {int(100 * eff)}% spike-in, {n}, {plat}", figure="Fig. 5")
+
+        def pall(n, eff):
+            d = power[(power["null"] == n) & (power["effect"] == eff) & (power["size"] == 100)]
+            return C.pct(np.average(d["detected"], weights=d["n_tests"]), psrc, f"null={n}, effect={eff}, size=100: mean detected weighted by n_tests", f"detection of the {int(100 * eff)}% spike-in, {n}", figure="Fig. 5")
+        ref_null = chosen or "N2"
+        plats = [q for q in ("Visium", "Xenium", "bead array") if (power["platform"] == q).any()]
+        pr_ = g4.get("power_ratio", {})
+        keep = g4.get("positive_control_retention", {})
+        keep_txt = "; ".join(f"{k}: {C.pct(v, 'results/gates/G4.json', f'positive_control_retention[{k}]', 'share of known effects retained by the selected null', 0, 'Fig. 6')}" for k, v in keep.items()) or "no real-data control was evaluable"
+        half = pr_.get("power20_selected") is not None and pr_.get("power20_N0") is not None and pr_["power20_selected"] < 0.5 * pr_["power20_N0"]
+        txt += (f"*Power.* We spiked a true increase into 50 intrinsic genes of each null clone by adding Poisson counts proportional to the cell's smoothed expectation. For clones of 100 cells and a 20% increase the detection rates were {pws} (Fig. 5d). "
+                f"The figure for label permutation is not power in a useful sense, because it already called {pall('N0', 0.05)} of genes at a 5% effect, most of them false positives. For {ref_null} the rate rose from {pall(ref_null, 0.05)} at a 5% effect to {pall(ref_null, 0.40)} at 40%. "
+                f"Power depended on the platform far more than on the null: at the 20% effect {ref_null} detected " + ", ".join(f"{pplat(ref_null, q)} on {q}" for q in plats) + ". A single clone of 100 cells supports only large effects where counts per gene are low. "
+                f"The pre-specified flag `too_conservative` is set if the selected null detects fewer than half as many 20% effects as label permutation (" + ("it did" if half else "it did not") + f") or retains fewer than half of the known effects in every evaluable real-data control (retained: {keep_txt}; next section). "
+                f"The flag is **{str(tc).lower()}**. Spiked counts are not themselves misassigned, so these detection rates are slightly optimistic.\n\n")
+        txt += fid_txt
+        cap = (f"Relocation nulls (E4). **a**, Share of null p-values below each value for five nulls (N0, label permutation; N1, growth-model clones; N2, own shape moved and rotated; N3, own shape moved; N4, matched local controls), clones of 100 cells from both compact generators, all sections; the diagonal is the uniform distribution. "
+               "**b**, False-positive rate at a nominal 5% (log scale) by null and condition: growth-model clones of 25, 100 and 400 cells, lesion shapes of 25 and 100 cells, and two misspecified scenarios (clones of 100 cells with 25% of cells dispersed or 10% of labels swapped); pooled over sections with 95% bootstrap intervals over sections; the grey band is 3 to 7%; symbols as in **a**. "
+               "**c**, The same rates (%) by platform; outlined cells lie outside 2 to 10%. "
+               f"**d**, Share of spiked genes detected against the size of the spiked increase, for clones of 100 cells from each generator.{fid_cap} n = {n_obs} observed null clones per condition and section, {B} reference clones each; the unit of replication is the observed null clone.")
         return txt + self.fig("fig5", cap)
 
     def res_control(self) -> str:
@@ -556,13 +641,14 @@ class Writer:
         note = "exploratory, because no null was selected" if not self.f.get("selected_null") else f"using the selected null {sel}"
         return (f"*A known effect.* A null must not erase what is real. In the Perturb-map tumours ({c('Dhainaut 2022')}) lesions lacking Tgfbr2 are reported to sit in a fibroblast-rich stroma. We measured this as a summed score of five collagen and fibroblast genes in the spots of each lesion ({note}). "
                 f"With lesions as units, the {nk} lesions labelled Tgfbr2 had a " + ("higher" if r["mean_score_knockout"] > r["mean_score_control"] else "lower") + f" mean score than the {ncl} lesions that the depositors label with the tumour model only (KP), which we take as controls ({mk} against {mc}; one-sided Mann-Whitney p = {pl}). Tested one lesion at a time against the other tumour spots of its section, {naive} of the knockout lesions were significant under label permutation"
-                + "".join(f", {v} under {k}" for k, v in kept.items()) + f" (Fig. 6a). Control lesions, which carry no such effect, were called by label permutation in {ctl_n0} of cases and by {sel} in {ctl_sel}. "
+                + "".join(f", {v} under {k}" for k, v in kept.items()) + f" (Fig. 6a). Control lesions, for which no such effect is reported, were called by label permutation in {ctl_n0} of cases and by {sel} in {ctl_sel}. "
                 f"Across all tested genes, label permutation gave p ≤ 0.05 for a median of {g_n0} of genes per lesion, {sel} for {g_sel}" + ("" if sel == "N2" else f" and N2 for {g_n2}") + f", where 5% is expected if a lesion did not differ from its surroundings (Fig. 6b). "
                 f"A handful of lesions in four small sections is a weak control, and a lesion that fills much of its section leaves a relocation null few places to go: only {n_n2} of the {nles} lesion shapes could be placed elsewhere at least 50 times. Hence "
                 "the lesion-level comparison, which uses clones as replicates, is the analysis these data support.\n\n"
-                f"*Published clone scores.* None of the published clone-level analyses could be reproduced from raw data, because per-cell tables of the tumour sections were not reachable (the hypothesis about published calls, H5, is **{self.v['H5']}**). "
-                f"The per-gene score tables of SpaceBar are public, and they agree with what the authors report: by their rule, {s_sp} of {s_ng} genes have a called space score and {s_only} genes have a called clone score without a called space score in the focal section, with SFRP1 on top. "
-                f"The tables also show the pattern our benchmark predicts for a scramble null on patchy clones: {s_cl} genes pass the clone-score rule, {s_both} of them also pass the space-score rule, and the two scores are correlated across genes (Spearman {s_rho}; {s_oth} in the {n_oth} other sections). "
+                f"*Published clone scores.* None of the published clone-level analyses could be reproduced from raw data, because per-cell tables of the tumour sections were not reachable (the hypothesis about published calls, H5, is **{str(self.v['H5']).replace('_', ' ')}**). "
+                f"The per-gene score tables of SpaceBar are public. Applying the paper's rule (score of at least 2 and Bonferroni-adjusted p below 0.01) to the table of the focal section, {s_sp} of {s_ng} genes have a called space score, close to the {C.const(46, PROTO + ' section 14', 'genes with high space scores reported by Kinsler 2026')} the authors report, "
+                f"and {s_cl} have a called clone score. Of these, {s_both} also have a called space score; the remaining {s_only} equal in number the {C.const(5, PROTO + ' section 14', 'genes with high clone scores reported by Kinsler 2026')} clonal genes the authors report and include {C.const(foc['top_clone_gene'], ssrc, 'gene with the highest clone score')}, the gene with the highest clone score and the one they verify. "
+                f"The tables thus show the pattern our benchmark predicts for a scramble null on patchy clones: most genes that pass the clone-score rule are spatial genes as well, and the two scores are correlated across genes (Spearman {s_rho}; {s_oth} in the {n_oth} other sections). "
                 "This does not make any of those calls wrong. The authors drew the same distinction, kept the genes without a spatial score, and checked SFRP1 against the clone's own neighbours, a matched local control. It does mean that a clone score from scrambled labels cannot, on its own, separate a clonal gene from a spatial one.\n\n"
                 + self.fig("fig6", cap))
 
@@ -574,11 +660,12 @@ class Writer:
                 "A": "The main result is that clone geometry and transcript misassignment together inflate clone-level inference, and that relocating the clone corrects it. ",
                 "C": "The main result is a benchmark of corrections for clone-level analysis. ", "D": "The main result is that clone-level tests held their error rate. ", "T": ""}[d]
         h3 = {"supported": "Misassignment was a cause by our pre-specified contrasts.", "refuted": "Misassignment was not the cause by our pre-specified contrasts.",
-              "inconclusive": "The part played by misassigned transcripts remained inconclusive by our pre-specified contrasts, and the evidence we added points away from it as the main cause: foreign genes were not the most inflated class, most of the benefit of nucleus-only counts was reproduced by thinning alone, and a single number per gene that knows nothing about cell types, the variance inflation of clone means, predicted each gene's false-positive rate.",
+              "inconclusive": "The part played by misassigned transcripts remained inconclusive by our pre-specified contrasts, and the evidence we added points away from it as the main cause: foreign genes were not the most inflated class, most of the benefit of nucleus-only counts was reproduced by thinning alone, and two numbers per gene that know nothing about cell types, the variance inflation of clone means and the shift between where clones can lie and the tissue as a whole, predicted each gene's false-positive rate.",
               "not_evaluable": "The part played by misassigned transcripts could not be evaluated."}[v["H3"]]
         rem = ("Relocation nulls are the natural remedy and they are imperfect. " + {"calibrated": "The selected null was calibrated by the fixed rule. ", "approximate": "The selected null was approximately calibrated by the fixed rule, not calibrated. ", "none": "None met even the approximate standard. ", None: ""}[f.get("null_quality")]
-               + "Re-growing clones requires a growth model, which is unknown for real clones. Moving the clone's own shape requires no model, but a large shape seldom fits elsewhere without distortion, and in a small section there are few places to move it to. "
-               "Matched local controls answer the right question, the clone against its own surroundings, but pairs of neighbouring cells are not independent either. The one analysis that was calibrated everywhere takes the clone as the unit and needs many clones.")
+               + "Re-growing clones requires a growth model, which is unknown for real clones, and the growth model we used was anti-conservative for lesion shapes on the smallest sections. Moving the clone's own shape requires no model and never rejected too often by much, "
+               "but it was conservative where counts are sparse, it detected only large effects for a clone of 100 cells, and in a small section there are few places to move a large shape to" + (": it confirmed only a minority of the knockout lesions with a known stromal phenotype. " if f.get("too_conservative") else ". ") +
+               "Matched local controls answer the right question, the clone against its own surroundings, but pairs of neighbouring cells are not independent either, and their error rate ranged from far too low to far too high. The one analysis that was calibrated everywhere takes the clone as the unit and needs many clones.")
         return "\n\n".join([
             lead + "This happened on every platform we examined, for lesion-shaped as well as model-grown null clones, and it reached rates at which most of a gene panel would be reported for a clone that does not exist. " + h3,
 
@@ -639,10 +726,10 @@ class Writer:
             f"and Perturb-map Visium sections (D6; {c('Dhainaut 2022')}; {a('D6', 'sections', 'sections, D6')} sections, {a('D6', 'cells', 'spots, D6')} spots, {a('D6', 'clones', 'lesions, D6')} lesions as clones). Rejected: {rej_txt}; reasons are in `results/admission.tsv`. "
             "Eligible cells, the population within which clones are defined and tests are run, were malignant cells in S2 (invasive and in-situ tumour classes), tumour spots in D6, the most frequent depositor cluster in D5 sections with clusters, and all cells otherwise.",
 
-            f"**Graphs, normalisation and gene classes.** Cells were joined by a Delaunay triangulation of their centroids with edges longer than three times the median nearest-neighbour distance removed; clone growth and neighbour statistics used the subgraph of eligible cells. Counts were scaled to the median total count of the section and log-transformed (log1p). "
+            f"**Graphs, normalisation and gene classes.** Cells were joined by a Delaunay triangulation of their centroids with edges longer than three times the median nearest-neighbour distance removed; clone growth and neighbour statistics used the subgraph of eligible cells. Counts were scaled to the median total count of the eligible cells of the section and log-transformed (log1p). "
             "Foreign genes were defined in place: a gene is foreign to the eligible population if, among cells whose neighbours up to two steps away are all of their own type, its mean in eligible cells is below 1% of its highest mean in any other type and it is detected in fewer than 2% of eligible cells (the protocol's two thresholds); "
             f"to be testable it also had to be detected in at least 20 eligible cells and 0.2% of them. Up to {gmax} foreign genes per section were kept, and one summed score was built per neighbouring type with at least two foreign genes. Intrinsic genes were genes detected in at least 1% of eligible cells and not foreign; "
-            f"they were ranked by Moran's I on the eligible-cell graph and {gmax} were drawn at random from the top third and from the bottom third. The effective misassignment rate of a section is the ratio of foreign counts observed in eligible cells to the foreign counts of their non-eligible neighbours, with a bootstrap interval over cells.",
+            f"they were ranked by Moran's I on the eligible-cell graph and {gmax} were drawn at random from the top third and from the bottom third. The effective misassignment rate of a section is the slope, across eligible cells, of a cell's foreign counts on the foreign counts summed over its neighbours of other types, with a percentile interval from 200 bootstrap resamples of cells.",
 
             f"**Clone geometry and null clones.** The same-clone neighbour share of a clone is the mean, over its cells, of the share of graph neighbours that belong to the clone. Null clones were generated within the eligible cells of a section by four rules: scattered (cells drawn uniformly without replacement); "
             f"first-passage percolation (growth from a uniformly random founder over the cell graph with independent exponential edge weights until the target size is reached); dispersed growth (each cell of a grown clone exchanged with probability 0.25 or 0.5 for a random cell within {rad} cell diameters); "
@@ -652,7 +739,7 @@ class Writer:
             f"**Tests.** T1: Wilcoxon rank-sum test of clone cells against the other eligible cells (normal approximation with tie correction). T2: difference in means with label permutation among eligible cells, by Monte Carlo with {nperm} random subsets of the clone's size. "
             f"T3: the clone score of {c('Kinsler 2026')}, the range of clone means over its mean under scrambling of clone identity among the cells of the clones, with the scramble p-value ({nscr} scrambles; sets of {kset} mutually disjoint null clones). T4: Moran's I on the graph joining cells of the same clone, after {c('Koblan 2025')}, against the same scrambles. "
             f"T5: the clone as unit, a leave-one-out t-test of one clone mean against the means of the other {kset} minus one clones of its set. T6: ordinary least squares of expression on the clone indicator and a tensor-product cubic B-spline of the coordinates (six knots per axis), and the same with the gene's summed expression in neighbouring non-eligible cells as a covariate, "
-            f"after the neighbour-expression covariate of {c('Vasconcelos 2026')}. The overlap-ratio filter of the same work was re-implemented as the mean count of a gene in non-eligible neighbours over its mean count in eligible cells, genes with a ratio of one or more being removed. Benjamini-Hochberg adjustment was applied across the tested genes of one clone. "
+            f"after the neighbour-expression covariate of {c('Vasconcelos 2026')}. The overlap-ratio filter of the same work was re-implemented as the mean count of a gene in non-eligible neighbours over its mean count in eligible cells, genes with a ratio of one or more being removed. Benjamini-Hochberg adjustment was applied across the tested genes of one clone; because a Monte Carlo p-value cannot fall below one over the number of draws plus one, adjusted counts are conservative for T2 and are not used for the nulls. "
             "Ligand-receptor tests (T7) were not run. Every test was first run on scattered labels on every section and data state, and had to return 3 to 7% at α = 0.05 (instrument check); for T3 and T4 the check used 20 sets of disjoint scattered labels.",
 
             "**Data states.** Tests were run on counts as released; for the breast sections also on nucleus-only counts (transcripts overlapping a nucleus mask with quality at least 20, re-counted from the transcript tables) and on depth-matched counts (released counts of each cell thinned binomially to that cell's nucleus-only total). "
@@ -660,11 +747,12 @@ class Writer:
 
             f"**Nulls.** For an observed clone each null returns a two-sided Monte Carlo p-value per gene, min(1, 2·min(p_low, p_high)), from the clone mean recomputed on {B} reference clones. N0: label permutation (as T2). N1: reference clones grown by first-passage percolation at the clone's size. "
             "N2: the clone's own shape transplanted with rotation; N3: without rotation or reflection. For N2 and N3 at most 6,000 placements were tried per clone and at least 99 references were required. N4: each clone cell paired with an eligible non-clone cell between 1.5 and max(6, √n) cell diameters from the clone, nearest in the share of other-type neighbours and the neighbours' foreign counts, followed by a paired t-test. "
-            "Reference clones may share cells with the observed clone. Misspecified scenarios: clones with 25% of cells dispersed, and clones with 10% of cells swapped for graph neighbours outside the clone. Power: for 50 intrinsic genes per section, Poisson counts with mean 5, 10, 20 or 40% of the cell's graph-smoothed expectation were added to clone cells before normalisation. "
+            "Reference clones may share cells with the observed clone; a first implementation that excluded such references was withdrawn after a pilot on three sections showed that it inflates the error rate when a clone covers a sizeable part of a section (deviation log). Misspecified scenarios: clones with 25% of cells dispersed, and clones with 10% of cells swapped for graph neighbours outside the clone. Power: for 50 intrinsic genes per section, Poisson counts with mean 5, 10, 20 or 40% of the cell's graph-smoothed expectation were added to clone cells before normalisation. "
             "The selection rule (calibrated: pooled rate within 3 to 7% on every platform, generator and scenario; approximate: 2 to 10%; among qualifying nulls the highest power at the 20% effect, ties within two points going to the earlier of N2, N3, N4, N1) was applied as written.",
 
             "**Variance inflation (exploratory).** For each gene, generator and size the variance of the clone mean across the 200 null clones was divided by the variance expected for the mean of as many cells drawn without replacement, s²/n·(N−n)/(N−1). The effective sample size is n divided by this factor, and the predicted false-positive rate of an independence test is 2Φ(−z/√VIF) with z the normal quantile for α = 0.05. "
-            "Observed per-gene rates used the normal approximation of the permutation test on the same null clones.",
+            "Observed per-gene rates used the normal approximation of the permutation test on the same null clones. The location shift of a gene is the mean of its clone means minus its mean over all eligible cells, in units of the standard error that the independence test assumes; "
+            "with shift δ the predicted rate is Φ((−z−δ)/√VIF) + Φ((−z+δ)/√VIF). The same supplement computed the clone score of Kinsler 2026 for eight sets of 20 disjoint null clones per section, generator and size.",
 
             f"**Positive control.** In the Perturb-map sections each lesion of at least 10 spots was tested against the other tumour spots of its section for a summed score of Col1a1, Col1a2, Col3a1, Dcn and Lum and for all tested genes, under N0 to N4. The lesion-level comparison of knockout against control lesions used a one-sided Mann-Whitney test on lesion means.",
 
@@ -696,10 +784,10 @@ def manifest_accessions() -> dict:
         t = pd.read_csv(f, sep="\t")
         found = set()
         for s in list(t["file"].astype(str)) + list(t["source"].dropna().astype(str)):
-            found |= set(re.findall(r"GS[EM]\d+", s))
+            found |= set(re.findall(r"GS[EM]\d+(?![\dn])", s))
         series = sorted(x for x in found if x.startswith("GSE"))
         samples = sorted(x for x in found if x.startswith("GSM"))
-        out[f.name.split("_")[0]] = series + ([f"{samples[0]} to {samples[-1]} ({len(samples)} samples)"] if len(samples) > 3 else samples)
+        out[f.name.split("_")[0]] = [x for x in series + samples]
     return out
 
 

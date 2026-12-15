@@ -1,10 +1,10 @@
 {
  "protocol_version": "2.0",
  "started": "2026-12-15T21:07:33+00:00",
- "updated": "2026-12-15T22:14:05+00:00",
+ "updated": "2026-12-15T23:16:42+00:00",
  "budget": {
-  "core_hours_used": 1.1609,
-  "wall_hours_used": 1.1609
+  "core_hours_used": 3.3727,
+  "wall_hours_used": 3.3727
  },
  "route": "FULL",
  "steps": {
@@ -34,33 +34,51 @@
   },
   "E3": {
    "status": "done",
-   "attempts": 1,
-   "core_hours": 0.9557,
-   "note": "{\"level\": \"L3\", \"parts\": 19, \"arms\": [\"as_released\", \"nucleus_only\", \"depth_matched\"], \"failed\": []}"
+   "attempts": 2,
+   "core_hours": 2.102,
+   "note": "{\"level\": \"L3\", \"tasks\": 19, \"arms\": [\"as_released\", \"nucleus_only\", \"depth_matched\"], \"failed\": [], \"runs\": 2, \"second_run_identical_rates\": true}"
   },
   "E4": {
-   "status": "running",
+   "status": "done",
+   "attempts": 1,
+   "core_hours": 1.0557,
+   "note": "{\"n_done\": 15, \"n_planned\": 15, \"failed\": []}"
+  },
+  "E5": {
+   "status": "skipped",
    "attempts": 1,
    "core_hours": 0.0,
-   "note": "full form (H2 supported); 80 observed null clones per condition"
+   "note": "no study had an admitted dataset with clone labels and per-cell expression"
+  },
+  "E6": {
+   "status": "done",
+   "attempts": 1,
+   "core_hours": 0.0098,
+   "note": "{\"n_lesions\": 20, \"n_tgfbr2\": 4, \"n_control\": 13}"
+  },
+  "E7": {
+   "status": "skipped",
+   "attempts": 0,
+   "core_hours": 0.0,
+   "note": "conditions of gate G4 not met: null calibrated; not too conservative; two of D3, D4, D5 with clone labels"
   }
  },
  "verdicts": {
   "H1": "refuted",
   "H2": "supported",
   "H3": "inconclusive",
-  "H4": null,
-  "H5": null
+  "H4": "inconclusive",
+  "H5": "not_evaluable"
  },
  "flags": {
   "synthetic_shapes_only": false,
   "no_foreign_genes": false,
   "corrections_sufficient": false,
-  "null_quality": null,
-  "selected_null": null,
-  "too_conservative": null,
+  "null_quality": "approximate",
+  "selected_null": "N3",
+  "too_conservative": true,
   "preempted": false
  },
- "outcome": null,
- "direction": null
+ "outcome": "COMPLETE_B",
+ "direction": "B"
 }

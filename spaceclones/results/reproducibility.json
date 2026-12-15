@@ -1,0 +1,6 @@
+{
+ "pytest_passed": true,
+ "pytest_summary": "15 passed in 4.36s",
+ "make_all_from_clean_checkout": false,
+ "note": "the unit tests and `python run.py --finalise` were executed at the end of the run; `make all` from a clean checkout was not, because raw files were fetched through the session's GEO client and not by workflows/fetch.py. E3 was run twice with the same seeds and gave identical rates (results/E3/tables/rerun_check.json)."
+}

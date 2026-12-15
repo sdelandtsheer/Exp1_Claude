@@ -1,0 +1,11 @@
+{
+ "rows_run1": 8473,
+ "rows_run2": 8473,
+ "rows_in_both": 8473,
+ "rows_only_in_one": 0,
+ "max_abs_diff_fpr05": 0.0,
+ "max_abs_diff_fpr01": 0.0,
+ "max_abs_diff_bh_hits_median": 0.0,
+ "identical": true,
+ "only_in_one_examples": []
+}

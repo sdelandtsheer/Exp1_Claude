@@ -1,0 +1,3 @@
+contrast	computed	rate_a	rate_b	difference	lo	hi	n_sections	interval	predicted_direction
+depth-matched minus nucleus-only, foreign genes and scores	True	0.07609756097560975	0.061585365853658536	0.014512195121951219	0.0070701219512195055	0.0224390243902439	2	bootstrap over null clones, paired (same null clones on both sides)	True
+depth-matched minus nucleus-only, high-Moran genes	True	0.4134969325153374	0.3886196319018405	0.02487730061349691	0.020582822085889574	0.029110429447852748	2	bootstrap over null clones, paired (same null clones on both sides)	True

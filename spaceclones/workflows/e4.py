@@ -273,3 +273,29 @@ def derive_tables() -> None:
     if f.exists():
         fpr = pd.read_parquet(f)
         fpr[fpr["test"].isin(["T6", "T6cov"]) & (fpr["generator"] != "scattered_check")].to_parquet(tab / "comparator.parquet")
+
+
+def transplant_fidelity(cfg: dict, n_obs: int = 10, n_ref: int = 10) -> pd.DataFrame:
+    """Diagnostic for N2 (an addition, exploratory): are relocated copies of a clone as compact as the clone?
+
+    For a few observed null clones per section and condition, the same-clone neighbour share of the clone is
+    compared with that of its relocated copies. Copies that are less compact vary less in their mean than the
+    original would, which makes the relocation null anti-conservative."""
+    scale = json.loads((outdir("E3") / "scale.json").read_text())
+    done = {s.split("/")[1] for s in scale["sections"]}
+    rows = []
+    for path in [p for p in e3.sections_for_level(scale["level"]) if p.stem.split("__", 1)[1] in done]:
+        pr = prep.prepare(io.read_section(path), cfg, e2.section_rng(cfg, path))
+        rng = np.random.default_rng([cfg["seed"], 808, e2.hash_name(path.stem) % (2**31)])
+        for gen, size in (("fpp", 25), ("fpp", 100), ("fpp", 400), ("transplant_D6", 100)):
+            for c in load_clones(pr, gen, size, n_obs):
+                refs = cl.gen_transplant([cl.make_template(pr.xy[c], pr.unit)], pr.xy, pr.tree, pr.unit, n_ref, rng, rotate=True, max_placements=60 * n_ref)
+                if not refs:
+                    continue
+                rows.append({"dataset": pr.dataset, "section": pr.name, "platform": pr.platform, "generator": gen, "size": size, "n_copies": len(refs),
+                             "same_clone_frac_observed": cl.same_clone_frac(c, pr.adj),
+                             "same_clone_frac_copies": float(np.mean([cl.same_clone_frac(r, pr.adj) for r in refs])),
+                             "overlap_with_observed": float(np.mean([np.isin(r, c).mean() for r in refs]))})
+    tab = pd.DataFrame(rows)
+    tab.to_csv(outdir("E4") / "transplant_fidelity.tsv", sep="\t", index=False)
+    return tab

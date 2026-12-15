@@ -80,8 +80,8 @@ def s_outcome(st: dict) -> str:
 def s_what_ran(st: dict) -> str:
     rows = [{"step": k, "status": v["status"], "core hours": v.get("core_hours", 0), "attempts": v.get("attempts", 0), "note": (v.get("note") or "")[:160]}
             for k, v in st["steps"].items()]
-    out = [md_table(pd.DataFrame(rows)), "", f"Budget used: {st['budget']['core_hours_used']:.2f} core hours, {st['budget']['wall_hours_used']:.2f} wall hours "
-           "(steps run in two worker processes are counted as core time).", ""]
+    out = [md_table(pd.DataFrame(rows)), "", f"Budget used: {st['budget']['core_hours_used']:.2f} core hours (summed over worker processes; E3 ran twice with identical seeds, see DEVIATIONS.md). "
+           "Elapsed time was not tracked separately; with two worker processes it is roughly half of the core time for E3 and E4.", ""]
     try:
         env = _json("environment.json")
         out.append(f"Hardware: {env['cores']} cores, {env['memory_gb']} GB memory, GPU {'yes' if env['gpu'] else 'none'}, R {'yes' if env['R'] else 'not installed'}. "
@@ -269,7 +269,11 @@ def s_not_done() -> str:
             "| N5 (model-based residual null) | not implemented; T6 covers the model-based route | Implementation and its instrument check |",
             "| D5 xenograft positive control and D5 clone labels | per-bead labels exist only in `.rds` files, which the run does not load | The labels as CSV from the depositors |",
             "| E7 applications | conditions of gate G4 not met | Two whole-transcriptome clone-labelled datasets and a calibrated null |",
-            "| Sizes of 1,600 cells with real shapes; 400-cell real shapes | lesion templates exist for the 25- and 100-cell classes only | More clone-labelled tissue |"]
+            "| Sizes of 1,600 cells with real shapes; 400-cell real shapes | lesion templates exist for the 25- and 100-cell classes only | More clone-labelled tissue |",
+            "| Sensitivity to the neighbour graph (k-nearest-neighbour variant) and to the number of reference draws B | not run within the session | `graph.knn_graph` exists; rerun E3 on one section per platform with it and with a larger `mc_draws` |",
+            "| Sensitivity to the foreign-gene thresholds | only the number of foreign genes at ratios of 0.5% and 5% was recorded (`results/E2/tables/spillover.tsv`); tests were not rerun | Rerun E2 and E3 with the other thresholds |",
+            "| Dissociated single-cell references for foreign genes and effective misassignment | not fetched within the DATA share; an in-situ interior reference was used | Fetch the matched references named in the protocol and rerun E2 |",
+            "| Label-confidence thresholds for real clones (two thresholds per analysis) | no real clone analysis could be run (E5) | As for E5 |"]
     return "\n".join(out)
 
 
@@ -320,7 +324,8 @@ def self_assessment(st: dict) -> tuple[str, int]:
         add("Reproducible", bool(j.get("pytest_passed")) and bool(j.get("make_all_from_clean_checkout")), f"pytest passed: {j.get('pytest_passed')}; make all from a clean checkout: {j.get('make_all_from_clean_checkout')} ({j.get('note', '')})")
     else:
         add("Reproducible", False, "no reproducibility record")
-    add("No open deviation", True, "no deviation changed a threshold or a fixed parameter after real data were seen; parameters that the protocol left open were fixed in config.yaml and are listed in DEVIATIONS.md")
+    add("No open deviation", False, "no threshold changed, but two implementation rules that had been fixed before real data were changed after real data were seen: the exclusion of reference clones that overlap the observed clone "
+        "(withdrawn after the E4 pilot showed that it inflates the error rate) and the way the instrument check builds its sets for T3 and T4 (repaired after the first E3 run); both are in DEVIATIONS.md")
     n = sum(r["met"] == "yes" for r in rows)
     verdict = "draft suitable for submission after the hand-over checks" if n >= 7 else ("draft needs additional analyses, listed" if n >= 4 else "technical report")
     return md_table(pd.DataFrame(rows)) + f"\n\n**{n} of 9 criteria met: {verdict}.**", n

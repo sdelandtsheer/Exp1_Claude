@@ -1,0 +1,12 @@
+{
+ "done": {
+  "fig1": "results/E0/figures/fig1.png",
+  "fig2": "results/E1/figures/fig2.png",
+  "fig3": "results/E3/figures/fig3.png",
+  "fig4": "results/E3/figures/fig4.png",
+  "fig5": "results/E4/figures/fig5.png",
+  "fig6": "results/E6/figures/fig6.png",
+  "figS1": "results/E3/figures/figS1.png"
+ },
+ "omitted": {}
+}

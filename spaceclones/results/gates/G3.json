@@ -1,0 +1,81 @@
+{
+ "gate": "G3",
+ "question": "Is there a calibrated null (H4)?",
+ "inputs": [
+  "results/E4/tables/selection.json"
+ ],
+ "thresholds": {
+  "calibrated": "pooled false-positive rate within 3-7% on every platform and scenario",
+  "approximate": "within 2-10%"
+ },
+ "H4": "inconclusive",
+ "null_quality": "approximate",
+ "selected_null": "N3",
+ "quality_by_null": {
+  "N0": "none",
+  "N1": "approximate",
+  "N2": "approximate",
+  "N3": "approximate",
+  "N4": "none"
+ },
+ "range_by_null": {
+  "N0": [
+   0.05957593062605753,
+   0.25543608124253286
+  ],
+  "N1": [
+   0.028068766066838047,
+   0.08676821983273596
+  ],
+  "N2": [
+   0.026979121357111786,
+   0.06541218637992832
+  ],
+  "N3": [
+   0.02668190725016329,
+   0.05391278375149343
+  ],
+  "N4": [
+   0.020474476039544987,
+   0.20956278698342984
+  ]
+ },
+ "power_at_20pct_size100": {
+  "N0": 0.32431666666666664,
+  "N1": 0.20675,
+  "N2": 0.19440972222222222,
+  "N3": 0.2182616033755274,
+  "N4": 0.1696445809565599
+ },
+ "range_by_size": {
+  "N0": [
+   0.05473773265651438,
+   0.2870072836332476
+  ],
+  "N1": [
+   0.025962351945854483,
+   0.11057347670250896
+  ],
+  "N2": [
+   0.02522208121827411,
+   0.06874253285543608
+  ],
+  "N3": [
+   0.025074027072758038,
+   0.06360325621251071
+  ],
+  "N4": [
+   0.008629870771528015,
+   0.21138339609250242
+  ]
+ },
+ "size_specific_violation": {
+  "N0": false,
+  "N1": true,
+  "N2": false,
+  "N3": false,
+  "N4": false
+ },
+ "borderline": false,
+ "branch": "E5 and E6 use the selected null"
+}

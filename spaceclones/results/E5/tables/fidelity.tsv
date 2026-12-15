@@ -1,0 +1,5 @@
+study	dataset	admitted_with_clone_labels_and_expression	fidelity	reason
+SpaceBar	D1	False	not_run	the public repository holds per-cell coordinates and clone assignments for the in-vitro experiment only; the in-vivo sections are present as per-gene score tables, raw data being available on request
+PEtracer	D2	False	not_run	unreachable: processed MERFISH and lineage data are on figshare.com, which this environment's network policy does not allow
+SPACE-seq	D3	False	not_run	missing_coordinates
+KP-Tracer	D4	False	not_run	unreachable: the archive is on zenodo.org, which this environment's network policy does not allow

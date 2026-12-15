@@ -25,6 +25,7 @@
    "lo": 0.25,
    "hi": 0.415,
    "n_sections": 3,
+   "interval": "bootstrap over sections",
    "by_class": {
     "foreign": {
      "rate": 0.0775,
@@ -60,20 +61,21 @@
    "data_state": "as_released",
    "gene_class": "foreign_score",
    "rate": 0.2375,
-   "lo": 0.20930912707381388,
-   "hi": 0.2681998746996698,
+   "lo": 0.2075,
+   "hi": 0.26875,
    "n_sections": 2,
+   "interval": "bootstrap over null clones within section",
    "by_class": {
     "foreign": {
      "rate": 0.08783783783783784,
-     "lo": 0.08160045596262158,
-     "hi": 0.09450293339135918,
+     "lo": 0.0777027027027027,
+     "hi": 0.0981081081081081,
      "n_sections": 2
     },
     "foreign_score": {
      "rate": 0.2375,
-     "lo": 0.20930912707381388,
-     "hi": 0.2681998746996698,
+     "lo": 0.2075,
+     "hi": 0.26875,
      "n_sections": 2
     },
     "intrinsic_high": {
@@ -98,20 +100,21 @@
    "data_state": "as_released",
    "gene_class": "foreign_score",
    "rate": 0.0975,
-   "lo": 0.07882680292525769,
-   "hi": 0.12002033312741738,
+   "lo": 0.0775,
+   "hi": 0.11628124999999984,
    "n_sections": 2,
+   "interval": "bootstrap over null clones within section",
    "by_class": {
     "foreign": {
      "rate": 0.04815,
-     "lo": 0.04609502909025361,
-     "hi": 0.050291753923105774,
+     "lo": 0.04595,
+     "hi": 0.050300624999999995,
      "n_sections": 2
     },
     "foreign_score": {
      "rate": 0.0975,
-     "lo": 0.07882680292525769,
-     "hi": 0.12002033312741738,
+     "lo": 0.0775,
+     "hi": 0.11628124999999984,
      "n_sections": 2
     },
     "intrinsic_high": {
@@ -148,10 +151,10 @@
    "rate_a": 0.1024390243902439,
    "rate_b": 0.061585365853658536,
    "difference": 0.04085365853658536,
-   "lo": 0.03247807674475968,
-   "hi": 0.04922924032841104,
+   "lo": 0.033045731707317075,
+   "hi": 0.04914634146341463,
    "n_sections": 2,
-   "interval": "normal approximation on pooled counts (fewer than three sections; ignores dependence)",
+   "interval": "bootstrap over null clones, paired (same null clones on both sides)",
    "predicted_direction": true
   },
   {

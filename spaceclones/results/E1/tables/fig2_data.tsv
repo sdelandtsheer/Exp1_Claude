@@ -118,34 +118,34 @@ a	D6	0.789	same_clone_frac of a real clone (>= 25 cells)
 a	D6	0.5482456140350876	same_clone_frac of a real clone (>= 25 cells)						
 a	toy_regional_100	0.8672326546274313	median same_clone_frac of toy clones						
 a	toy_blobs_100	0.8593957228116711	median same_clone_frac of toy clones						
-b	S2	0.115060149565183	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.1	34000.0		
-b	S2	0.24633746242433024	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.30000000000000004	11055.0		
-b	S2	0.3954844411188986	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.5	10587.0		
-b	S2	0.5718741769270055	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.7000000000000001	5851.0		
-b	S2	0.9785584345856764	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.9	1262.0		
-b	S2	0.12087680125265278	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.1	18512.0		
-b	S2	0.27512319839265853	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.30000000000000004	5944.0		
-b	S2	0.3835505538467581	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.5	6046.0		
-b	S2	0.6142517645086938	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.7000000000000001	3428.0		
-b	S2	1.1533804193543116	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.9	875.0		
-b	D5	4.6829563840548545	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.1	1785.0		
-b	D5	4.646272285766949	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.30000000000000004	2815.0		
-b	D5	4.62354496148799	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.5	5581.0		
-b	D5	4.676503802082036	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.7000000000000001	4387.0		
-b	D5	4.485663505639637	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.9	1380.0		
-b	D5	0.6127667411183435	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.1	607.0		
-b	D5	0.893454711092901	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.30000000000000004	437.0		
-b	D5	0.9577258767010136	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.5	1682.0		
-b	D5	0.8261021471632435	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.7000000000000001	2120.0		
-b	D5	0.9684573385168741	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.9	1213.0		
-b	D6	0.0013028678818678466	foreign share of counts (%)	KP_1	Visium	0.1	237.0		
-b	D6	0.0024888533874745113	foreign share of counts (%)	KP_1	Visium	0.30000000000000004	73.0		
-b	D6	0.0031218815679037266	foreign share of counts (%)	KP_1	Visium	0.5	94.0		
-b	D6	0.003911863861011284	foreign share of counts (%)	KP_1	Visium	0.7000000000000001	117.0		
-b	D6	0.001671602296382659	foreign share of counts (%)	KP_2	Visium	0.1	286.0		
-b	D6	0.005255042360245785	foreign share of counts (%)	KP_2	Visium	0.30000000000000004	96.0		
-b	D6	0.005199133278987395	foreign share of counts (%)	KP_2	Visium	0.5	130.0		
-b	D6	0.006266792893069218	foreign share of counts (%)	KP_2	Visium	0.7000000000000001	116.0		
+b	S2	0.115060149565183	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.0	34000.0		
+b	S2	0.24633746242433024	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.125	11055.0		
+b	S2	0.3954844411188986	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.375	10587.0		
+b	S2	0.5718741769270055	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.625	5851.0		
+b	S2	0.9785584345856764	foreign share of counts (%)	Xenium_breast_Rep1	Xenium	0.875	1262.0		
+b	S2	0.12087680125265278	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.0	18512.0		
+b	S2	0.27512319839265853	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.125	5944.0		
+b	S2	0.3835505538467581	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.375	6046.0		
+b	S2	0.6142517645086938	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.625	3428.0		
+b	S2	1.1533804193543116	foreign share of counts (%)	Xenium_breast_Rep2	Xenium	0.875	875.0		
+b	D5	4.6829563840548545	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.0	1785.0		
+b	D5	4.646272285766949	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.125	2815.0		
+b	D5	4.62354496148799	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.375	5581.0		
+b	D5	4.676503802082036	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.625	4387.0		
+b	D5	4.485663505639637	foreign share of counts (%)	GSM9269161_BE_section2	bead array	0.875	1380.0		
+b	D5	0.6127667411183435	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.0	607.0		
+b	D5	0.893454711092901	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.125	437.0		
+b	D5	0.9577258767010136	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.375	1682.0		
+b	D5	0.8261021471632435	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.625	2120.0		
+b	D5	0.9684573385168741	foreign share of counts (%)	GSM9539170_Proximal_stomach	bead array	0.875	1213.0		
+b	D6	0.0013028678818678466	foreign share of counts (%)	KP_1	Visium	0.0	237.0		
+b	D6	0.0024888533874745113	foreign share of counts (%)	KP_1	Visium	0.125	73.0		
+b	D6	0.0031218815679037266	foreign share of counts (%)	KP_1	Visium	0.375	94.0		
+b	D6	0.003911863861011284	foreign share of counts (%)	KP_1	Visium	0.625	117.0		
+b	D6	0.001671602296382659	foreign share of counts (%)	KP_2	Visium	0.0	286.0		
+b	D6	0.005255042360245785	foreign share of counts (%)	KP_2	Visium	0.125	96.0		
+b	D6	0.005199133278987395	foreign share of counts (%)	KP_2	Visium	0.375	130.0		
+b	D6	0.006266792893069218	foreign share of counts (%)	KP_2	Visium	0.625	116.0		
 c	D6	11.808518601691741	effective misassignment rate (%)	KP_1	Visium			6.16996054906863	18.36268994411297
 c	D6	14.96304020024655	effective misassignment rate (%)	KP_3	Visium			8.200901832143561	25.264775205279662
 c	D6	15.09620596423901	effective misassignment rate (%)	KP_2	Visium			10.78405190130821	20.51096773146611

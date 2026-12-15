@@ -1,0 +1,240 @@
+claim_id	text	value	what	source	row	figure
+C001	15	15	sections in E3	results/E3/tables/fpr.parquet	distinct section, data_state=as_released	
+C002	4	4	datasets in E3	results/E3/tables/fpr.parquet	distinct dataset	
+C003	3	3	platforms in E3	results/E3/tables/fpr.parquet	distinct platform	
+C004	48,848	48848	null clones placed in E3	results/E3/tables/fpr.parquet	sum of n_clones over distinct (section, generator, size), data_state=as_released	
+C005	245	245	section-by-generator-by-size conditions	results/E3/tables/fpr.parquet	distinct (section, generator, size)	
+C006	L3	L3	scale level of E3	results/E3/tables/scale.json	constant of the design	
+C007	124	124	instrument checks passed	results/E3/tables/instrument_check.tsv	rows with passed=True	
+C008	124	124	instrument checks made	results/E3/tables/instrument_check.tsv	all rows	
+C009	4.1%	0.040975	lowest instrument-check rate	results/E3/tables/instrument_check.tsv	min fpr05	
+C010	6.6%	0.0662	highest instrument-check rate	results/E3/tables/instrument_check.tsv	max fpr05	
+C011	32.8% (95% interval 25.0 to 41.5%)	0.32833;0.25000;0.41500	H2 statistic, Visium	results/gates/G2.json	h2_statistics, platform=Visium (transplant_D6, foreign_score, bootstrap over sections)	Fig. 3
+C012	23.8% (95% interval 20.8 to 26.9%)	0.23750;0.20750;0.26875	H2 statistic, Xenium	results/gates/G2.json	h2_statistics, platform=Xenium (transplant_D6, foreign_score, bootstrap over null clones within section)	Fig. 3
+C013	9.8% (95% interval 7.8 to 11.6%)	0.09750;0.07750;0.11628	H2 statistic, bead array	results/gates/G2.json	h2_statistics, platform=bead array (transplant_D6, foreign_score, bootstrap over null clones within section)	Fig. 3
+C014	51.4%	0.5140490797546012	T2, lesion-shaped clones of 100 cells, high-Moran genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T2; generator=transplant_D6; size=100; gene_class=intrinsic_high; pooled over 2 section(s), weights n_tests	Fig. 3
+C015	4.8%	0.04840081607030759	T5, compact clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T5; generator=fpp; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C016	2.7 to 5.4%	0.0267;0.0539	range of pooled false-positive rates of the selected null	results/E4/tables/selection.json	range[N3]	Fig. 5
+C017	21.8%	0.2182616033755274	power of the selected null at the 20% spike-in	results/E4/tables/selection.json	power20[N3]	Fig. 5
+C018	1	1	knockout lesions confirmed by the selected null	results/E6/tables/retention.tsv	retained_share x n_knockout_lesions	Fig. 6
+C019	4	4.0	knockout lesions tested	results/E6/tables/retention.tsv	n_knockout_lesions	Fig. 6
+C020	37.2%	37.2	toy, naive rate, regional stroma, five-gene score, rho 0.10	results/E0/tables/port.json	regional.naive_FPR_pct_by_gene_x_rho_n100[G=5 10x][2]	Fig. 1
+C021	11.1%	11.1	toy, naive rate, patchy stroma, five-gene score, rho 0.10	results/E0/tables/port.json	blobs.naive_FPR_pct_by_gene_x_rho_n100[G=5 10x][2]	Fig. 1
+C022	6.3%	6.3	toy, naive rate, patchy stroma, one gene, rho 0.10	results/E0/tables/port.json	blobs.naive_FPR_pct_by_gene_x_rho_n100[G=1 10x][2]	Fig. 1
+C023	5.1%	5.1	toy, naive rate without misassignment	results/E0/tables/port.json	regional.naive_FPR_pct_by_gene_x_rho_n100[G=5 10x][0]	Fig. 1
+C024	6.3%	6.3	toy, naive rate for scattered labels	results/E0/tables/port.json	regional.scattered_control_naive_FPR_pct_by_gene_x_rho[G=5 10x][2]	Fig. 1
+C025	16.5%	16.5	toy, naive rate at 25 cells	results/E0/tables/port.json	regional.naive_FPR_pct_by_gene_x_size_rho10[G=5 10x][0]	Fig. 1
+C026	58.8%	58.8	toy, naive rate at 400 cells	results/E0/tables/port.json	regional.naive_FPR_pct_by_gene_x_size_rho10[G=5 10x][2]	Fig. 1
+C027	4.0%	4.0	toy, rate of the re-growth null	results/E0/tables/port.json	regional.geometry_FPR_pct_by_gene_x_rho_n100[G=5 10x][2]	Fig. 1
+C028	26.3%	26.3	toy, power of the re-growth null at a 10% effect	results/E0/tables/port.json	regional.power_pct_geometry_G5_10x[effect 0.10]	Fig. 1
+C029	53.3%	53.3	toy, power of the re-growth null, patchy stroma	results/E0/tables/port.json	blobs.power_pct_geometry_G5_10x[effect 0.10]	Fig. 1
+C030	0.0	0.0	largest difference from the protocol's reference output	results/E0/tables/e0_summary.json	max over max_abs_diff_vs_expected	
+C031	60 × 60	60 × 60	toy lattice	src/spaceclones/sim.py	constant of the design	
+C032	0.88	0.8751634920634921	compactness of growth-model null clones	results/E3/tables/fpr.parquet	median same_clone_frac over sections, generator=fpp, size=100	Fig. 2
+C033	0.71	0.7084158801739971	compactness of lesion-shaped null clones	results/E3/tables/fpr.parquet	median same_clone_frac over sections, generator=transplant_D6, size=100	Fig. 2
+C034	0.004	0.003804247292093907	compactness of scattered labels	results/E3/tables/fpr.parquet	median same_clone_frac over sections, generator=scattered, size=100	Fig. 2
+C035	0.87	0.8672326546274313	compactness of toy clones	results/E0/tables/e0_summary.json	toy_same_clone_frac_median.regional.100	Fig. 2
+C036	0.20 to 0.22%	0.00203;0.00223	foreign share of counts in malignant cells, breast Xenium	results/E2/tables/spillover.tsv	dataset=S2, foreign_share_of_counts	Fig. 2
+C037	8	8	sections without usable foreign genes	results/E2/tables/spillover.tsv	rows with n_foreign_tested = 0	
+C038	15	15	sections examined in E2	results/E2/tables/spillover.tsv	all rows	
+C039	19	19	lesions of at least 25 spots	results/E1/tables/h1_summary.tsv	dataset=D6, n_clones	Fig. 2
+C040	0.60	0.603030303030303	median same-clone neighbour share, D6	results/E1/tables/h1_summary.tsv	dataset=D6, median_same_clone_frac	Fig. 2
+C041	0.56	0.5586880244088481	lower quartile, D6	results/E1/tables/h1_summary.tsv	dataset=D6, q25	Fig. 2
+C042	0.75	0.7495704045058884	upper quartile, D6	results/E1/tables/h1_summary.tsv	dataset=D6, q75	Fig. 2
+C043	98	98	in-vitro clusters of at least 25 cells	results/E1/tables/h1_summary.tsv	dataset=D1, n_clones	Fig. 2
+C044	0.16	0.156852606008645	median same-clone neighbour share, D1	results/E1/tables/h1_summary.tsv	dataset=D1, median_same_clone_frac	Fig. 2
+C045	5.7 to 5.9%	0.0565;0.0586	effective misassignment rate, breast Xenium	results/E2/tables/spillover.tsv	dataset=S2, effective_rho, 2 section(s)	Fig. 2
+C046	11.8 to 15.1%	0.1181;0.1510;0.1496	effective misassignment rate, Visium	results/E2/tables/spillover.tsv	dataset=D6, effective_rho, 3 section(s)	Fig. 2
+C047	9.1 to 29.2%	0.0912;0.2920	effective misassignment rate, bead array	results/E2/tables/spillover.tsv	dataset=D5, effective_rho, 2 section(s)	Fig. 2
+C048	15	15	sections in E3	results/E3/tables/fpr.parquet	distinct section, data_state=as_released	
+C049	4	4	datasets in E3	results/E3/tables/fpr.parquet	distinct dataset	
+C050	3	3	platforms in E3	results/E3/tables/fpr.parquet	distinct platform	
+C051	48,848	48848	null clones placed in E3	results/E3/tables/fpr.parquet	sum of n_clones over distinct (section, generator, size), data_state=as_released	
+C052	245	245	section-by-generator-by-size conditions	results/E3/tables/fpr.parquet	distinct (section, generator, size)	
+C053	L3	L3	scale level of E3	results/E3/tables/scale.json	constant of the design	
+C054	124	124	instrument checks passed	results/E3/tables/instrument_check.tsv	rows with passed=True	
+C055	124	124	instrument checks made	results/E3/tables/instrument_check.tsv	all rows	
+C056	4.1%	0.040975	lowest instrument-check rate	results/E3/tables/instrument_check.tsv	min fpr05	
+C057	6.6%	0.0662	highest instrument-check rate	results/E3/tables/instrument_check.tsv	max fpr05	
+C058	32.8% (95% interval 25.0 to 41.5%)	0.32833;0.25000;0.41500	H2 statistic, Visium	results/gates/G2.json	h2_statistics, platform=Visium (transplant_D6, foreign_score, bootstrap over sections)	Fig. 3
+C059	23.8% (95% interval 20.8 to 26.9%)	0.23750;0.20750;0.26875	H2 statistic, Xenium	results/gates/G2.json	h2_statistics, platform=Xenium (transplant_D6, foreign_score, bootstrap over null clones within section)	Fig. 3
+C060	9.8% (95% interval 7.8 to 11.6%)	0.09750;0.07750;0.11628	H2 statistic, bead array	results/gates/G2.json	h2_statistics, platform=bead array (transplant_D6, foreign_score, bootstrap over null clones within section)	Fig. 3
+C061	25.7% (95% interval 24.3 to 27.1%)	0.25674;0.24279;0.27067	T2, growth-model clones of 100 cells, all genes, Visium	results/E3/tables/fpr.parquet	data_state=as_released; platform=Visium; generator=fpp; gene_class=all; test=T2; size=100; pooled over 4 section(s), weights n_tests	Fig. 3
+C062	17.6% (95% interval 10.7 to 25.3%)	0.17597;0.10674;0.25293	T2, growth-model clones of 100 cells, all genes, Xenium	results/E3/tables/fpr.parquet	data_state=as_released; platform=Xenium; generator=fpp; gene_class=all; test=T2; size=100; pooled over 6 section(s), weights n_tests	Fig. 3
+C063	6.9% (95% interval 6.3 to 7.6%)	0.06903;0.06337;0.07629	T2, growth-model clones of 100 cells, all genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; platform=bead array; generator=fpp; gene_class=all; test=T2; size=100; pooled over 5 section(s), weights n_tests	Fig. 3
+C064	51.4% (95% interval 50.5 to 52.3%)	0.51405;0.50500;0.52301	T2, lesion shapes, high-Moran genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; generator=transplant_D6; gene_class=intrinsic_high; test=T2; size=100; pooled over 2 section(s), weights n_tests	Fig. 3
+C065	11.1%	0.11088957055214724	T2, lesion shapes, low-Moran genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; generator=transplant_D6; gene_class=intrinsic_low; test=T2; size=100; pooled over 2 section(s), weights n_tests	Fig. 3
+C066	8.8%	0.08783783783783784	T2, lesion shapes, single foreign genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; generator=transplant_D6; gene_class=foreign; test=T2; size=100; pooled over 2 section(s), weights n_tests	Fig. 3
+C067	16.4%	0.1636875	T2, growth-model clones, high-Moran genes, lung Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S1; generator=fpp; gene_class=intrinsic_high; test=T2; size=100; pooled over 4 section(s), weights n_tests	Fig. 3
+C068	9.4%	0.09362985685071575	T2, growth-model clones, high-Moran genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; dataset=D5; generator=fpp; gene_class=intrinsic_high; test=T2; size=100; pooled over 5 section(s), weights n_tests	Fig. 3
+C069	17.1%	0.17074931880108993	T2, growth-model clones of 25 cells, all genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T2; generator=fpp; size=25; gene_class=all; pooled over 2 section(s), weights n_tests	Fig. 3
+C070	31.4%	0.3137874659400545	T2, growth-model clones of 100 cells, all genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T2; generator=fpp; size=100; gene_class=all; pooled over 2 section(s), weights n_tests	Fig. 3
+C071	48.2%	0.4819073569482289	T2, growth-model clones of 400 cells, all genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T2; generator=fpp; size=400; gene_class=all; pooled over 2 section(s), weights n_tests	Fig. 3
+C072	63.0%	0.63	T2, growth-model clones of 1600 cells, all genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T2; generator=fpp; size=1600; gene_class=all; pooled over 2 section(s), weights n_tests	Fig. 3
+C073	5.5%	0.05538917089678511	T2, growth-model clones of 25 cells, all genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; dataset=D5; test=T2; generator=fpp; size=25; gene_class=all; pooled over 5 section(s), weights n_tests	Fig. 3
+C074	6.9%	0.06903130287648054	T2, growth-model clones of 100 cells, all genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; dataset=D5; test=T2; generator=fpp; size=100; gene_class=all; pooled over 5 section(s), weights n_tests	Fig. 3
+C075	11.0%	0.11019857433808554	T2, growth-model clones of 400 cells, all genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; dataset=D5; test=T2; generator=fpp; size=400; gene_class=all; pooled over 4 section(s), weights n_tests	Fig. 3
+C076	21.2%	0.21222466960352424	T2, growth-model clones of 1600 cells, all genes, bead array	results/E3/tables/fpr.parquet	data_state=as_released; dataset=D5; test=T2; generator=fpp; size=1600; gene_class=all; pooled over 3 section(s), weights n_tests	Fig. 3
+C077	5.0% (95% interval 4.9 to 5.1%)	0.04977;0.04901;0.05053	T2, scattered labels of 100 cells, all genes, all sections	results/E3/tables/fpr.parquet	data_state=as_released; generator=scattered; gene_class=all; test=T2; size=100; pooled over 15 section(s), weights n_tests	Fig. 3
+C078	6.6%	0.06613215620917977	T2, in-vitro cluster shapes, all genes	results/E3/tables/fpr.parquet	data_state=as_released; generator=transplant_D1; gene_class=all; test=T2; size=100; pooled over 8 section(s), weights n_tests	Fig. 3
+C079	21.1%	0.2106261770244821	T1, growth-model clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T1; generator=fpp; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C080	15.8%	0.15751569365976145	T2, growth-model clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T2; generator=fpp; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C081	32.8%	0.32784872298624756	T3, sets of 20 growth-model clones of 100 cells	results/E3/tables/fpr.parquet	data_state=as_released; test=T3; generator=fpp; size=100; gene_class=all; pooled over 10 section(s), weights n_tests	Fig. 3
+C082	40.0%	0.400110510805501	T4, sets of 20 growth-model clones of 100 cells	results/E3/tables/fpr.parquet	data_state=as_released; test=T4; generator=fpp; size=100; gene_class=all; pooled over 10 section(s), weights n_tests	Fig. 3
+C083	4.4%	0.0444104134762634	T3, sets of scattered labels	results/E3/tables/fpr.parquet	data_state=as_released; test=T3; generator=scattered; size=25; gene_class=all; pooled over 11 section(s), weights n_tests	Fig. 3
+C084	4.8% (95% interval 4.3 to 5.3%)	0.04840;0.04267;0.05302	T5, growth-model clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T5; generator=fpp; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C085	5.5%	0.054720652856246076	T5, lesion shapes of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T5; generator=transplant_D6; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C086	8.9% (95% interval 7.5 to 10.6%)	0.08879;0.07511;0.10552	T6, growth-model clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T6; generator=fpp; size=100; gene_class=all; pooled over 15 section(s), weights n_tests	Fig. 3
+C087	29.1%	0.2907975460122699	T6, growth-model clones of 100 cells, high-Moran genes, breast Xenium	results/E3/tables/fpr.parquet	data_state=as_released; dataset=S2; test=T6; generator=fpp; size=100; gene_class=intrinsic_high; pooled over 2 section(s), weights n_tests	Fig. 3
+C088	8.5%	0.08505032021957915	T6 with neighbour covariate, growth-model clones of 100 cells, all genes	results/E3/tables/fpr.parquet	data_state=as_released; test=T6cov; generator=fpp; size=100; gene_class=all; pooled over 10 section(s), weights n_tests	Fig. 3
+C089	28 to 37	28.0;37.0	median genes passing 5% FDR for one null clone	results/E3/tables/fpr.parquet	dataset=S2, T2, transplant_D6, size 100, gene_class=all, bh_hits_median per section	Fig. 3
+C090	182 to 185	185;182	genes tested per section, breast Xenium	results/E3/tables/fpr.parquet	same rows, n_genes	Fig. 3
+C091	82%	0.8236953455571228	share of significant foreign_score tests that are lower in the null clone, fpp	results/E3/tables/direction.tsv	T2, fpp, size 100, foreign_score, all platforms: sum n_lower / sum n_sig	Fig. 3
+C092	47%	0.47096774193548385	share of significant foreign_score tests that are lower in the null clone, transplant_D6	results/E3/tables/direction.tsv	T2, transplant_D6, size 100, foreign_score, all platforms: sum n_lower / sum n_sig	Fig. 3
+C093	16%	0.1580349215744303	share of significant foreign tests that are lower in the null clone, fpp	results/E3/tables/direction.tsv	T2, fpp, size 100, foreign, all platforms: sum n_lower / sum n_sig	Fig. 3
+C094	1%	0.01160167579761521	share of significant foreign tests that are lower in the null clone, transplant_D6	results/E3/tables/direction.tsv	T2, transplant_D6, size 100, foreign, all platforms: sum n_lower / sum n_sig	Fig. 3
+C095	7	7	tests run in E3	results/E3/tables/fpr.parquet	distinct test	
+C096	5.2%	0.05180898815640041	share of genes meeting the clone-score rule, fpp 25	results/E3/tables/clone_score_null.tsv	generator=fpp, size=25, gene_class=all, share_score_ge_2.0_and_p_floor, weighted by n_tests over 11 sections	Fig. 3
+C097	13.2%	0.13173887473044502	share of genes meeting the clone-score rule, fpp 100	results/E3/tables/clone_score_null.tsv	generator=fpp, size=100, gene_class=all, share_score_ge_2.0_and_p_floor, weighted by n_tests over 10 sections	Fig. 3
+C098	33.8%	0.3379977246871445	share of genes meeting the clone-score rule, fpp 400	results/E3/tables/clone_score_null.tsv	generator=fpp, size=400, gene_class=all, share_score_ge_2.0_and_p_floor, weighted by n_tests over 7 sections	Fig. 3
+C099	9.3%	0.09303246239113219	share of genes meeting the clone-score rule, transplant_D6 100	results/E3/tables/clone_score_null.tsv	generator=transplant_D6, size=100, gene_class=all, share_score_ge_2.0_and_p_floor, weighted by n_tests over 11 sections	Fig. 3
+C100	0.0%	0.0002660706683695118	share of genes meeting the clone-score rule, scattered 100	results/E3/tables/clone_score_null.tsv	generator=scattered, size=100, gene_class=all, share_score_ge_2.0_and_p_floor, weighted by n_tests over 11 sections	Fig. 3
+C101	10.2%	0.1024390243902439	foreign genes and scores, as released	results/E3/tables/fpr.parquet	data_state=as_released; gene_class=foreign+foreign_score; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C102	7.6%	0.07609756097560975	foreign genes and scores, depth-matched	results/E3/tables/fpr.parquet	data_state=depth_matched; gene_class=foreign+foreign_score; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C103	6.2%	0.061585365853658536	foreign genes and scores, nucleus-only	results/E3/tables/fpr.parquet	data_state=nucleus_only; gene_class=foreign+foreign_score; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C104	51.4%	0.5140490797546012	high-Moran genes, as released	results/E3/tables/fpr.parquet	data_state=as_released; gene_class=intrinsic_high; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C105	41.3%	0.4134969325153374	high-Moran genes, depth-matched	results/E3/tables/fpr.parquet	data_state=depth_matched; gene_class=intrinsic_high; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C106	38.9%	0.3886196319018405	high-Moran genes, nucleus-only	results/E3/tables/fpr.parquet	data_state=nucleus_only; gene_class=intrinsic_high; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C107	19%	0.1907051282051282	specific reduction relative to the depth-matched rate, foreign	results/E3/tables/depth_contrasts.tsv	difference / rate_a, foreign genes and scores	Fig. 4
+C108	6%	0.06016320474777443	specific reduction relative to the depth-matched rate, intrinsic	results/E3/tables/depth_contrasts.tsv	difference / rate_a, high-Moran genes	Fig. 4
+C109	56.7%	0.5674774774774775	high-Moran genes after the overlap-ratio filter	results/E3/tables/fpr.parquet	data_state=orm_filter; gene_class=intrinsic_high; dataset=S2; test=T2; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C110	21.0%	0.21022522522522522	high-Moran genes, overlap-ratio filter and neighbour covariate (T6)	results/E3/tables/fpr.parquet	data_state=orm_filter+covariate; gene_class=intrinsic_high; dataset=S2; test=T6cov; generator=transplant_D6; size=100; pooled over 2 section(s), weights n_tests	Fig. 4
+C111	108 of 185 and 105 of 182	108;105	genes and scores removed by the overlap-ratio filter	results/E3/tables/scale.json	orm_removed and genes_by_class, breast sections	
+C112	0.85	0.854369124113452	rank correlation of observed and predicted per-gene rates	results/E3/tables/variance_inflation_fit.json	fpp_100.spearman_observed_vs_predicted	Fig. 4
+C113	5.0	4.965607108067185	mean absolute error of the predicted rate	results/E3/tables/variance_inflation_fit.json	fpp_100.mean_abs_error_points	Fig. 4
+C114	0.61	0.6133556340227572	rank correlation of variance inflation and Moran's I	results/E3/tables/variance_inflation_fit.json	fpp_100.spearman_vif_vs_moran	Fig. 4
+C115	3,184	3184	gene-by-section pairs in the variance-inflation fit	results/E3/tables/variance_inflation_fit.json	fpp_100.n_gene_sections	
+C116	4.0	3.9546699660022036	mean absolute error, variance inflation and location shift	results/E3/tables/variance_inflation_fit.json	fpp_100.mean_abs_error_points_both	Fig. 4
+C117	10.1	10.115562569032456	mean absolute error, location shift only	results/E3/tables/variance_inflation_fit.json	fpp_100.mean_abs_error_points_shift_only	Fig. 4
+C118	12.1	12.144001256281406	mean absolute error of the nominal rate	results/E3/tables/variance_inflation_fit.json	fpp_100.mean_abs_error_points_nominal	Fig. 4
+C119	0.92	0.9213272797841451	rank correlation, observed against predicted from both	results/E3/tables/variance_inflation_fit.json	fpp_100.spearman_observed_vs_predicted_both	Fig. 4
+C120	27%	0.2719849246231156	gene-by-section pairs with variance inflation above 2	results/E3/tables/variance_inflation_fit.json	fpp_100.share_vif_above_2	Fig. 4
+C121	7%	0.07003768844221106	gene-by-section pairs with a location shift above one naive standard error	results/E3/tables/variance_inflation_fit.json	fpp_100.share_abs_shift_above_1	Fig. 4
+C122	0.89	0.8949886890478449	rank correlation, lesion shapes	results/E3/tables/variance_inflation_fit.json	transplant_D6_100.spearman_observed_vs_predicted	Fig. 4
+C123	7.2	7.245334333312697	mean absolute error, lesion shapes, variance inflation	results/E3/tables/variance_inflation_fit.json	transplant_D6_100.mean_abs_error_points	Fig. 4
+C124	8.7	8.712021343377275	mean absolute error of the nominal rate, lesion shapes	results/E3/tables/variance_inflation_fit.json	transplant_D6_100.mean_abs_error_points_nominal	Fig. 4
+C125	10	9.556485232166112	effective sample size of a 100-cell clone, intrinsic_high, S2	results/E3/tables/variance_inflation.parquet	dataset=S2, generator=fpp, size=100, gene_class=intrinsic_high: median n_eff over 163 gene-by-section pairs	Fig. 4
+C126	19	19.44983047299392	effective sample size of a 1600-cell clone, intrinsic_high, S2	results/E3/tables/variance_inflation.parquet	dataset=S2, generator=fpp, size=1600, gene_class=intrinsic_high: median n_eff over 163 gene-by-section pairs	Fig. 4
+C127	75	74.67677938265187	effective sample size of a 100-cell clone, intrinsic_low, S2	results/E3/tables/variance_inflation.parquet	dataset=S2, generator=fpp, size=100, gene_class=intrinsic_low: median n_eff over 163 gene-by-section pairs	Fig. 4
+C128	387	387.34833018938576	effective sample size of a 1600-cell clone, intrinsic_low, S2	results/E3/tables/variance_inflation.parquet	dataset=S2, generator=fpp, size=1600, gene_class=intrinsic_low: median n_eff over 163 gene-by-section pairs	Fig. 4
+C129	−13.2 percentage points (95% interval −18.3 to −7.4)	-0.13236;-0.18311;-0.07438	contrast: foreign minus intrinsic genes	results/gates/G2.json	h3_contrasts, 'foreign genes minus intrinsic genes (as released)' (bootstrap over sections, 7 sections)	Fig. 4
+C130	+4.1 percentage points (95% interval +3.3 to +4.9)	0.04085;0.03305;0.04915	contrast: as released minus nucleus-only	results/gates/G2.json	h3_contrasts, 'foreign genes and scores: as released minus nucleus-only' (bootstrap over null clones, paired (same null clones on both sides), 2 sections)	Fig. 4
+C131	+1.5 points (+0.7 to +2.2)	0.01451;0.00707;0.02244	depth-matched minus nucleus-only, foreign genes and scores	results/E3/tables/depth_contrasts.tsv	'depth-matched minus nucleus-only, foreign genes and scores' (bootstrap over null clones, paired (same null clones on both sides))	Fig. 4
+C132	+2.5 points (+2.1 to +2.9)	0.02488;0.02058;0.02911	depth-matched minus nucleus-only, high-Moran genes	results/E3/tables/depth_contrasts.tsv	'depth-matched minus nucleus-only, high-Moran genes' (bootstrap over null clones, paired (same null clones on both sides))	Fig. 4
+C133	15	15	sections in E4	results/E4/tables/calibration.parquet	distinct section	
+C134	80	80	observed null clones per condition in E4	results/E4/tables/calibration.parquet	max n_clones	
+C135	199	199	reference clones per observed clone	config.yaml	constant of the design	
+C136	6.0 to 25.5%	0.0596;0.2554	range of pooled false-positive rates, N0	results/E4/tables/selection.json	range[N0]	Fig. 5
+C137	2.8 to 8.7%	0.0281;0.0868	range of pooled false-positive rates, N1	results/E4/tables/selection.json	range[N1]	Fig. 5
+C138	2.7 to 6.5%	0.0270;0.0654	range of pooled false-positive rates, N2	results/E4/tables/selection.json	range[N2]	Fig. 5
+C139	2.7 to 5.4%	0.0267;0.0539	range of pooled false-positive rates, N3	results/E4/tables/selection.json	range[N3]	Fig. 5
+C140	2.0 to 21.0%	0.0205;0.2096	range of pooled false-positive rates, N4	results/E4/tables/selection.json	range[N4]	Fig. 5
+C141	2.5 to 6.4%	0.0251;0.0636	range of pooled false-positive rates, N3 by clone size	results/E4/tables/selection.json	range_by_size[N3]	Fig. 5
+C142	10.3%	0.1026875392341494	N0, fpp 25, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N0; generator=fpp; scenario=matched; size=25; pooled over 15 section(s), weights n_tests	Fig. 5
+C143	15.7%	0.15678750784682988	N0, fpp 100, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N0; generator=fpp; scenario=matched; size=100; pooled over 15 section(s), weights n_tests	Fig. 5
+C144	20.6%	0.20574104234527688	N0, fpp 400, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N0; generator=fpp; scenario=matched; size=400; pooled over 10 section(s), weights n_tests	Fig. 5
+C145	3.3%	0.03285467671060891	N1, fpp 25, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N1; generator=fpp; scenario=matched; size=25; pooled over 15 section(s), weights n_tests	Fig. 5
+C146	3.8%	0.037986503452605146	N1, fpp 100, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N1; generator=fpp; scenario=matched; size=100; pooled over 15 section(s), weights n_tests	Fig. 5
+C147	6.7%	0.06683341088878549	N1, fpp 400, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N1; generator=fpp; scenario=matched; size=400; pooled over 10 section(s), weights n_tests	Fig. 5
+C148	3.3%	0.03267419962335216	N2, fpp 25, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N2; generator=fpp; scenario=matched; size=25; pooled over 15 section(s), weights n_tests	Fig. 5
+C149	4.3%	0.043149717514124296	N2, fpp 100, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N2; generator=fpp; scenario=matched; size=100; pooled over 15 section(s), weights n_tests	Fig. 5
+C150	5.2%	0.05199511400651466	N2, fpp 400, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N2; generator=fpp; scenario=matched; size=400; pooled over 10 section(s), weights n_tests	Fig. 5
+C151	3.2%	0.03246625863151287	N3, fpp 25, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N3; generator=fpp; scenario=matched; size=25; pooled over 15 section(s), weights n_tests	Fig. 5
+C152	3.8%	0.0384180790960452	N3, fpp 100, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N3; generator=fpp; scenario=matched; size=100; pooled over 15 section(s), weights n_tests	Fig. 5
+C153	5.2%	0.051907864122847834	N3, fpp 400, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N3; generator=fpp; scenario=matched; size=400; pooled over 10 section(s), weights n_tests	Fig. 5
+C154	4.5%	0.04536830448023712	N4, fpp 25, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N4; generator=fpp; scenario=matched; size=25; pooled over 15 section(s), weights n_tests	Fig. 5
+C155	8.3%	0.0830084309476523	N4, fpp 100, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N4; generator=fpp; scenario=matched; size=100; pooled over 15 section(s), weights n_tests	Fig. 5
+C156	10.1%	0.1009672273013593	N4, fpp 400, matched, all sections	results/E4/tables/calibration.parquet	gene_class=all; null=N4; generator=fpp; scenario=matched; size=400; pooled over 10 section(s), weights n_tests	Fig. 5
+C157	2.6%	0.026	min rate of N1 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N1, platform=bead array, generator=fpp, size=25, scenario=matched	Fig. 5
+C158	2.5%	0.0252	min rate of N2 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N2, platform=bead array, generator=fpp, size=25, scenario=matched	Fig. 5
+C159	2.5%	0.0251	min rate of N3 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N3, platform=bead array, generator=fpp, size=25, scenario=matched	Fig. 5
+C160	11.1%	0.1106	max rate of N1 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N1, platform=Visium, generator=transplant_D6, size=100, scenario=matched	Fig. 5
+C161	6.9%	0.0687	max rate of N2 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N2, platform=Visium, generator=fpp, size=100, scenario=matched	Fig. 5
+C162	6.4%	0.0636	max rate of N3 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N3, platform=Xenium, generator=fpp, size=400, scenario=matched	Fig. 5
+C163	0.9%	0.0086	min rate of N4 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N4, platform=bead array, generator=fpp, size=25, scenario=matched	Fig. 5
+C164	21.1%	0.2114	max rate of N4 over platform-by-condition cells	results/E4/tables/selection.json	table_by_size: null=N4, platform=Visium, generator=fpp, size=100, scenario=matched	Fig. 5
+C165	0.76	0.7588785185185185	same_clone_frac_observed, fpp 25	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=25: mean same_clone_frac_observed over 150 clones	Fig. 5
+C166	0.66	0.66045085084032	same_clone_frac_copies, fpp 25	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=25: mean same_clone_frac_copies over 150 clones	Fig. 5
+C167	0.88	0.8816767460317458	same_clone_frac_observed, fpp 100	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=100: mean same_clone_frac_observed over 150 clones	Fig. 5
+C168	0.80	0.7975144435918061	same_clone_frac_copies, fpp 100	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=100: mean same_clone_frac_copies over 150 clones	Fig. 5
+C169	0.94	0.9421198710317461	same_clone_frac_observed, fpp 400	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=400: mean same_clone_frac_observed over 100 clones	Fig. 5
+C170	0.85	0.8536466007483489	same_clone_frac_copies, fpp 400	results/E4/tables/transplant_fidelity.tsv	generator=fpp, size=400: mean same_clone_frac_copies over 100 clones	Fig. 5
+C171	0.71	0.7101232072000405	same_clone_frac_observed, transplant_D6 100	results/E4/tables/transplant_fidelity.tsv	generator=transplant_D6, size=100: mean same_clone_frac_observed over 148 clones	Fig. 5
+C172	0.61	0.6109733284945041	same_clone_frac_copies, transplant_D6 100	results/E4/tables/transplant_fidelity.tsv	generator=transplant_D6, size=100: mean same_clone_frac_copies over 148 clones	Fig. 5
+C173	32.4%	0.32431666666666664	share of 20% spike-ins detected, N0, clones of 100 cells	results/E4/tables/selection.json	power20[N0]	Fig. 5
+C174	20.7%	0.20675	share of 20% spike-ins detected, N1, clones of 100 cells	results/E4/tables/selection.json	power20[N1]	Fig. 5
+C175	19.4%	0.19440972222222222	share of 20% spike-ins detected, N2, clones of 100 cells	results/E4/tables/selection.json	power20[N2]	Fig. 5
+C176	21.8%	0.2182616033755274	share of 20% spike-ins detected, N3, clones of 100 cells	results/E4/tables/selection.json	power20[N3]	Fig. 5
+C177	17.0%	0.1696445809565599	share of 20% spike-ins detected, N4, clones of 100 cells	results/E4/tables/selection.json	power20[N4]	Fig. 5
+C178	25%	0.25	share of known effects retained by the selected null	results/gates/G4.json	positive_control_retention[D6 Tgfbr2 knockout lesions, stromal score]	Fig. 6
+C179	18.6%	0.18641666666666667	detection of the 5% spike-in, N0	results/E4/tables/power.parquet	null=N0, effect=0.05, size=100: mean detected weighted by n_tests	Fig. 5
+C180	7.2%	0.0720168776371308	detection of the 5% spike-in, N3	results/E4/tables/power.parquet	null=N3, effect=0.05, size=100: mean detected weighted by n_tests	Fig. 5
+C181	34.6%	0.34632911392405064	detection of the 40% spike-in, N3	results/E4/tables/power.parquet	null=N3, effect=0.4, size=100: mean detected weighted by n_tests	Fig. 5
+C182	55.0%	0.5499215070643642	detection of the 20% spike-in, N3, Visium	results/E4/tables/power.parquet	null=N3, platform=Visium, effect=0.2, size=100: mean detected weighted by n_tests	Fig. 5
+C183	10.5%	0.105125	detection of the 20% spike-in, N3, Xenium	results/E4/tables/power.parquet	null=N3, platform=Xenium, effect=0.2, size=100: mean detected weighted by n_tests	Fig. 5
+C184	8.5%	0.08545924967658473	detection of the 20% spike-in, N3, bead array	results/E4/tables/power.parquet	null=N3, platform=bead array, effect=0.2, size=100: mean detected weighted by n_tests	Fig. 5
+C185	4	4.0	Tgfbr2-knockout lesions of at least 10 spots	results/E6/tables/retention.tsv	n_knockout_lesions	
+C186	13	13.0	control lesions of at least 10 spots	results/E6/tables/retention.tsv	n_control_lesions	
+C187	4.43	4.427771836234296	mean stromal score, knockout lesions	results/E6/tables/retention.tsv	mean_score_knockout	Fig. 6
+C188	3.10	3.096831189202514	mean stromal score, control lesions	results/E6/tables/retention.tsv	mean_score_control	Fig. 6
+C189	0.00042	0.0004201680672268	one-sided Mann-Whitney p, lesions as units	results/E6/tables/retention.tsv	lesion_level_p_one_sided	Fig. 6
+C190	100%	1.0	knockout lesions significant under label permutation	results/E6/tables/retention.tsv	naive_significant_share	Fig. 6
+C191	25%	0.25	knockout lesions significant under N1	results/E6/tables/retention.tsv	retained_share_N1	Fig. 6
+C192	25%	0.25	knockout lesions significant under N2	results/E6/tables/retention.tsv	retained_share_N2	Fig. 6
+C193	25%	0.25	knockout lesions significant under N3	results/E6/tables/retention.tsv	retained_share_N3	Fig. 6
+C194	75%	0.75	knockout lesions significant under N4	results/E6/tables/retention.tsv	retained_share_N4	Fig. 6
+C195	77%	0.7692307692307693	control lesions significant under label permutation	results/E6/tables/lesions.tsv	control lesions: share with p_score_N0 <= 0.05	Fig. 6
+C196	23%	0.23076923076923078	control lesions significant under N3	results/E6/tables/lesions.tsv	control lesions: share with p_score_N3 <= 0.05	Fig. 6
+C197	36%	35.6605504587156	genes with p <= 0.05 per lesion under label permutation, % of tested	results/E6/tables/lesions.tsv	median over lesions of genes_p05_N0 / n_genes_tested	Fig. 6
+C198	16%	16.319905213270143	genes with p <= 0.05 per lesion under N3, % of tested	results/E6/tables/lesions.tsv	median over lesions of genes_p05_N3 / n_genes_tested	Fig. 6
+C199	15%	15.006880733944953	genes with p <= 0.05 per lesion under N2, % of tested	results/E6/tables/lesions.tsv	median over lesions of genes_p05_N2 / n_genes_tested	Fig. 6
+C200	16	16	lesions whose shape could be relocated at least 50 times	results/E6/tables/lesions.tsv	rows with n_ref_N2 >= 50	
+C201	20	20	lesions of at least 10 spots	results/E6/tables/lesions.tsv	all rows	
+C202	25	25	genes with a called clone score, focal section	results/E5/tables/spacebar_published_tables.json	section_1.n_clone_called	
+C203	48	48	genes with a called space score, focal section	results/E5/tables/spacebar_published_tables.json	section_1.n_space_called	
+C204	20	20	clone-called genes that are also space-called	results/E5/tables/spacebar_published_tables.json	section_1.n_clone_called_also_space_called	
+C205	5	5	clone-called genes that are not space-called	results/E5/tables/spacebar_published_tables.json	section_1.clone_only_genes	
+C206	0.62	0.6173479561316053	rank correlation of clone and space scores across genes	results/E5/tables/spacebar_published_tables.json	section_1.spearman_clone_vs_space_score	
+C207	119	119	genes in the published score tables	results/E5/tables/spacebar_published_tables.json	section_1.n_genes	
+C208	0.25 to 0.55	0.546;0.551;0.249	rank correlation in the other published sections	results/E5/tables/spacebar_published_tables.json	other sections, spearman_clone_vs_space_score	
+C209	3	3	other sections with both score tables	results/E5/tables/spacebar_published_tables.json	sections other than the focal one	
+C210	46	46	genes with high space scores reported by Kinsler 2026	SPACECLONES_PROJECT.md section 14	constant of the design	
+C211	5	5	genes with high clone scores reported by Kinsler 2026	SPACECLONES_PROJECT.md section 14	constant of the design	
+C212	SFRP1	SFRP1	gene with the highest clone score	results/E5/tables/spacebar_published_tables.json	constant of the design	
+C213	20261215	20261215	random seed	config.yaml	constant of the design	
+C214	199	199	Monte Carlo reference draws	config.yaml	constant of the design	
+C215	1000	1000	random subsets for T2	config.yaml	constant of the design	
+C216	1000	1000	scrambles for T3 and T4	config.yaml	constant of the design	
+C217	100	100	genes per class and section	config.yaml	constant of the design	
+C218	20	20	clones per analysis set	config.yaml	constant of the design	
+C219	10	10	dispersal radius in cell diameters	config.yaml	constant of the design	
+C220	8	8	core-hour budget	config.yaml	constant of the design	
+C221	3.4	3.3727	core hours used	state.json	budget.core_hours_used	
+C222	Python 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, sklearn 1.9.1, matplotlib 3.11.2, anndata 0.14.0, h5py 3.16.0, pyarrow 26.0.1	Python 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, sklearn 1.9.1, matplotlib 3.11.2, anndata 0.14.0, h5py 3.16.0, pyarrow 26.0.1	software versions	results/environment.json	constant of the design	
+C223	2 cores and 7.8 GB of memory	2 cores and 7.8 GB of memory	hardware	results/environment.json	constant of the design	
+C224	12	12	candidate datasets examined	results/admission.tsv	all rows	
+C225	45,951	45951.0	cells, D1	results/admission.tsv	dataset=D1, cells	
+C226	4	4.0	sections, S1	results/admission.tsv	dataset=S1, sections	
+C227	416,959	416959.0	cells, S1	results/admission.tsv	dataset=S1, cells	
+C228	2	2.0	sections, S2	results/admission.tsv	dataset=S2, sections	
+C229	286,532	286532.0	cells, S2	results/admission.tsv	dataset=S2, cells	
+C230	5	5.0	sections, D5	results/admission.tsv	dataset=D5, sections	
+C231	159,322	159322.0	beads, D5	results/admission.tsv	dataset=D5, cells	
+C232	4	4.0	sections, D6	results/admission.tsv	dataset=D6, sections	
+C233	6,363	6363.0	spots, D6	results/admission.tsv	dataset=D6, cells	
+C234	20	20.0	lesions, D6	results/admission.tsv	dataset=D6, clones	
+C235	github.com/grantkinsler/SpatialBarcodes, commit bde5a854	github.com/grantkinsler/SpatialBarcodes, commit bde5a854	source of D1	workflows/fetch.py	constant of the design	
+C236	GEO GSE311609, GSM9509134, GSM9509135, GSM9509136, GSM9509137	GEO GSE311609, GSM9509134, GSM9509135, GSM9509136, GSM9509137	accessions of S1	results/manifests/S1_MANIFEST.tsv	constant of the design	
+C237	GEO GSM9269159, GSM9269160, GSM9269161, GSM9269162, GSM9269163, GSM9269164, GSM9539170, GSM9539171, GSM9539172	GEO GSM9269159, GSM9269160, GSM9269161, GSM9269162, GSM9269163, GSM9269164, GSM9539170, GSM9539171, GSM9539172	accessions of D5	results/manifests/D5_MANIFEST.tsv	constant of the design	
+C238	GEO GSM7780153, GSM7780154, GSM7780155	GEO GSM7780153, GSM7780154, GSM7780155	accessions of S2	results/manifests/S2_MANIFEST.tsv	constant of the design	
+C239	GEO GSE193460	GEO GSE193460	accessions of D6	results/manifests/D6_MANIFEST.tsv	constant of the design	

@@ -1,0 +1,28 @@
+{
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+ "cores": 2,
+ "memory_gb": 7.8,
+ "free_disk_gb": 39.8,
+ "gpu": false,
+ "R": false,
+ "packages": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "sklearn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "anndata": "0.14.0",
+  "h5py": "3.16.0",
+  "pyarrow": "26.0.1",
+  "yaml": "6.0.3",
+  "pytest": "9.1.1",
+  "scanpy": null,
+  "squidpy": null,
+  "spatialdata": null,
+  "statsmodels": null,
+  "numba": null,
+  "scvi": null,
+  "liana": null
+ }
+}

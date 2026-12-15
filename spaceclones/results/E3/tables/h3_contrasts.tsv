@@ -1,4 +1,4 @@
 contrast	computed	rate_a	rate_b	difference	lo	hi	n_sections	interval	predicted_direction	reason
 foreign genes minus intrinsic genes (as released)	True	0.057250922509225095	0.18960889570552147	-0.13235797319629639	-0.18311320732501424	-0.07438125781704602	7.0	bootstrap over sections	False	
-foreign genes and scores: as released minus nucleus-only	True	0.1024390243902439	0.061585365853658536	0.04085365853658536	0.03247807674475968	0.04922924032841104	2.0	normal approximation on pooled counts (fewer than three sections; ignores dependence)	True	
+foreign genes and scores: as released minus nucleus-only	True	0.1024390243902439	0.061585365853658536	0.04085365853658536	0.033045731707317075	0.04914634146341463	2.0	bootstrap over null clones, paired (same null clones on both sides)	True	
 Slide-seq minus Slide-tags on the same tumours	False									dataset D4 unreachable

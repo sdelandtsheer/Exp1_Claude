@@ -1,0 +1,26 @@
+{
+ "gate": "G4",
+ "question": "Do published calls change (H5), and does the null keep real effects?",
+ "inputs": [
+  "results/E5/tables/calls.parquet",
+  "results/E5/tables/fidelity.tsv",
+  "results/E6/tables/retention.tsv",
+  "results/E4/tables/power.parquet"
+ ],
+ "thresholds": {
+  "H5 supported": ">= 25% of calls change in a study with fidelity ok",
+  "H5 refuted": "< 10% in every such study",
+  "too_conservative": "selected null detects the 20% spike-in in fewer than half as many cases as N0, or retains fewer than half of known effects in every evaluable positive control"
+ },
+ "H5": "not_evaluable",
+ "per_study": {},
+ "too_conservative": true,
+ "positive_control_retention": {
+  "D6 Tgfbr2 knockout lesions, stromal score": 0.25
+ },
+ "power_ratio": {
+  "selected": "N3",
+  "power20_selected": 0.2182616033755274,
+  "power20_N0": 0.32431666666666664
+ }
+}

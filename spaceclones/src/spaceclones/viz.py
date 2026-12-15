@@ -217,8 +217,9 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
         if not isinstance(r.get("share_by_hetero_bin"), str):
             continue
         y, n = np.asarray(json.loads(r["share_by_hetero_bin"]), float), np.asarray(json.loads(r["cells_by_hetero_bin"]), float)
-        x = np.linspace(0, 1, len(y) + 1)
-        x = (x[:-1] + x[1:]) / 2
+        x = np.array([0.0, 0.125, 0.375, 0.625, 0.875])            # bins of e2.metrics: no such neighbour, then quarters
+        if len(y) != len(x):
+            continue
         ok = np.isfinite(y) & (n >= 50)
         if ok.sum() < 3:
             continue
@@ -230,6 +231,7 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
                for p in PLATFORMS if p in set(sp["platform"])]
     ax.legend(handles=handles, loc="lower right", bbox_to_anchor=(1.02, 0.22), handlelength=2.4, borderaxespad=0.0)
     ax.set_yscale("log")
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "0.25", "0.5", "0.75", "1"])
     ax.set_xlabel("share of neighbours of another type"), ax.set_ylabel("foreign genes, % of a cell's counts")
     ax.set_title("Foreign counts")
     style.letter(ax, "b", dx=-0.34)
@@ -408,12 +410,11 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
     vif_f = RESULTS / "E3" / "tables" / "variance_inflation.parquet"
     has_vif = vif_f.exists()
     fig = plt.figure(figsize=(W2, 5.9 if has_vif else 2.9))
-    gs = fig.add_gridspec(2 if has_vif else 1, 3, hspace=0.6, wspace=0.55)
-    arms = [("as_released", "T2", "as\nreleased"), ("depth_matched", "T2", "thinned"), ("nucleus_only", "T2", "nucleus\nonly")]
+    gs = fig.add_gridspec(2 if has_vif else 1, 3, hspace=0.62, wspace=0.62)
+    arms = [("as_released", "T2", "released"), ("depth_matched", "T2", "thinned"), ("nucleus_only", "T2", "nucleus\nonly")]
     nuc_secs = sorted(d[d["data_state"] == "nucleus_only"]["section"].unique())
-    for j, (classes, title) in enumerate(((["foreign", "foreign_score"], "Foreign genes and scores"), (["intrinsic_high"], "Intrinsic genes, high Moran's I"))):
+    for j, (classes, title) in enumerate(((["foreign", "foreign_score"], "Foreign genes and scores"), (["intrinsic_high"], "Intrinsic, high Moran's I"))):
         ax = fig.add_subplot(gs[0, j])
-        ends = []
         for k, sec in enumerate(nuc_secs):
             ys = []
             for st_, t_, _ in arms:
@@ -421,16 +422,10 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
                 r = gates._pooled(g)
                 ys.append(100 * r[0] if r[3] else np.nan)
                 rows.append({"panel": "a", "section": sec, "arm": st_, "test": t_, "classes": "+".join(classes), "rate": ys[-1], "n_tests": int(g["n_tests"].sum())})
-            ax.plot(range(len(arms)), ys, marker="os"[k % 2], color=style.ORANGE, mfc="white" if k else style.ORANGE)
-            ends.append((ys[-1], short_name(sec)))
-        ends.sort()
-        lo_, hi_ = ends[0][0], ends[-1][0]
-        gap = 0.07 * max(v for v, _ in ends) * 1.6
-        for i, (y, text) in enumerate(ends):
-            yl = y if len(ends) == 1 else (min(y, hi_ - gap) if i == 0 else max(y, lo_ + gap))
-            ax.annotate(text, (len(arms) - 1, y), xytext=(len(arms) - 0.82, yl), textcoords="data", va="center", fontsize=SIZES[1], color="#A84A02")
+            ax.plot(range(len(arms)), ys, marker="os"[k % 2], color=style.ORANGE, mfc="white" if k else style.ORANGE, label=short_name(sec))
         ax.set_xticks(range(len(arms)), [a_[2] for a_ in arms])
-        ax.set_xlim(-0.3, len(arms) + 0.25)
+        ax.set_xlim(-0.35, len(arms) - 0.65)
+        ax.legend(loc="upper right", handletextpad=0.3, borderaxespad=0.0)
         style.nominal(ax)
         ax.set_ylim(0, None)
         ax.set_ylabel("false-positive rate (%)")
@@ -471,22 +466,23 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
         ax.scatter(dd["moran_i"], dd["vif"], s=3, marker=PLATFORM_MARKER[p], facecolor="none", edgecolor=DARK, lw=0.35, alpha=0.55, label=p, rasterized=True)
     ax.axhline(1, color=DARK, lw=0.7, ls=(0, (4, 3)))
     ax.set_yscale("log")
-    ax.set_xlabel("Moran's I of the gene"), ax.set_ylabel("variance inflation of the clone mean")
+    ax.set_xlabel("Moran's I of the gene"), ax.set_ylabel("variance inflation factor")
     ax.legend(loc="lower right", handletextpad=0.1, borderaxespad=0.1, markerscale=2.5)
     ax.set_title("Autocorrelation")
     style.letter(ax, "c", dx=-0.3)
     rows += [{"panel": "c", "section": s, "gene_class": c, "moran_i": m, "vif": x} for s, c, m, x in zip(v100["section"], v100["gene_class"], v100["moran_i"], v100["vif"])]
 
     ax = fig.add_subplot(gs[1, 1])
-    ok = v100[np.isfinite(v100["fpr_predicted"])]
-    ax.scatter(100 * ok["fpr_predicted"], 100 * ok["fpr_observed"], s=3, facecolor="none", edgecolor=style.ORANGE, lw=0.35, alpha=0.55, rasterized=True)
-    lim = float(100 * max(ok["fpr_predicted"].max(), ok["fpr_observed"].max())) * 1.03
+    pcol = "fpr_predicted_both" if "fpr_predicted_both" in v100.columns else "fpr_predicted"
+    ok = v100[np.isfinite(v100[pcol])]
+    ax.scatter(100 * ok[pcol], 100 * ok["fpr_observed"], s=3, facecolor="none", edgecolor=style.ORANGE, lw=0.35, alpha=0.55, rasterized=True)
+    lim = 103.0
     ax.plot([0, lim], [0, lim], color=DARK, lw=0.7, ls=(0, (4, 3)))
     ax.set_xlim(0, lim), ax.set_ylim(0, lim)
-    ax.set_xlabel("rate predicted from variance inflation (%)"), ax.set_ylabel("observed false-positive rate (%)")
-    ax.set_title(f"Prediction per gene (n = {len(ok):,})")
+    ax.set_xlabel("predicted rate (%)"), ax.set_ylabel("observed false-positive rate (%)")
+    ax.set_title("Prediction per gene")
     style.letter(ax, "d", dx=-0.3)
-    rows += [{"panel": "d", "section": s, "gene": g, "fpr_predicted": 100 * a_, "fpr_observed": 100 * b_} for s, g, a_, b_ in zip(ok["section"], ok["gene"], ok["fpr_predicted"], ok["fpr_observed"])]
+    rows += [{"panel": "d", "section": s, "gene": g, "fpr_predicted": 100 * a_, "fpr_observed": 100 * b_, "prediction": pcol} for s, g, a_, b_ in zip(ok["section"], ok["gene"], ok[pcol], ok["fpr_observed"])]
 
     ax = fig.add_subplot(gs[1, 2])
     e = v[(v["generator"] == "fpp") & v["gene_class"].isin(["intrinsic_high", "intrinsic_low"]) & v["dataset"].isin(["S2", "D5"])]
@@ -505,25 +501,35 @@ def fig4_mechanism() -> tuple[plt.Figure, pd.DataFrame]:
     ax.set_xticks(sizes, [f"{int(s):,}" for s in sizes])
     ax.minorticks_off()
     ax.set_xlim(sizes[0] * 0.8, sizes[-1] * 18)
-    ax.set_xlabel("cells per clone"), ax.set_ylabel("effective sample size (median gene)")
+    ax.set_xlabel("cells per clone"), ax.set_ylabel("effective sample size")
     ax.set_title("What a clone is worth")
     style.letter(ax, "e", dx=-0.3)
     return fig, pd.DataFrame(rows)
 
 
 # ----------------------------------------------------------------------------- Figure 5: nulls
+COND_LABEL = {"fpp 25": "growth\n25", "fpp 100": "growth\n100", "fpp 400": "growth\n400", "transplant_D6 25": "lesion\n25", "transplant_D6 100": "lesion\n100",
+              "misspec_dispersed": "25%\ndispersed", "misspec_label_noise": "10%\nnoise"}
+
+
 def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
-    """Shows: P-P curves of null p-values per null, false-positive rates per platform and scenario with the 3-7%
-    band, and power against the spiked effect (E4)."""
+    """Shows: P-P curves of null p-values per null; false-positive rates per condition (pooled, with the 3-7% band)
+    and per platform (heat map); power against the spiked effect; compactness of relocated copies (E4)."""
+    from matplotlib.patches import Rectangle
+
     style.apply()
     cal = pd.read_parquet(RESULTS / "E4" / "tables" / "calibration.parquet")
     power = pd.read_parquet(RESULTS / "E4" / "tables" / "power.parquet")
     nulls_ = [n for n in ["N0", "N1", "N2", "N3", "N4"] if (cal["null"] == n).any()]
+    filled = {"N0": True, "N1": False, "N2": False, "N3": False, "N4": True}
     rows = []
-    fig = plt.figure(figsize=(W2, 5.6))
-    gs = fig.add_gridspec(2, 12, hspace=0.55, wspace=3.0, height_ratios=[1, 1.05])
+    fig = plt.figure(figsize=(W2, 8.4))
+    gs = fig.add_gridspec(3, 1, height_ratios=[1.0, 0.95, 1.0], hspace=0.6)
+    row1 = gs[0].subgridspec(1, 2, width_ratios=[1, 2.2], wspace=0.32)
+    row3 = gs[2].subgridspec(1, 3, wspace=0.5)
 
-    ax = fig.add_subplot(gs[0, :4])
+    # a: P-P curves, clones of 100 cells
+    ax = fig.add_subplot(row1[0])
     a = cal[(cal["gene_class"] == "all") & (cal["scenario"] == "matched") & (cal["size"] == 100)]
     for n in nulls_:
         d = a[a["null"] == n]
@@ -531,22 +537,20 @@ def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
             continue
         x, y = pp_curve(d["p_hist"])
         col, mk, ls, lab = METHOD[n]
-        ax.plot(x, y, color=col, ls=ls, marker=mk, ms=2.5, markevery=(nulls_.index(n) % 4, 4), label=n)
+        ax.plot(x, y, color=col, ls=ls, marker=mk, ms=2.8, mfc=col if filled[n] else "white", markevery=(nulls_.index(n) % 4, 4), label=n)
         rows += [{"panel": "a", "null": n, "p": u, "share_below": v} for u, v in zip(x, y)]
     ax.plot([0, 1], [0, 1], color=DARK, lw=0.7, ls=(0, (4, 3)))
     ax.set_xlim(0, 1), ax.set_ylim(0, 1.02)
     ax.set_xlabel("p-value"), ax.set_ylabel("share of null tests below")
-    ax.legend(loc="lower right", ncol=1, handletextpad=0.3, borderaxespad=0.0)
-    ax.set_title("Null p-values, 100-cell clones")
-    style.letter(ax, "a", dx=-0.3)
+    ax.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.1)
+    ax.set_title("Null p-values, 100 cells")
+    style.letter(ax, "a", dx=-0.34)
 
-    # b: rate by scenario and platform
-    ax = fig.add_subplot(gs[0, 5:])
+    # b: rate by condition, all sections pooled
+    ax = fig.add_subplot(row1[1])
     b = cal[cal["gene_class"] == "all"].copy()
     b["cond"] = b["scenario"].where(b["scenario"] != "matched", b["generator"] + " " + b["size"].astype(str))
-    conds = [c for c in ["fpp 25", "fpp 100", "fpp 400", "transplant_D6 25", "transplant_D6 100", "misspec_dispersed", "misspec_label_noise"] if (b["cond"] == c).any()]
-    cl = {"fpp 25": "growth\n25", "fpp 100": "growth\n100", "fpp 400": "growth\n400", "transplant_D6 25": "lesion\n25", "transplant_D6 100": "lesion\n100",
-          "misspec_dispersed": "25%\ndispersed", "misspec_label_noise": "10% label\nnoise"}
+    conds = [c for c in COND_LABEL if (b["cond"] == c).any()]
     Pb = pooled(b, ["null", "cond"])
     ax.axhspan(3, 7, color="#DDDDDD", zorder=0)
     for n in nulls_:
@@ -555,21 +559,47 @@ def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
         col, mk, ls, lab = METHOD[n]
         ok = d["rate"].notna().to_numpy()
         ax.errorbar(x[ok], d["rate"][ok], yerr=[(d["rate"] - d["lo"])[ok], (d["hi"] - d["rate"])[ok]], fmt=mk, color=col, ms=4, capsize=1.2, lw=0.8,
-                    mfc=col if n in ("N0", "N2", "N4") else "white", label=lab)
+                    mfc=col if filled[n] else "white", label=lab)
         rows += [{"panel": "b", "null": n, "condition": c, **r} for c, r in d[ok].to_dict("index").items()]
     ax.set_yscale("log")
-    ax.set_yticks([1, 2, 3, 5, 7, 10, 20, 40], ["1", "2", "3", "5", "7", "10", "20", "40"])
+    ax.set_yticks([2, 3, 5, 7, 10, 20, 30], ["2", "3", "5", "7", "10", "20", "30"])
     ax.minorticks_off()
-    ax.set_xticks(range(len(conds)), [cl[c] for c in conds])
+    ax.set_xticks(range(len(conds)), [COND_LABEL[c] for c in conds])
     ax.set_ylabel("false-positive rate (%)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, handletextpad=0.3, columnspacing=1.0)
-    ax.set_title("All sections pooled; grey band: 3–7%")
-    style.letter(ax, "b", dx=-0.14)
+    ax.set_title("All sections pooled (grey band: 3–7%)")
+    style.letter(ax, "b", dx=-0.13)
 
-    # c: power by effect, per generator
+    # c: heat map null x (platform, condition)
+    ax = fig.add_subplot(gs[1])
+    plats = [p for p in PLATFORMS if (b["platform"] == p).any()]
+    cols = [(p, c) for p in plats for c in conds if ((b["platform"] == p) & (b["cond"] == c)).any()]
+    Pc = pooled(b, ["null", "platform", "cond"])
+    M = np.full((len(nulls_), len(cols)), np.nan)
+    for _, r in Pc.iterrows():
+        if (r["platform"], r["cond"]) in cols:
+            M[nulls_.index(r["null"]), cols.index((r["platform"], r["cond"]))] = r["rate"]
+            rows.append({"panel": "c", **r.to_dict()})
+    _heat(ax, M, [METHOD[n][3] for n in nulls_], [COND_LABEL[c].replace("\n", " ") for _, c in cols], vmax=30, fmt="{:.1f}")
+    plt.setp(ax.get_xticklabels(), rotation=40, ha="right", rotation_mode="anchor")
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            if np.isfinite(M[i, j]) and not (2 <= M[i, j] <= 10):
+                ax.add_patch(Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, ec=DARK, lw=0.9))
+    start = 0
+    for p in plats:
+        n_c = sum(1 for q, _ in cols if q == p)
+        n_sec = b[b["platform"] == p]["section"].nunique()
+        ax.text(start + (n_c - 1) / 2, -0.75, f"{p} ({n_sec} sections)", ha="center", va="bottom", fontsize=SIZES[0])
+        if start:
+            ax.axvline(start - 0.5, color="white", lw=3)
+        start += n_c
+    ax.set_title("False-positive rate (%) by platform; outlined: outside 2–10%", pad=20)
+    style.letter(ax, "c", dx=-0.36, dy=1.2)
+
+    # d: power by effect, per generator
     gens = [g for g in ["fpp", "transplant_D6"] if (power["generator"] == g).any()]
     for j, g in enumerate(gens):
-        ax = fig.add_subplot(gs[1, (0 if j == 0 else 6):(5 if j == 0 else 11)])
+        ax = fig.add_subplot(row3[j])
         d = power[(power["generator"] == g) & (power["size"] == 100)]
         for n in nulls_:
             dd = d[d["null"] == n]
@@ -577,16 +607,33 @@ def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
                 continue
             y = dd.groupby("effect").apply(lambda t: np.average(t["detected"], weights=t["n_tests"]), include_groups=False)
             col, mk, ls, lab = METHOD[n]
-            ax.plot(100 * y.index, 100 * y.values, color=col, ls=ls, marker=mk, ms=4, mfc=col if n in ("N0", "N2", "N4") else "white", label=n)
-            ax.annotate(n, (100 * y.index[-1], 100 * y.values[-1]), xytext=(4, 0), textcoords="offset points", va="center", fontsize=SIZES[1], color=col)
-            rows += [{"panel": "c", "generator": g, "null": n, "effect_pct": 100 * e, "detected_pct": 100 * v} for e, v in y.items()]
+            ax.plot(100 * y.index, 100 * y.values, color=col, ls=ls, marker=mk, ms=4, mfc=col if filled[n] else "white", label=n)
+            rows += [{"panel": "d", "generator": g, "null": n, "effect_pct": 100 * e, "detected_pct": 100 * v} for e, v in y.items()]
         ax.set_xticks([5, 10, 20, 40])
-        ax.set_xlim(3, 46), ax.set_ylim(0, 102)
+        ax.set_xlim(2, 43), ax.set_ylim(0, None)
         ax.set_xlabel("spiked increase in expression (%)")
         ax.set_ylabel("spiked genes detected (%)")
-        ax.set_title(f"Power, 100-cell clones: {GENERATOR_LABEL[g]}")
+        ax.set_title(f"Power: {'growth-model' if g == 'fpp' else 'lesion-shaped'} clones")
         if j == 0:
-            style.letter(ax, "c", dx=-0.22)
+            ax.legend(loc="upper left", ncol=2, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.1)
+            style.letter(ax, "d", dx=-0.3)
+
+    # e: compactness of relocated copies against the original clone
+    f = RESULTS / "E4" / "tables" / "transplant_fidelity.tsv"
+    if f.exists():
+        ax = fig.add_subplot(row3[2])
+        tf = pd.read_csv(f, sep="\t")
+        mk_ = {("fpp", 25): ("o", "growth 25"), ("fpp", 100): ("s", "growth 100"), ("fpp", 400): ("^", "growth 400"), ("transplant_D6", 100): ("D", "lesion 100")}
+        for (g, s), d in tf.groupby(["generator", "size"]):
+            if (g, s) in mk_:
+                ax.scatter(d["same_clone_frac_observed"], d["same_clone_frac_copies"], marker=mk_[(g, s)][0], s=9, facecolor="none", edgecolor=style.BLUE, lw=0.6, alpha=0.7, label=mk_[(g, s)][1])
+        ax.plot([0, 1], [0, 1], color=DARK, lw=0.7, ls=(0, (4, 3)))
+        ax.set_xlim(0, 1), ax.set_ylim(0, 1)
+        ax.set_xlabel("same-clone share, original clone"), ax.set_ylabel("same-clone share, relocated copies")
+        ax.legend(loc="upper left", handletextpad=0.1, borderaxespad=0.1)
+        ax.set_title("Relocated copies (N2)")
+        style.letter(ax, "e", dx=-0.3)
+        rows += [{"panel": "e", **r} for r in tf.to_dict("records")]
     return fig, pd.DataFrame(rows)
 
 
