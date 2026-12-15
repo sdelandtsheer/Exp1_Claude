@@ -1,0 +1,38 @@
+{
+ "step2_pass": true,
+ "step3_pass": true,
+ "max_abs_diff_vs_expected": {
+  "naive_FPR_pct_by_gene_x_rho_n100": 0.0,
+  "naive_FPR_pct_by_gene_x_size_rho10": 0.0,
+  "geometry_FPR_pct_by_gene_x_rho_n100": 0.0,
+  "scattered_control_naive_FPR_pct_by_gene_x_rho": 0.0,
+  "power_pct_geometry_G5_10x": 0.0,
+  "power_pct_naive_G5_10x": 0.0
+ },
+ "max_abs_diff_port_vs_local": {
+  "naive_FPR_pct_by_gene_x_rho_n100": 0.0,
+  "naive_FPR_pct_by_gene_x_size_rho10": 0.0,
+  "geometry_FPR_pct_by_gene_x_rho_n100": 0.0,
+  "scattered_control_naive_FPR_pct_by_gene_x_rho": 0.0,
+  "power_pct_geometry_G5_10x": 0.0,
+  "power_pct_naive_G5_10x": 0.0
+ },
+ "exact_match_expected": true,
+ "exact_match_port": true,
+ "toy_same_clone_frac_median": {
+  "blobs": {
+   "25": 0.72,
+   "100": 0.8593957228116711,
+   "400": 0.9348527289703761
+  },
+  "regional": {
+   "25": 0.7656947727869714,
+   "100": 0.8672326546274313,
+   "400": 0.927982912573273
+  }
+ },
+ "flags": {
+  "toy_env_drift": false,
+  "toy_port_failed": false
+ }
+}

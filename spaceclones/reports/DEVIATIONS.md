@@ -1,0 +1,9 @@
+# Deviations from the protocol
+
+Every departure from SPACECLONES_PROJECT.md (version 2.0), with its reason.
+
+- 2026-12-15T21:07:27+00:00 — config.yaml was written with budgets matched to this environment (2 CPU cores, 7.8 GB RAM, 60 GB free disk, one working session) instead of the protocol defaults (6000 core-hours, 240 wall-hours, 800 GB): budget 8 core-hours and 4 wall-hours, max_disk_gb 45, no GPU, no R. The E3 scale ladder and the admission size rule absorb the difference.
+- 2026-12-15T21:07:27+00:00 — Parameters the protocol leaves open were fixed in config.yaml before any real-data result: 100 genes per gene class and section, 1000 Monte Carlo subsets for T2, 1000 scrambles for T3/T4 on null clones, dispersal radius of 10 median nearest-neighbour distances, template size classes (25-49 cells -> 25; 50 or more -> 100), 20 clones per analysis set for T3/T4/T5.
+- 2026-12-15T21:07:27+00:00 — Null-model reference clones (N1-N3) are required to share no cell with the observed clone, so that a true effect in the observed clone cannot leak into its own reference distribution. The protocol does not state this; it was fixed before any real-data result after a unit test on synthetic data showed the power loss.
+- 2026-12-15T21:07:27+00:00 — N4 (matched local controls): the outer limit of the distance band is max(6, sqrt(clone size)) median nearest-neighbour distances instead of a fixed band, so that the ring holds enough control cells for large clones. Fixed before any real-data result.
+- 2026-12-15T21:07:27+00:00 — gyration_ratio uses the local area per cell estimated from the distance to the 6th nearest neighbour; T5 (clone as unit) is implemented as a leave-one-out t-test of one clone mean against the other clones of a set of 20; T6 uses tensor-product cubic B-splines (6 knots per axis). These are implementation choices within the protocol's definitions.

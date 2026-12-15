@@ -1,0 +1,13 @@
+dataset	status	reason	flags	sections	cells	clones	expected	licence	eligible	note
+D1	admitted_with_flags	the public repository holds per-cell coordinates and clone assignments for the in-vitro experiment only; the in-vivo sections are present as per-gene score tables, raw data being available on request	geometry_only;in_vitro;no_expression;count_mismatch	3.0	45951.0	8270.0	5 tumour sections, >300,000 cells, ~23,000 clones (in vivo)	none stated	all cells	
+D2	rejected	unreachable: processed MERFISH and lineage data are on figshare.com, which this environment's network policy does not allow								
+S1	admitted_with_flags	first four of 41 samples in sorted order (budget); no cell-type annotation in the deposit and no reference fetched	no_celltypes;subset_of_sections	4.0	416959.0	0.0		none stated (GEO)	all cells	
+S5	rejected	unreachable: processed files are on pklab.org and original sources on hosts that this environment's network policy does not allow								
+D4	rejected	unreachable: the archive is on zenodo.org, which this environment's network policy does not allow								
+D3	rejected	missing_coordinates		0.0						GEO holds one puck's expression matrix whose barcode table has 1 column(s) and no bead positions, and allele tables without expression for the six tumours
+D5	admitted_with_flags	clone calls exist only as .rds files (a format that can run code): not loaded, so the dataset serves as a bead-array substrate; first five .h5ad sections in sorted order	celltype_is_depositor_cluster;no_celltypes;no_clone_labels	5.0	159322.0	0.0		none stated (GEO)	most frequent depositor cluster, or all beads	
+S2	admitted_with_flags	Rep1: bundle not obtained	subset_of_sections	1.0	118752.0	0.0		none stated (GEO)	malignant: Invasive_Tumor+Prolif_Invasive_Tumor+DCIS_1+DCIS_2	
+S3	rejected	budget: not attempted (tissue-microarray cores; the DATA share was spent on the datasets earlier in the order that could be reached)								
+D6	admitted		clone_labels_are_lesions	4.0	6363.0	20.0	4 sections	none stated (GEO)	tumour spots (depositor k-means annotation)	
+S4	rejected	budget: not attempted								
+D7	rejected	unreachable: data location UNVERIFIED and the article page is on a host that this environment's network policy does not allow								

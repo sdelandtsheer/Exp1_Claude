@@ -1,0 +1,23 @@
+# SPACECLONES run configuration (protocol section 5).
+# Budgets are set to what this machine and session provide (2 cores, 7.8 GB RAM, 60 GB free disk),
+# not to the protocol defaults (6000 core-hours, 240 wall-hours, 800 GB). See reports/DEVIATIONS.md.
+budget_core_hours: 8
+budget_wall_hours: 4
+finaliser_reserve: 0.08
+max_disk_gb: 45
+download_retries: 3
+use_gpu: never
+use_r: never
+literature_check: auto
+alpha: 0.05
+mc_draws: 199
+null_clones_per_condition: 200   # upper value; the E3 scale ladder may lower it
+seed: 20261215
+budget_shares: {E0: 0.01, DATA: 0.07, E1: 0.04, E2: 0.10, E3: 0.38, E4: 0.22, E5: 0.10, E6: 0.03, E7: 0.05}
+# parameters the protocol leaves open, fixed here before any real-data result
+max_genes_per_class: 100         # genes tested per gene class and section
+n_perm_t2: 1000                  # Monte Carlo subsets for the permutation test T2
+n_scramble_t3: 1000              # scrambles for T3/T4 in null-clone experiments (12,000 in fidelity checks)
+disperse_radius_units: 10        # radius r of fpp_dispersed, in median nearest-neighbour distances
+template_size_classes: [25, 100] # real shape templates: 25-49 cells -> class 25, 50 or more -> class 100
+clone_set_size: 20               # clones per analysis set for T3, T4 and T5

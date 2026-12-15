@@ -1,0 +1,42 @@
+{
+ "protocol_version": "2.0",
+ "started": "2026-12-15T21:07:33+00:00",
+ "updated": "2026-12-15T21:12:32+00:00",
+ "budget": {
+  "core_hours_used": 0.1869,
+  "wall_hours_used": 0.1869
+ },
+ "route": null,
+ "steps": {
+  "E0": {
+   "status": "done",
+   "attempts": 1,
+   "core_hours": 0.0736,
+   "note": "exact match with Appendix A (reference script and port)"
+  },
+  "DATA": {
+   "status": "done",
+   "attempts": 1,
+   "core_hours": 0.1133,
+   "note": "5 datasets admitted, 7 rejected; see results/admission.tsv"
+  }
+ },
+ "verdicts": {
+  "H1": null,
+  "H2": null,
+  "H3": null,
+  "H4": null,
+  "H5": null
+ },
+ "flags": {
+  "synthetic_shapes_only": false,
+  "no_foreign_genes": false,
+  "corrections_sufficient": null,
+  "null_quality": null,
+  "selected_null": null,
+  "too_conservative": null,
+  "preempted": false
+ },
+ "outcome": null,
+ "direction": null
+}
