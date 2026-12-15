@@ -1,0 +1,9 @@
+# downloaded data never goes into the repository
+data/
+spaceclones/data/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
