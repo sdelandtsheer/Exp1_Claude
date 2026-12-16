@@ -1,0 +1,205 @@
+key	text	value	what	source
+r1_genes	10,310	10310	genes tested	results/R1/tables/relabel_summary.json
+r1_lesions	13	13	lesions without an assigned knockout	results/R1/tables/relabel_summary.json
+r1_ko	4	4	Tgfbr2-knockout lesions	results/R1/tables/relabel_summary.json
+r1_splits	715	715	splits of the lesions	results/R1/tables/relabel_summary.json
+r1_spots	1,039	1039	spots of those lesions	results/R1/tables/relabel_summary.json
+r1_spots_real	1,263	1263	spots in the real comparison	results/R1/tables/relabel_summary.json
+r1_disc_spot_min	0	0	fewest genes called, spots as replicates	results/R1/tables/relabel_summary.json
+r1_disc_spot_max	4,636	4636	most genes called, spots as replicates	results/R1/tables/relabel_summary.json
+r1_disc_lesion_max	406	406	most genes called, lesions as replicates	results/R1/tables/relabel_summary.json
+r1_real_spot	2,743	2743	genes called in the real comparison, spots as replicates	results/R1/tables/relabel_summary.json
+r1_real_lesion	158	158	genes called in the real comparison, lesions as replicates	results/R1/tables/relabel_summary.json
+r1_perm_n	2,380	2380	relabellings of the 17 lesions	results/R1/tables/relabel_summary.json
+r1_perm_p05	1,554	1554	genes with exact lesion-permutation p <= 0.05	results/R1/tables/relabel_summary.json
+r1_disc_spot_median	1,107	1107.0	median genes called per split, spots as replicates	results/R1/tables/relabel_summary.json
+r1_disc_spot_median_pct	11%	10.737148399612026	the same as a share of tested genes	results/R1/tables/relabel_summary.json
+r1_fpr_spot	25.0%	24.980174050000002	false-positive rate, spots as replicates, all splits and genes	results/R1/tables/relabel_summary.json
+r1_fpr_spot_range	0.0 to 54.1%		range of that rate over splits	results/R1/tables/relabel_summary.json
+r1_fpr_lesion	5.0%	5.04965645	false-positive rate, lesions as replicates	results/R1/tables/relabel_summary.json
+r1_fpr_pooled	46.1%	46.14045702	false-positive rate, spots as replicates without stratification by section	results/R1/tables/relabel_summary.json
+r1_disc_pooled_median	3,992	3992.0	median genes called per split, spots pooled over sections	results/R1/tables/relabel_summary.json
+r1_shuf_spot	5.1%	5.07254143	negative control (spots shuffled among lesions): stratified spot-level test	results/R1/tables/relabel_summary.json
+r1_shuf_pooled	36.5%	36.47770852	negative control: spot-level test pooled over sections	results/R1/tables/relabel_summary.json
+r1_shuf_lesion	4.8%	4.7623585	negative control: lesion-level test	results/R1/tables/relabel_summary.json
+r1_n_shuffles	5	5	shuffles in the negative control	results/R1/tables/relabel_summary.json
+r1_splits_with_discovery_spot	100%	99.86013986	splits with at least one gene called, spots as replicates	results/R1/tables/relabel_summary.json
+r1_fpr_lesion_median	4.3%	4.29679922405431	median over splits of that rate	results/R1/tables/relabel_splits.tsv
+r1_fpr_lesion_max	23.8%	23.77303588748787	largest rate of a split, lesions as replicates	results/R1/tables/relabel_splits.tsv
+r1_disc_lesion_any	6.3%	6.293706289999999	splits with at least one gene called, lesions as replicates	results/R1/tables/relabel_summary.json
+r1_real_spot_share	5.2%	5.17482517	splits calling at least as many genes as the real comparison, spots	results/R1/tables/relabel_summary.json
+r1_splits_without_discovery_spot	1	1	splits without any gene called, spots as replicates	results/R1/tables/relabel_splits.tsv
+r1_real_perm	194	194	genes called in the real comparison by exact lesion permutation	results/R1/tables/relabel_summary.json
+r1_real_lesion_n	2	2	splits calling at least as many genes as the real comparison, lesions	results/R1/tables/relabel_splits.tsv
+r1_real_lesion_share	0.3%	0.27972027972027974	the same as a share of splits	results/R1/tables/relabel_splits.tsv
+r1_perm_minp	0.00042	0.0004201681	smallest attainable lesion-permutation p	results/R1/tables/relabel_summary.json
+r1_perm_p05_pct	15.1%	15.07274490785645	genes with exact lesion-permutation p <= 0.05, share	results/R1/tables/relabel_summary.json
+r1_var_ratio_median	1.5	1.4972620997	median ratio of the variance of lesion means to that of independent spots	results/R1/tables/relabel_summary.json
+r1_var_ratio_above2	35%	34.73326867	genes with that ratio above 2	results/R1/tables/relabel_summary.json
+r1_lesions_per_section	3, 3, 3, 4		lesions without knockout per section	results/R1/tables/relabel_summary.json
+r1_col1a1_welch	0.039	0.039194	Col1a1, Welch p with lesions as replicates	results/R1/tables/relabel_summary.json
+r1_col1a1_perm	0.00084	0.00084	Col1a1, exact lesion-permutation p	results/R1/tables/relabel_summary.json
+r1_col1a2_welch	0.043	0.043438	Col1a2, Welch p with lesions as replicates	results/R1/tables/relabel_summary.json
+r1_col1a2_perm	0.00084	0.00084	Col1a2, exact lesion-permutation p	results/R1/tables/relabel_summary.json
+r1_col3a1_welch	0.088	0.088192	Col3a1, Welch p with lesions as replicates	results/R1/tables/relabel_summary.json
+r1_col3a1_perm	0.00546	0.005462	Col3a1, exact lesion-permutation p	results/R1/tables/relabel_summary.json
+r1_col_spot_log	38	38.03156049351526	three collagen genes: -log10 of the largest spot-level p (floor)	results/R1/tables/relabel_summary.json
+r2_g_all_n0_fpr	16.4%	16.39166666666666	N0, fpp, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n0_pow	34.5%	34.53666666666666	N0, fpp, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n0_m	16.4%	16.35871747211896	N0, fpp, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_all_n0_mci	16.4% (95% interval 15.9 to 16.8%)	16.35871747211896	N0, fpp, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_all_n0z_fpr	16.2%	16.23333333333333	N0z, fpp, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n0z_pow	34.4%	34.388333333333335	N0z, fpp, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n0z_m	16.7%	16.69166666666666	N0z, fpp, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_all_n0z_mci	16.7% (95% interval 16.2 to 17.2%)	16.69166666666666	N0z, fpp, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_all_n1_fpr	3.0%	3.04333333333333	N1, fpp, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n1_pow	23.0%	23.04	N1, fpp, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n1_m	26.0%	25.95091733870968	N1, fpp, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_all_n1_mci	26.0% (95% interval 25.5 to 26.3%)	25.95091733870968	N1, fpp, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_all_n3_fpr	3.3%	3.28833333333333	N3, fpp, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n3_pow	22.4%	22.41833333333333	N3, fpp, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_all_n3_m	25.2%	25.16059829059829	N3, fpp, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_all_n3_mci	25.2% (95% interval 24.8 to 25.6%)	25.16059829059829	N3, fpp, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_xen_n0_fpr	17.7%	17.70416666666666	N0, fpp, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n0_pow	26.1%	26.09166666666667	N0, fpp, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n0_m	8.4%	8.44559585492228	N0, fpp, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_xen_n0_mci	8.4% (95% interval 8.2 to 8.9%)	8.44559585492228	N0, fpp, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_xen_n0z_fpr	17.2%	17.2125	N0z, fpp, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n0z_pow	25.5%	25.479166666666668	N0z, fpp, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n0z_m	9.4%	9.38333333333333	N0z, fpp, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_xen_n0z_mci	9.4% (95% interval 8.9 to 9.8%)	9.38333333333333	N0z, fpp, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_xen_n1_fpr	2.9%	2.87083333333333	N1, fpp, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n1_pow	8.0%	7.98333333333333	N1, fpp, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n1_m	11.7%	11.69046961325966	N1, fpp, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_xen_n1_mci	11.7% (95% interval 11.2 to 12.2%)	11.69046961325966	N1, fpp, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_xen_n3_fpr	3.0%	3.0	N3, fpp, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n3_pow	8.4%	8.4	N3, fpp, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_xen_n3_m	11.6%	11.604886561954618	N3, fpp, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_xen_n3_mci	11.6% (95% interval 11.1 to 12.1%)	11.604886561954618	N3, fpp, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_bead_n0_fpr	7.4%	7.430000000000001	N0, fpp, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n0_pow	16.2%	16.185	N0, fpp, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n0_m	12.9%	12.93015625	N0, fpp, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_bead_n0_mci	12.9% (95% interval 12.4 to 13.5%)	12.93015625	N0, fpp, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_bead_n0z_fpr	7.4%	7.3950000000000005	N0z, fpp, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n0z_pow	16.2%	16.24	N0z, fpp, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n0z_m	12.9%	12.9	N0z, fpp, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_bead_n0z_mci	12.9% (95% interval 12.3 to 13.4%)	12.9	N0z, fpp, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_bead_n1_fpr	2.5%	2.46	N1, fpp, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n1_pow	9.5%	9.46	N1, fpp, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n1_m	13.8%	13.7528947368421	N1, fpp, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_bead_n1_mci	13.8% (95% interval 13.2 to 14.3%)	13.7528947368421	N1, fpp, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_bead_n3_fpr	2.5%	2.475	N3, fpp, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n3_pow	8.7%	8.7	N3, fpp, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_bead_n3_m	13.0%	13.00667808219178	N3, fpp, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_bead_n3_mci	13.0% (95% interval 12.5 to 13.6%)	13.00667808219178	N3, fpp, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_vis_n0_fpr	25.6%	25.624999999999996	N0, fpp, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n0_pow	70.1%	70.14375000000001	N0, fpp, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n0_m	24.1%	24.1297824456114	N0, fpp, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_vis_n0_mci	24.1% (95% interval 22.6 to 25.9%)	24.1297824456114	N0, fpp, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_vis_n0z_fpr	25.8%	25.8125	N0z, fpp, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n0z_pow	70.4%	70.4375	N0z, fpp, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n0z_m	27.9%	27.86875	N0z, fpp, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_vis_n0z_mci	27.9% (95% interval 25.5 to 29.9%)	27.86875	N0z, fpp, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_vis_n1_fpr	4.0%	4.03125	N1, fpp, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n1_pow	62.6%	62.6	N1, fpp, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n1_m	63.8%	63.83407643312101	N1, fpp, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_vis_n1_mci	63.8% (95% interval 62.6 to 65.1%)	63.83407643312101	N1, fpp, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_g_vis_n3_fpr	4.7%	4.7375	N3, fpp, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n3_pow	60.6%	60.59375	N3, fpp, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_g_vis_n3_m	61.0%	61.012801204819276	N3, fpp, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_vis_n3_mci	61.0% (95% interval 59.8 to 62.6%)	61.012801204819276	N3, fpp, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_all_n0_fpr	13.2%	13.175	N0, transplant_D6, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n0_pow	28.5%	28.501666666666658	N0, transplant_D6, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n0_m	15.3%	15.318836477987418	N0, transplant_D6, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_all_n0_mci	15.3% (95% interval 14.8 to 15.9%)	15.318836477987418	N0, transplant_D6, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_all_n0z_fpr	13.1%	13.13333333333333	N0z, transplant_D6, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n0z_pow	28.4%	28.37666666666666	N0z, transplant_D6, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n0z_m	15.3%	15.26166666666666	N0z, transplant_D6, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_all_n0z_mci	15.3% (95% interval 14.7 to 15.8%)	15.26166666666666	N0z, transplant_D6, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_all_n1_fpr	4.4%	4.38833333333333	N1, transplant_D6, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n1_pow	15.5%	15.53	N1, transplant_D6, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n1_m	16.7%	16.66464166666666	N1, transplant_D6, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_all_n1_mci	16.7% (95% interval 16.2 to 17.2%)	16.66464166666666	N1, transplant_D6, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_all_n3_fpr	2.9%	2.87666666666666	N3, transplant_D6, all, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n3_pow	18.6%	18.605	N3, transplant_D6, all, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_all_n3_m	22.7%	22.65245624321181	N3, transplant_D6, all, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_all_n3_mci	22.7% (95% interval 22.0 to 23.2%)	22.65245624321181	N3, transplant_D6, all, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_xen_n0_fpr	15.1%	15.07916666666666	N0, transplant_D6, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n0_pow	24.0%	24.04166666666666	N0, transplant_D6, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n0_m	9.3%	9.27362542955326	N0, transplant_D6, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_xen_n0_mci	9.3% (95% interval 8.8 to 9.6%)	9.27362542955326	N0, transplant_D6, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_xen_n0z_fpr	14.7%	14.716666666666661	N0z, transplant_D6, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n0z_pow	23.5%	23.50416666666666	N0z, transplant_D6, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n0z_m	9.8%	9.82083333333333	N0z, transplant_D6, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_xen_n0z_mci	9.8% (95% interval 9.4 to 10.4%)	9.82083333333333	N0z, transplant_D6, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_xen_n1_fpr	2.3%	2.3	N1, transplant_D6, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n1_pow	6.9%	6.92083333333333	N1, transplant_D6, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n1_m	12.1%	12.08578154425612	N1, transplant_D6, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_xen_n1_mci	12.1% (95% interval 11.6 to 12.5%)	12.08578154425612	N1, transplant_D6, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_xen_n3_fpr	2.9%	2.9250000000000003	N3, transplant_D6, Xenium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n3_pow	8.5%	8.48333333333333	N3, transplant_D6, Xenium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_xen_n3_m	12.1%	12.07779329608938	N3, transplant_D6, Xenium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_xen_n3_mci	12.1% (95% interval 11.6 to 12.6%)	12.07779329608938	N3, transplant_D6, Xenium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_bead_n0_fpr	6.8%	6.78	N0, transplant_D6, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n0_pow	13.3%	13.275	N0, transplant_D6, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n0_m	10.9%	10.94907894736842	N0, transplant_D6, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_bead_n0_mci	10.9% (95% interval 10.5 to 11.3%)	10.94907894736842	N0, transplant_D6, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_bead_n0z_fpr	7.0%	7.005	N0z, transplant_D6, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n0z_pow	13.5%	13.450000000000001	N0z, transplant_D6, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n0z_m	11.0%	10.955	N0z, transplant_D6, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_bead_n0z_mci	11.0% (95% interval 10.4 to 11.4%)	10.955	N0z, transplant_D6, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_bead_n1_fpr	3.3%	3.26	N1, transplant_D6, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n1_pow	7.5%	7.5200000000000005	N1, transplant_D6, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n1_m	10.1%	10.12128787878788	N1, transplant_D6, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_bead_n1_mci	10.1% (95% interval 9.8 to 10.6%)	10.12128787878788	N1, transplant_D6, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_bead_n3_fpr	2.1%	2.125	N3, transplant_D6, bead array, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n3_pow	6.1%	6.105	N3, transplant_D6, bead array, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_bead_n3_m	10.4%	10.36611943164362	N3, transplant_D6, bead array, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_bead_n3_mci	10.4% (95% interval 9.9 to 10.9%)	10.36611943164362	N3, transplant_D6, bead array, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_vis_n0_fpr	18.3%	18.3125	N0, transplant_D6, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n0_pow	54.2%	54.225	N0, transplant_D6, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n0_m	25.9%	25.90640337423313	N0, transplant_D6, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_vis_n0_mci	25.9% (95% interval 23.6 to 28.2%)	25.90640337423313	N0, transplant_D6, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_vis_n0z_fpr	18.4%	18.41875	N0z, transplant_D6, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n0z_pow	54.3%	54.34375	N0z, transplant_D6, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n0z_m	26.0%	26.0125	N0z, transplant_D6, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_vis_n0z_mci	26.0% (95% interval 24.0 to 28.5%)	26.0125	N0z, transplant_D6, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_vis_n1_fpr	8.9%	8.93125	N1, transplant_D6, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n1_pow	38.5%	38.45625	N1, transplant_D6, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n1_m	28.5%	28.47721822541966	N1, transplant_D6, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_vis_n1_mci	28.5% (95% interval 24.9 to 30.8%)	28.47721822541966	N1, transplant_D6, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_l_vis_n3_fpr	3.7%	3.74375	N3, transplant_D6, Visium, 20% effect: actual false-positive rate at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n3_pow	49.4%	49.4125	N3, transplant_D6, Visium, 20% effect: detection at p < 0.05	results/R2/tables/matched_power.tsv
+r2_l_vis_n3_m	52.6%	52.63976302223591	N3, transplant_D6, Visium, 20% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_l_vis_n3_mci	52.6% (95% interval 50.4 to 54.8%)	52.63976302223591	N3, transplant_D6, Visium, 20% effect: detection at 5% actual error with interval	results/R2/tables/matched_power.tsv
+r2_clones	1,200	1200	null clones per generator in the matched-error analysis	results/R2/tables/matched_power.tsv
+r2_g_all_n0z_e40_m	31.9%	31.863333333333333	N0z, fpp, all, 40% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r2_g_all_n3_e40_m	37.4%	37.4361396011396	N3, fpp, all, 40% effect: detection at 5% actual error	results/R2/tables/matched_power.tsv
+r3_draws	300	300	random groupings per section, size and number of clones	results/R3/tables/design_power.tsv
+r3_group_cell_fpr_xen100	21.1 to 21.9%		group design, cells as replicates, no effect, Xenium, 100 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_clone_fpr_xen100	3.0 to 4.5%		group design, clones as replicates, no effect, Xenium, 100 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_cell_fpr_xen400	29.2 to 32.2%		group design, cells as replicates, no effect, Xenium, 400 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_clone_fpr_xen400	3.2 to 4.9%		group design, clones as replicates, no effect, Xenium, 400 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_cell_fpr_bead100	8.5 to 9.0%		group design, cells as replicates, no effect, bead array, 100 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_clone_fpr_bead100	2.8 to 4.8%		group design, clones as replicates, no effect, bead array, 100 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_cell_fpr_vis25	19.4 to 21.3%		group design, cells as replicates, no effect, Visium, 25 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_clone_fpr_vis25	3.3 to 4.0%		group design, clones as replicates, no effect, Visium, 25 cells: range over clones per group	results/R3/tables/design_power.tsv
+r3_group_clone_fpr_all	1.5 to 4.9%		group design, clones as replicates, no effect: range over all conditions	results/R3/tables/design_power.tsv
+r3_one_clone_fpr_all	2.0 to 6.7%		one against rest, clones as replicates, no effect: range over all conditions	results/R3/tables/design_power.tsv
+r3_pow_xen100_40_k3	7.3%	7.31	group design, clone-level power, Xenium, 100 cells, 40% effect, 3 clones per group	results/R3/tables/design_power.tsv
+r3_pow_xen100_40_k5	13.6%	13.637777777777778	group design, clone-level power, Xenium, 100 cells, 40% effect, 5 clones per group	results/R3/tables/design_power.tsv
+r3_pow_xen100_40_k10	27.4%	27.45	group design, clone-level power, Xenium, 100 cells, 40% effect, 10 clones per group	results/R3/tables/design_power.tsv
+r3_pow_xen100_40_k20	46.0%	46.007777777777775	group design, clone-level power, Xenium, 100 cells, 40% effect, 20 clones per group	results/R3/tables/design_power.tsv
+r3_pow_xen100_20_k20	22.2%	22.211111111111112	group design, clone-level power, Xenium, 100 cells, 20% effect, 20 clones	results/R3/tables/design_power.tsv
+r3_pow_xen400_40_k20	73.5%	73.46266666666666	group design, clone-level power, Xenium, 400 cells, 40% effect, 20 clones	results/R3/tables/design_power.tsv
+r3_pow_xen25_40_k20	24.5%	24.50777777777778	group design, clone-level power, Xenium, 25 cells, 40% effect, 20 clones	results/R3/tables/design_power.tsv
+r3_pow_xen400_40_k5	26.4%	26.38888888888889	group design, clone-level power, Xenium, 400 cells, 40% effect, 5 clones	results/R3/tables/design_power.tsv
+r3_pow_xen400_20_k5	12.0%	11.991111111111111	group design, clone-level power, Xenium, 400 cells, 20% effect, 5 clones	results/R3/tables/design_power.tsv
+r3_pow_bead100_40_k20	30.6%	30.63111111111111	group design, clone-level power, bead array, 100 cells, 40% effect, 20 clones	results/R3/tables/design_power.tsv
+r3_pow_vis25_40_k5	52.7%	52.715393133997786	group design, clone-level power, Visium, 25 spots, 40% effect, 5 clones	results/R3/tables/design_power.tsv
+r3_cellpow_xen100_40_k20	69.1%	69.10444444444444	group design, cell-level detection, Xenium, 100 cells, 40% effect, 20 clones	results/R3/tables/design_power.tsv
+r3_one_cell_fpr_xen100	22.1 to 32.3%		one against rest, cells as replicates, no effect, Xenium, 100 cells: range over set size	results/R3/tables/design_power.tsv
+r3_one_cell_fpr_xen100_k20	32.3%	32.31111111111111	the same with 20 clones in the set	results/R3/tables/design_power.tsv
+r3_one_pow_xen100_40	7.9 to 21.1%		one against rest, clone-level power, Xenium, 100 cells, 40% effect: range over set size	results/R3/tables/design_power.tsv
+r3_one_pow_xen100_40_k20	21.1%	21.104444444444443	the same with 20 clones in the set	results/R3/tables/design_power.tsv
+r3_one_pow_xen400_40_k20	29.2%	29.209333333333333	one against rest, clone-level power, Xenium, 400 cells, 40% effect, 20 clones	results/R3/tables/design_power.tsv

@@ -204,7 +204,7 @@ def fig2_regime() -> tuple[plt.Figure, pd.DataFrame]:
         y = e0[arch][n]
         ax.plot([1.55, 1.85], [y, y], color=GREY, lw=1.2)
         rows.append({"panel": "a", "dataset": f"toy_{arch}_{n}", "value": y, "what": "median same_clone_frac of toy clones"})
-    ax.text(1.7, max(e0["regional"]["100"], e0["blobs"]["100"]) + 0.03, "toy\nclones", ha="center", va="bottom", fontsize=SIZES[1], color=GREY)
+    ax.text(1.7, max(e0["regional"]["100"], e0["blobs"]["100"]) + 0.03, "lattice\nmodel", ha="center", va="bottom", fontsize=SIZES[1], color=GREY)
     ax.set_xticks([0, 1], [names["D1"], names["D6"]])
     ax.set_xlim(-0.5, 2.05), ax.set_ylim(0, 1.12)
     ax.set_ylabel("share of a cell's neighbours\nin the same clone")
@@ -345,10 +345,7 @@ def fig3_naive() -> tuple[plt.Figure, pd.DataFrame]:
     for p, d in Pz.groupby("platform"):
         d = d.sort_values("size")
         ax.errorbar(d["size"], d["rate"], yerr=[d["rate"] - d["lo"], d["hi"] - d["rate"]], color=style.ORANGE, marker=PLATFORM_MARKER[p], ms=4, ls=LS[p], capsize=1.5,
-                    mfc="white" if p != "Xenium" else style.ORANGE)
-        off_, ha_, at = {"Xenium": ((-7, 5), "right", -1), "Visium": ((-4, 7), "right", -1), "bead array": ((-2, 9), "right", -2)}[p]
-        at = max(at, -len(d))
-        ax.annotate(p, (d["size"].iloc[at], d["rate"].iloc[at]), xytext=off_, textcoords="offset points", va="center", ha=ha_, fontsize=SIZES[1], color="#A84A02")
+                    mfc="white" if p != "Xenium" else style.ORANGE, label=p)
         rows += [{"panel": "d", **r} for r in d.to_dict("records")]
     ax.set_xscale("log")
     sizes = sorted(dsz["size"].unique())
@@ -356,6 +353,7 @@ def fig3_naive() -> tuple[plt.Figure, pd.DataFrame]:
     ax.minorticks_off()
     ax.set_xlim(18, 2300)
     style.nominal(ax)
+    ax.legend(loc="upper left", handletextpad=0.3, borderaxespad=0.0)
     ax.set_ylim(0, None)
     ax.set_xlabel("cells per clone"), ax.set_ylabel("false-positive rate (%)")
     ax.set_title("Clone size")
@@ -629,9 +627,9 @@ def fig5_nulls() -> tuple[plt.Figure, pd.DataFrame]:
                 ax.scatter(d["same_clone_frac_observed"], d["same_clone_frac_copies"], marker=mk_[(g, s)][0], s=9, facecolor="none", edgecolor=style.BLUE, lw=0.6, alpha=0.7, label=mk_[(g, s)][1])
         ax.plot([0, 1], [0, 1], color=DARK, lw=0.7, ls=(0, (4, 3)))
         ax.set_xlim(0, 1), ax.set_ylim(0, 1)
-        ax.set_xlabel("same-clone share, original clone"), ax.set_ylabel("same-clone share, relocated copies")
+        ax.set_xlabel("original clone"), ax.set_ylabel("relocated copies")
         ax.legend(loc="upper left", handletextpad=0.1, borderaxespad=0.1)
-        ax.set_title("Relocated copies (N2)")
+        ax.set_title("Same-clone share (N2)")
         style.letter(ax, "e", dx=-0.3)
         rows += [{"panel": "e", **r} for r in tf.to_dict("records")]
     return fig, pd.DataFrame(rows)
@@ -659,7 +657,7 @@ def fig6_control() -> tuple[plt.Figure, pd.DataFrame]:
         ax.scatter(logp[n], y, marker=mk, s=18, facecolor=col if filled[n] else "white", edgecolor=col, lw=0.9, zorder=3, label=lab)
     ax.axvline(-np.log10(0.05), color=DARK, lw=0.7, ls=(0, (4, 3)))
     ax.set_yticks(y, [f"{r['lesion']} ({r['n_spots']} spots)" for _, r in les.iterrows()])
-    for g_, name in ((0, "Tgfbr2"), (1, "other"), (2, "control (KP)")):
+    for g_, name in ((0, "Tgfbr2"), (1, "other"), (2, "no knockout (KP)")):
         idx = np.flatnonzero(les["grp"].to_numpy() == g_)
         if len(idx):
             ax.text(-0.52, idx.mean(), name, transform=ax.get_yaxis_transform(), rotation=90, ha="center", va="center", fontsize=SIZES[1], color=GREY)
@@ -706,12 +704,206 @@ def figS1_instrument() -> tuple[plt.Figure, pd.DataFrame]:
     ax.set_ylabel("false-positive rate (%), scattered labels")
     handles = [plt.Line2D([], [], color=DARK, marker=PLATFORM_MARKER[p], mfc="none", ms=4, lw=0, label=p) for p in PLATFORMS if p in set(inst["platform"])]
     ax.legend(handles=handles, loc="upper left", ncol=3, handletextpad=0.1, columnspacing=0.8, borderaxespad=0.0)
-    ax.set_title(f"Instrument check: one point per section (n = {inst['section'].nunique()}); grey band 3–7%")
+    ax.set_title(f"Negative control: one point per section (n = {inst['section'].nunique()}); grey band 3–7%")
     return fig, inst
 
 
+# ----------------------------------------------------------------------------- Figure: relabelled lesions (revision)
+def fig_relabel() -> tuple[plt.Figure, pd.DataFrame]:
+    """Shows: real lesions without an assigned knockout, split at random into two groups (715 splits), tested with
+    spots (Wilcoxon test stratified by section) or with lesions as replicates; and the real comparison of
+    Tgfbr2-knockout lesions against them."""
+    from scipy import stats as sps
+
+    style.apply()
+    T = RESULTS / "R1" / "tables"
+    sp = pd.read_csv(T / "relabel_splits.tsv", sep="\t")
+    summ = json.load(open(T / "relabel_summary.json"))
+    rg = pd.read_parquet(T / "real_comparison.parquet")
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.45), gridspec_kw={"wspace": 0.62, "width_ratios": [1.15, 0.9, 1.0]})
+    SPOT, LES = (style.ORANGE, "s", "spots as replicates"), (GREY, "D", "lesions as replicates")
+    rows = []
+
+    # a: share of splits with at least x genes called
+    ax = axs[0]
+    x = np.unique(np.r_[np.arange(1, 10), np.round(np.logspace(1, np.log10(summ["n_genes"]), 160))]).astype(int)
+    for col, (c, mk, lab), real in (("disc_spot", SPOT, summ["real_disc_spot"]), ("disc_lesion", LES, summ["real_disc_lesion_welch"])):
+        y = np.array([100 * (sp[col] >= v).mean() for v in x])
+        ax.step(x, y, where="post", color=c, lw=1.2, label=lab)
+        yr = 100 * (sp[col] >= real).mean()
+        ax.plot([real], [yr], marker=mk, ms=5, mfc="white", mec=c, mew=1.2, ls="none", zorder=5)
+        ax.annotate(f"knockout:\n{real:,} genes", (real, yr), xytext=(-10, 26) if col == "disc_spot" else (-8, 10), textcoords="offset points",
+                    ha="right", va="bottom", fontsize=SIZES[1], color=c if c != GREY else DARK,
+                    arrowprops=dict(arrowstyle="-", lw=0.5, color=DARK, shrinkA=0, shrinkB=3))
+        rows += [{"panel": "a", "test": lab, "genes_called_at_least": int(v), "share_of_splits_pct": float(s)} for v, s in zip(x, y)]
+    ax.set_xscale("log")
+    ax.set_xlim(0.8, summ["n_genes"] * 1.3), ax.set_ylim(-3, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlabel(f"genes called at 5% FDR (of {summ['n_genes']:,})")
+    ax.set_ylabel("splits with at least\nthis many genes (%)")
+    hs = ax.get_legend_handles_labels()[0]
+    ax.legend(hs, ["spots", "lesions"], title="replicates", title_fontsize=SIZES[1], alignment="left", loc="center left", bbox_to_anchor=(0.0, 0.55),
+              handlelength=1.2, handletextpad=0.4, borderaxespad=0.2)
+    ax.set_title("Random groups of lesions")
+    style.letter(ax, "a", dx=-0.32)
+
+    # b: false-positive rate of each split
+    ax = axs[1]
+    rng = np.random.default_rng(5)
+    for i, (col, (c, mk, lab)) in enumerate((("fpr_spot", SPOT), ("fpr_lesion", LES))):
+        v = 100 * sp[col].to_numpy()
+        ax.scatter(i + rng.uniform(-0.25, 0.25, len(v)), v, s=3, color=c, alpha=0.25, lw=0, rasterized=True)
+        ax.plot([i - 0.33, i + 0.33], [np.median(v)] * 2, color=DARK, lw=1.6, solid_capstyle="butt")
+        rows += [{"panel": "b", "test": lab, "median_pct": float(np.median(v)), "min_pct": float(v.min()), "max_pct": float(v.max())}]
+    style.nominal(ax)
+    ax.set_xticks([0, 1], ["spots", "lesions"])
+    ax.set_xlim(-0.6, 1.6), ax.set_ylim(0, None)
+    ax.set_xlabel("replicate"), ax.set_ylabel("false-positive rate (%)")
+    ax.set_title(f"Per split (n = {len(sp)})")
+    style.letter(ax, "b", dx=-0.36)
+
+    # c: the real comparison, gene by gene
+    ax = axs[2]
+    lx = -np.log10(np.clip(rg["p_lesion_welch"].to_numpy(), 1e-300, 1))
+    ly = -(sps.norm.logsf(np.abs(rg["z_spot"].to_numpy())) + np.log(2)) / np.log(10)
+    ax.scatter(lx, ly, s=2, color=GREY, alpha=0.35, lw=0, rasterized=True)
+    lim = float(np.ceil(lx.max()))
+    ax.plot([0, lim], [0, lim], color=DARK, lw=0.7, ls=(0, (4, 3)))
+    off = {"Col1a1": (10, 2), "Col1a2": (12, -8), "Col3a1": (12, -6)}
+    for g_, o in off.items():
+        m = (rg["gene"] == g_).to_numpy()
+        if m.any():
+            ax.scatter(lx[m], ly[m], s=16, facecolor="white", edgecolor=style.ORANGE, lw=1.1, zorder=4)
+            ax.annotate(g_, (lx[m][0], ly[m][0]), xytext=o, textcoords="offset points", fontsize=SIZES[1], style="italic", va="center",
+                        arrowprops=dict(arrowstyle="-", lw=0.5, color=DARK, shrinkA=0, shrinkB=3))
+    ax.set_xlim(0, lim), ax.set_ylim(0, None)
+    ax.set_xlabel("−log10 p, lesions as replicates"), ax.set_ylabel("−log10 p, spots as replicates")
+    ax.set_title("Knockout against other lesions")
+    style.letter(ax, "c", dx=-0.3)
+    rows += [{"panel": "c", "test": "n_genes", "median_pct": float(len(rg))}]
+    return fig, pd.DataFrame(rows)
+
+
+
+# ----------------------------------------------------------------------------- Figure: power (revision)
+def fig_power() -> tuple[plt.Figure, pd.DataFrame]:
+    """Shows: detection of a spiked 20% effect against the false-positive rate a test really has (ROC), and the
+    error rate and power of tests on groups of clones by number of clones and cells per clone."""
+    style.apply()
+    roc = pd.read_csv(RESULTS / "R2" / "tables" / "roc.tsv", sep="\t")
+    mp = pd.read_csv(RESULTS / "R2" / "tables" / "matched_power.tsv", sep="\t")
+    dp = pd.read_csv(RESULTS / "R3" / "tables" / "design_power.tsv", sep="\t")
+    g = dp.groupby(["design", "platform", "n_cells", "n_clones", "unit", "effect"], as_index=False)[["rejections", "tests"]].sum()
+    g["rate"] = 100 * g["rejections"] / g["tests"]
+    CELL, CLONE = style.ORANGE, DARK
+    fig = plt.figure(figsize=(7.2, 4.9))
+    gs = fig.add_gridspec(2, 1, hspace=0.6)
+    top = gs[0].subgridspec(1, 3, wspace=0.34)
+    bot = gs[1].subgridspec(1, 4, wspace=0.72)
+    rows = []
+
+    # a: ROC per platform, growth-model clones of 100 cells, 20% effect
+    for j, plat in enumerate(PLATFORMS):
+        ax = fig.add_subplot(top[j])
+        r = roc[(roc["platform"] == plat) & (roc["gen"] == "fpp")]
+        for k, lab in (("N0z", "label permutation"), ("N1", "re-grown clones (N1)"), ("N3", "own shape, moved (N3)")):
+            col, mk, ls, _ = METHOD["N0" if k == "N0z" else k]
+            d = r[r["null"] == k].sort_values("threshold")
+            ax.plot(np.r_[0, 100 * d["fpr"]], np.r_[0, 100 * d["tpr"]], color=col, ls=ls, lw=1.2, label=lab)
+            m = mp[(mp["platform"] == plat) & (mp["gen"] == "fpp") & (mp["effect"] == 0.2) & (mp["null"] == k)].iloc[0]
+            ax.plot([100 * m["fpr_nominal"]], [100 * m["power_nominal"]], marker=mk, ms=5, mfc="white", mec=col, mew=1.1, ls="none", zorder=5)
+            rows.append({"panel": "a", "platform": plat, "method": lab, "fpr_at_p05": 100 * m["fpr_nominal"], "power_at_p05": 100 * m["power_nominal"],
+                         "power_at_5pct_error": 100 * m["power_matched"]})
+        ax.axvline(5, color=DARK, lw=0.7, ls=(0, (4, 3)), zorder=0.5)
+        ax.set_xlim(0, 30), ax.set_ylim(0, 100 if plat == "Visium" else 56)
+        ax.set_xlabel("actual false-positive rate (%)")
+        ax.set_title(f"{plat} ({int(mp[(mp['platform'] == plat) & (mp['gen'] == 'fpp')]['n_sections'].iloc[0])} sections)")
+        if j == 0:
+            ax.set_ylabel("spiked genes detected (%)")
+            style.letter(ax, "a", dx=-0.3)
+            ax.legend(loc="upper left", bbox_to_anchor=(0.12, 1.0), handlelength=2.0, handletextpad=0.4, borderaxespad=0.0)
+
+    def line(ax, sel, **kw):
+        d = g
+        for c, v in sel.items():
+            d = d[d[c] == v]
+        d = d.sort_values("n_clones")
+        ax.plot(d["n_clones"], d["rate"], **kw)
+        rows.extend({"panel": kw.get("gid", ""), **sel, "n_clones": int(a), "rate": float(b)} for a, b in zip(d["n_clones"], d["rate"]))
+
+    def kaxis(ax, xlabel="clones per group"):
+        ax.set_xscale("log"), ax.set_xticks([3, 5, 10, 20], ["3", "5", "10", "20"]), ax.minorticks_off()
+        ax.set_xlim(2.5, 24), ax.set_xlabel(xlabel)
+
+    # b: groups of null clones, error rate
+    ax = fig.add_subplot(bot[0])
+    for plat in ("Xenium", "bead array"):
+        mk, ls = PLATFORM_MARKER[plat], {"Xenium": "-", "bead array": "--"}[plat]
+        line(ax, dict(design="group", platform=plat, n_cells=100, unit="cell", effect=0.0), color=CELL, marker=mk, ms=4, ls=ls,
+             mfc=CELL if plat == "Xenium" else "white", gid="b")
+        line(ax, dict(design="group", platform=plat, n_cells=100, unit="clone", effect=0.0), color=CLONE, marker=mk, ms=4, ls=ls,
+             mfc=CLONE if plat == "Xenium" else "white", gid="b")
+    style.nominal(ax)
+    kaxis(ax)
+    ax.set_ylim(0, 32), ax.set_ylabel("false-positive rate (%)")
+    ax.annotate("cells as\nreplicates", (0.98, 17.9), xycoords=("axes fraction", "data"), ha="right", va="center", fontsize=SIZES[1], color="#A84A02")
+    ax.annotate("clones as\nreplicates", (0.98, 12.5), xycoords=("axes fraction", "data"), ha="right", va="center", fontsize=SIZES[1], color=CLONE)
+    handles = [plt.Line2D([], [], color=DARK, marker=PLATFORM_MARKER[p], ms=4, ls=l, mfc=DARK if p == "Xenium" else "white", label=p)
+               for p, l in (("Xenium", "-"), ("bead array", "--"))]
+    ax.legend(handles=handles, loc="upper left", handlelength=2.0, handletextpad=0.3, borderaxespad=0.0)
+    ax.set_title("No effect")
+    style.letter(ax, "b", dx=-0.42)
+
+    # c: power of the clone-level test by clones per group and cells per clone
+    ax = fig.add_subplot(bot[1])
+    for n, mk, ls in ((400, "D", "-"), (100, "s", "--"), (25, "o", ":")):
+        line(ax, dict(design="group", platform="Xenium", n_cells=n, unit="clone", effect=0.4), color=CLONE, marker=mk, ms=4, ls=ls, mfc="white", label=f"{n}", gid="c")
+    kaxis(ax)
+    ax.set_ylim(0, 100), ax.set_ylabel("power (%)")
+    ax.legend(loc="upper left", title="cells per clone", title_fontsize=SIZES[1], alignment="left", handlelength=2.0, handletextpad=0.3, borderaxespad=0.0)
+    ax.set_title("40% effect")
+    style.letter(ax, "c", dx=-0.42)
+
+    # d: the same number of cells in 5 or in 20 clones
+    ax = fig.add_subplot(bot[2])
+    pairs = [(500, (5, 100), (20, 25)), (2000, (5, 400), (20, 100))]
+    for i, (tot, few, many) in enumerate(pairs):
+        for eff, dx, col in ((0.2, -0.16, GREY), (0.4, 0.16, CLONE)):
+            v = []
+            for K, n in (few, many):
+                d = g[(g["design"] == "group") & (g["platform"] == "Xenium") & (g["n_cells"] == n) & (g["n_clones"] == K) & (g["unit"] == "clone") & (g["effect"] == eff)]
+                v.append(float(d["rate"].iloc[0]))
+            ax.plot([i + dx, i + dx], v, color=col, lw=1.0)
+            ax.plot([i + dx], [v[0]], marker="o", ms=5, mfc="white", mec=col, mew=1.1)
+            ax.plot([i + dx], [v[1]], marker="o", ms=5, mfc=col, mec=col)
+            rows.append({"panel": "d", "cells_per_group": tot, "effect": eff, "power_5_clones": v[0], "power_20_clones": v[1]})
+    ax.set_xticks([0, 1], ["500", "2,000"]), ax.set_xlim(-0.6, 1.6)
+    ax.set_ylim(0, 100), ax.set_xlabel("cells per group"), ax.set_ylabel("power (%)")
+    handles = [plt.Line2D([], [], color=CLONE, marker="o", ms=5, mfc="white", ls="none", label="5 clones"),
+               plt.Line2D([], [], color=CLONE, marker="o", ms=5, mfc=CLONE, ls="none", label="20 clones"),
+               plt.Line2D([], [], color=GREY, lw=1.0, label="20% effect"), plt.Line2D([], [], color=CLONE, lw=1.0, label="40% effect")]
+    ax.legend(handles=handles, loc="upper left", handlelength=1.4, handletextpad=0.4, borderaxespad=0.0)
+    ax.set_title("Cells or clones")
+    style.letter(ax, "d", dx=-0.42)
+
+    # e: one clone against the other clones of a set
+    ax = fig.add_subplot(bot[3])
+    line(ax, dict(design="one", platform="Xenium", n_cells=100, unit="cell", effect=0.0), color=CELL, marker="s", ms=4, ls="-", label="error, cells", gid="e")
+    line(ax, dict(design="one", platform="Xenium", n_cells=100, unit="clone", effect=0.0), color=CLONE, marker="D", ms=4, ls="-", label="error, clones", gid="e")
+    line(ax, dict(design="one", platform="Xenium", n_cells=100, unit="clone", effect=0.4), color=CLONE, marker="D", ms=4, ls="--", mfc="white", label="power, clones", gid="e")
+    style.nominal(ax)
+    kaxis(ax, "clones in the set")
+    ax.set_ylim(0, 60), ax.set_ylabel("tests with p < 0.05 (%)")
+    ax.legend(loc="upper left", handlelength=2.0, handletextpad=0.3, borderaxespad=0.0)
+    ax.set_title("One against the rest")
+    style.letter(ax, "e", dx=-0.42)
+    return fig, pd.DataFrame(rows)
+
+
+
 FIGURES = [("fig1", "E0", fig1_toy), ("fig2", "E1", fig2_regime), ("fig3", "E3", fig3_naive), ("fig4", "E3", fig4_mechanism),
-           ("fig5", "E4", fig5_nulls), ("fig6", "E6", fig6_control), ("figS1", "E3", figS1_instrument)]
+           ("fig5", "E4", fig5_nulls), ("fig6", "E6", fig6_control), ("figS1", "E3", figS1_instrument),
+           ("fig_relabel", "R1", fig_relabel), ("fig_power", "R2", fig_power)]
 
 
 def make_all() -> dict:

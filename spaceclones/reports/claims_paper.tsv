@@ -1,0 +1,218 @@
+key	text
+C001	15
+C003	3
+C004	48,848
+C005	245
+C008	124
+C009	4.1%
+C010	6.6%
+C011	32.8% (95% interval 25.0 to 41.5%)
+C012	23.8% (95% interval 20.8 to 26.9%)
+C013	9.8% (95% interval 7.8 to 11.6%)
+C014	51.4%
+C018	1
+C019	4
+C020	37.2%
+C021	11.1%
+C023	5.1%
+C024	6.3%
+C025	16.5%
+C026	58.8%
+C027	4.0%
+C031	60 × 60
+C032	0.88
+C033	0.71
+C034	0.004
+C036	0.20 to 0.22%
+C037	8
+C038	15
+C039	19
+C040	0.60
+C041	0.56
+C042	0.75
+C043	98
+C044	0.16
+C045	5.7 to 5.9%
+C046	11.8 to 15.1%
+C047	9.1 to 29.2%
+C064	51.4% (95% interval 50.5 to 52.3%)
+C065	11.1%
+C066	8.8%
+C069	17.1%
+C072	63.0%
+C077	5.0% (95% interval 4.9 to 5.1%)
+C078	6.6%
+C079	21.1%
+C080	15.8%
+C081	32.8%
+C082	40.0%
+C083	4.4%
+C084	4.8% (95% interval 4.3 to 5.3%)
+C085	5.5%
+C086	8.9% (95% interval 7.5 to 10.6%)
+C087	29.1%
+C088	8.5%
+C089	28 to 37
+C090	182 to 185
+C091	82%
+C092	47%
+C096	5.2%
+C097	13.2%
+C098	33.8%
+C099	9.3%
+C100	0.0%
+C101	10.2%
+C102	7.6%
+C103	6.2%
+C104	51.4%
+C105	41.3%
+C106	38.9%
+C107	19%
+C108	6%
+C109	56.7%
+C111	108 of 185 and 105 of 182
+C112	0.85
+C113	5.0
+C114	0.61
+C115	3,184
+C116	4.0
+C117	10.1
+C118	12.1
+C119	0.92
+C122	0.89
+C123	7.2
+C124	8.7
+C125	10
+C126	19
+C127	75
+C128	387
+C129	−13.2 percentage points (95% interval −18.3 to −7.4)
+C130	+4.1 percentage points (95% interval +3.3 to +4.9)
+C131	+1.5 points (+0.7 to +2.2)
+C132	+2.5 points (+2.1 to +2.9)
+C134	80
+C135	199
+C136	6.0 to 25.5%
+C137	2.8 to 8.7%
+C138	2.7 to 6.5%
+C139	2.7 to 5.4%
+C140	2.0 to 21.0%
+C157	2.6%
+C158	2.5%
+C159	2.5%
+C160	11.1%
+C161	6.9%
+C162	6.4%
+C163	0.9%
+C164	21.1%
+C165	0.76
+C166	0.66
+C167	0.88
+C168	0.80
+C169	0.94
+C170	0.85
+C171	0.71
+C172	0.61
+C173	32.4%
+C176	21.8%
+C185	4
+C186	13
+C187	4.43
+C188	3.10
+C189	0.00042
+C190	100%
+C193	25%
+C194	75%
+C195	77%
+C196	23%
+C197	36%
+C198	16%
+C200	16
+C201	20
+C202	25
+C203	48
+C204	20
+C205	5
+C206	0.62
+C207	119
+C208	0.25 to 0.55
+C209	3
+C210	46
+C211	5
+C215	1000
+C216	1000
+C217	100
+C218	20
+C219	10
+C222	Python 3.13.18; numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, sklearn 1.9.1, matplotlib 3.11.2, anndata 0.14.0, h5py 3.16.0, pyarrow 26.0.1
+C224	12
+C225	45,951
+C226	4
+C227	416,959
+C228	2
+C229	286,532
+C230	5
+C231	159,322
+C232	4
+C233	6,363
+C234	20
+C235	github.com/grantkinsler/SpatialBarcodes, commit bde5a854
+C236	GEO GSE311609, GSM9509134, GSM9509135, GSM9509136, GSM9509137
+C237	GEO GSM9269159, GSM9269160, GSM9269161, GSM9269162, GSM9269163, GSM9269164, GSM9539170, GSM9539171, GSM9539172
+C238	GEO GSM7780153, GSM7780154, GSM7780155
+C239	GEO GSE193460
+r:r1_col1a1_perm	0.00084
+r:r1_col1a1_welch	0.039
+r:r1_col1a2_perm	0.00084
+r:r1_col1a2_welch	0.043
+r:r1_col3a1_perm	0.00546
+r:r1_col3a1_welch	0.088
+r:r1_col_spot_log	38
+r:r1_disc_lesion_any	6.3%
+r:r1_disc_spot_median	1,107
+r:r1_disc_spot_median_pct	11%
+r:r1_fpr_lesion	5.0%
+r:r1_fpr_pooled	46.1%
+r:r1_fpr_spot	25.0%
+r:r1_fpr_spot_range	0.0 to 54.1%
+r:r1_genes	10,310
+r:r1_ko	4
+r:r1_lesions	13
+r:r1_n_shuffles	5
+r:r1_perm_n	2,380
+r:r1_real_lesion	158
+r:r1_real_lesion_n	2
+r:r1_real_perm	194
+r:r1_real_spot	2,743
+r:r1_real_spot_share	5.2%
+r:r1_shuf_lesion	4.8%
+r:r1_shuf_pooled	36.5%
+r:r1_shuf_spot	5.1%
+r:r1_splits	715
+r:r1_splits_without_discovery_spot	1
+r:r1_var_ratio_above2	35%
+r:r1_var_ratio_median	1.5
+r:r2_clones	1,200
+r:r2_g_all_n0z_fpr	16.2%
+r:r2_g_all_n0z_mci	16.7% (95% interval 16.2 to 17.2%)
+r:r2_g_all_n3_fpr	3.3%
+r:r2_g_all_n3_mci	25.2% (95% interval 24.8 to 25.6%)
+r:r2_g_bead_n0z_m	12.9%
+r:r2_g_bead_n3_m	13.0%
+r:r2_g_vis_n0z_m	27.9%
+r:r2_g_vis_n3_m	61.0%
+r:r2_g_xen_n3_m	11.6%
+r:r2_l_all_n0z_m	15.3%
+r:r2_l_all_n3_m	22.7%
+r:r3_draws	300
+r:r3_group_cell_fpr_bead100	8.5 to 9.0%
+r:r3_group_cell_fpr_xen100	21.1 to 21.9%
+r:r3_group_clone_fpr_all	1.5 to 4.9%
+r:r3_one_cell_fpr_xen100_k20	32.3%
+r:r3_one_clone_fpr_all	2.0 to 6.7%
+r:r3_one_pow_xen100_40_k20	21.1%
+r:r3_pow_xen100_40_k20	46.0%
+r:r3_pow_xen100_40_k3	7.3%
+r:r3_pow_xen25_40_k20	24.5%
+r:r3_pow_xen400_40_k20	73.5%
+r:r3_pow_xen400_40_k5	26.4%

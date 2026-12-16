@@ -46,3 +46,7 @@ the budget in `config.yaml`. All random streams derive from the seed in `config.
 Depositor files are treated as data: no code from a data deposit is executed and no format that can run code
 when loaded (pickle, `.rds`, notebooks) is opened. The run used no credentials, contacted no one and
 published nothing; this repository is its only output.
+
+## Revised manuscript
+
+`reports/MANUSCRIPT.pdf` is the revised manuscript. It is built by `make paper` from `paper/tex/` with numbers taken from `reports/claims.tsv` and `reports/claims_revision.tsv`; the analyses added in revision are in `workflows/rev.py` (tables in `results/R1` to `results/R3`). `reports/REVIEW.md` is the referee report that the revision answers, and the last section of `reports/DEVIATIONS.md` records what changed. `reports/MANUSCRIPT.md` is the draft written at the end of the run and is superseded.

@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+
+# build products of the manuscript
+spaceclones/paper/build/

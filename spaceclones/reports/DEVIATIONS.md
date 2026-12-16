@@ -21,3 +21,28 @@ Every departure from SPACECLONES_PROJECT.md (version 2.0), with its reason.
 - 2026-12-15T22:12:08+00:00 — Module names differ from the protocol's layout: stats.py holds the tests (protocol: tests.py), prep.py the foreign-gene sets and gene classes (spill.py), state.py and controller.py the budget and controller (budget.py), workflows/data.py the admission (admission.py), and the experiments are single files workflows/e0.py ... e6.py. Field-shift (N3 of the protocol) is implemented for one clone at a time as a rigid shift of its own shape without rotation.
 - 2026-12-15T22:12:08+00:00 — The steps were launched one at a time by the agent, through the same workflow functions that run.py calls, because the session's compute tool limits the running time of one call; run.py was then run in resume mode for the gates and FINALISE. Downloads went through the session's GEO client and git, not through workflows/fetch.py.
 - 2026-12-15T22:12:08+00:00 — EL (literature check) was run by the agent with the session's literature tools between G2 and G4; the three protocol queries were sent to Consensus verbatim and, shortened, to PubMed (which requires every term to match). Results were judged from titles and abstracts only.
+
+## Revision after internal review (2026-12-16)
+
+After the run, the manuscript was reviewed as for *Nature Communications* (`reports/REVIEW.md`) and revised. The
+revision is outside the pre-specified design; everything it adds is exploratory and enters no gate or verdict.
+
+- **New analyses** (`workflows/rev.py`, tables under `results/R1` to `results/R3`): (A) every split of the
+  Perturb-map lesions without an assigned knockout into two groups, tested with spots or lesions as replicates;
+  (B) power of label permutation and the relocation nulls at matched actual error (ROC), on the same clones and
+  spikes; (C) error rate and power of tests on groups of clones by number of clones and cells per clone.
+- **A correction made during the revision.** The first version of analysis A pooled spots over sections after
+  centring each gene per section and gave a spot-level false-positive rate of 46.1%. A negative control (spots
+  shuffled among the lesions of their section) still gave 36.5%, which showed that most of the excess came from
+  differences between sections, not between lesions. The spot-level test was therefore replaced by a Wilcoxon test
+  stratified by section (van Elteren), which returns 5.1% in the negative control and 25.0% for the real lesions.
+  Both versions are reported in the paper.
+- **Label of the comparison lesions.** The run took Perturb-map lesions labelled `KP` as control lesions. The paper
+  describes them as clusters not tied to a knockout; the revised manuscript calls them lesions without an assigned
+  knockout. `reports/MANUSCRIPT.md` and `reports/FINAL_REPORT.md` keep the wording of the run.
+- **Manuscript.** `reports/MANUSCRIPT.pdf` is built by `paper/build.py` from `paper/tex/` and supersedes
+  `reports/MANUSCRIPT.md`. Its numbers come from `reports/claims.tsv` and `reports/claims_revision.tsv`
+  (`paper/numbers.py`); `reports/claims_paper.tsv` lists those used. References were reduced to works whose full
+  text was read, each checked against Crossref (`results/EL/references_checked.json`).
+- **Figures.** Labels and legends of Figures 2, 3, 5 and 6 and of the supplementary figure were edited; no plotted
+  value changed. Two figures were added (`fig_relabel`, `fig_power`).

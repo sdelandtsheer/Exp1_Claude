@@ -1,0 +1,33 @@
+{
+ "shuffles":[
+  {
+   "fpr_spot":0.3666118169,
+   "fpr_lesion":0.0478327105,
+   "disc_spot_median":3086.0
+  },
+  {
+   "fpr_spot":0.3636115388,
+   "fpr_lesion":0.0474903176,
+   "disc_spot_median":3091.0
+  },
+  {
+   "fpr_spot":0.3655724295,
+   "fpr_lesion":0.0474030916,
+   "disc_spot_median":3141.0
+  },
+  {
+   "fpr_spot":0.3645662776,
+   "fpr_lesion":0.0474391758,
+   "disc_spot_median":3135.0
+  },
+  {
+   "fpr_spot":0.3635233632,
+   "fpr_lesion":0.0479526293,
+   "disc_spot_median":3083.0
+  }
+ ],
+ "shuffled_fpr_spot":0.3647770852,
+ "shuffled_fpr_lesion":0.047623585,
+ "shuffled_disc_spot_median_max":3141.0,
+ "max_abs_log10_p_difference_from_scipy":0.0000041528
+}

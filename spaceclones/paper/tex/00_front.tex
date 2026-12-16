@@ -1,0 +1,33 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[a4paper,left=1.9cm,right=1.9cm,top=2.1cm,bottom=2.2cm]{geometry}
+\usepackage{graphicx,amsmath,microtype,xcolor,float,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=space,justification=justified,singlelinecheck=false]{caption}
+\captionsetup[figure]{name=Fig.}
+\usepackage[super,sort&compress,numbers]{natbib}
+\usepackage[colorlinks=true,allcolors=black,urlcolor=blue!45!black]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\sffamily}{}{0em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .4ex}{0.3ex}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\linespread{1.06}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{2}\setcounter{totalnumber}{3}
+\setlength{\bibsep}{2pt}
+\urlstyle{same}
+\newcommand{\gene}[1]{\textit{#1}}
+\hypersetup{pdftitle={Clones are spatial pseudoreplicates in lineage-resolved spatial transcriptomics}}
+\begin{document}
+\thispagestyle{plain}
+{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\noindent\sffamily\bfseries\LARGE Clones are spatial pseudoreplicates in lineage-resolved spatial transcriptomics\par}
+\vspace{1.6em}
+
+\noindent{\sffamily\bfseries Abstract}\par\smallskip
+\noindent Spatial transcriptomics can now record each cell's clone, and studies ask which genes distinguish clones. The cells of a clone are neighbours, so a test that treats them as independent may measure location. Here we place @C004@ null clones, including the shapes of real tumour lesions, on @C001@ sections from three platforms, where no clonal effect exists. At a nominal 5\%, label permutation rejects @C013:pt@ to @C011:pt@ of true nulls for scores of genes from neighbouring cell types, by platform, and @C014@ for spatially autocorrelated genes. Random groups of real tumour lesions differ in a median of @r:r1_disc_spot_median@ of @r:r1_genes@ genes when spots are replicates and in none when lesions are. The spatial variance of clone means, more than transcript misassignment, predicts each gene's error. Relocating a clone's shape restores the error rate and, at equal error, detects more true effects than label permutation. Clone-level claims need clones as replicates or a spatial null.
+\vspace{0.6em}
