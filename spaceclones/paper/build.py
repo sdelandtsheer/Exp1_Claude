@@ -130,6 +130,10 @@ def main() -> int:
     if bad:
         print("forbidden terms:", sorted(set(bad))[:40])
         return 1
+    named = [w for w in ("claude", "anthropic", "sdelandtsheer", "exp1_") if w in tex.lower()]
+    if named:
+        print("names that must not appear:", named)
+        return 1
     (BUILD / "manuscript.tex").write_text(tex)
     for _ in range(3):
         r = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "manuscript.tex"], cwd=BUILD, capture_output=True, text=True)
